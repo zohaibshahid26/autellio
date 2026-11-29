@@ -702,6 +702,15 @@ Supersedes the hero layout in §6.29. An end-to-end Playwright review found the 
 - **Recorded case link:** one play-button link, "Watch the AI agents investigate a real case". The "pick from lists" link is gone; the header's **Check any car** covers it.
 - **Demo panel:** tighter (`min-h` 12rem), and its opening line says code is gathering the record before the agents start.
 
+### 6.32 Inputs, one system (2026-11-30)
+- **`.field`:** a hover border, plus a chassis focus border and a 3px soft focus ring.
+- **`select.field`:** the browser arrow is replaced by one chevron, the same on every platform. Disabled selects get a vellum fill.
+- **`/check`:**
+  - The search bar stands alone at full width, with the example cars under it.
+  - "Or pick it from NHTSA's lists" heads the dropdown panel.
+  - **Check this car** is never disabled. A missing choice gets a note naming it ("Choose a model year first.").
+- **Light search bar:** a hairline shadow, and a soft focus ring in place of the heavy 2px ring, so autofocus doesn't shout.
+
 ## 7. Motion
 
 **One orchestrated moment:** the investigation itself, driven by real events. There are no decorative entrances, no scroll reveals, and no hover lifts.

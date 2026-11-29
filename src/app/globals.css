@@ -157,6 +157,30 @@
     border-radius: 8px;
     background: var(--color-sheet);
     color: var(--color-ink);
+    transition: border-color 120ms, box-shadow 120ms;
+  }
+  .field:hover:not(:disabled) {
+    border-color: var(--color-graphite);
+  }
+  .field:focus-visible {
+    outline: none;
+    border-color: var(--color-chassis);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-chassis) 22%, transparent);
+  }
+  /* Selects: the browser arrow replaced by one chevron, the same on every platform. */
+  select.field {
+    appearance: none;
+    padding-right: 2.25rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%234f5e6c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.85rem center;
+    background-size: 0.75rem;
+    cursor: pointer;
+  }
+  select.field:disabled {
+    cursor: not-allowed;
+    background-color: var(--color-vellum);
+    color: var(--color-graphite);
   }
   @media (pointer: coarse) {
     .btn,

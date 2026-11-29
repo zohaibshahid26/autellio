@@ -63,26 +63,34 @@ export function CarSearch({ bundledKeys }: { bundledKeys: string[] }) {
     };
   }, [year, make]);
 
+  const [missing, setMissing] = useState<string | null>(null);
   const go = () => {
-    if (!year || !make || !model) return;
+    // The button is never disabled: a missing choice gets a note naming it.
+    if (!year || !make || !model) {
+      setMissing(!year ? "Choose a model year first." : !make ? "Choose a make next." : "Choose a model to finish.");
+      return;
+    }
+    setMissing(null);
     const key = keyOf(year, make, model);
     if (bundledKeys.includes(key)) router.push(`/check/${key}`);
     else router.push(`/car?${new URLSearchParams({ year, make, model })}`);
   };
 
   const error = years.state === "error" ? years.message : makes.state === "error" ? makes.message : models.state === "error" ? models.message : null;
-  const select = "field w-full disabled:cursor-not-allowed disabled:opacity-60";
+  const select = "field h-11 w-full";
 
   return (
     <form
       className="panel grid gap-4 p-5 md:grid-cols-[repeat(3,minmax(0,1fr))_auto] md:items-end"
+      aria-label="Pick a car from NHTSA's lists"
       onSubmit={(e) => {
         e.preventDefault();
         go();
       }}
       aria-describedby="car-search-help"
     >
-      <label className="grid gap-1 text-small font-medium">
+      <h2 className="font-medium md:col-span-4">Or pick it from NHTSA&apos;s lists</h2>
+      <label className="grid gap-1.5 text-small font-medium text-graphite">
         Model year
         <select
           className={select}
@@ -90,6 +98,7 @@ export function CarSearch({ bundledKeys }: { bundledKeys: string[] }) {
           disabled={years.state !== "ready"}
           onChange={(e) => {
             setYear(e.target.value);
+            setMissing(null);
             setMake("");
             setModel("");
             setMakes({ state: "idle" });
@@ -106,7 +115,7 @@ export function CarSearch({ bundledKeys }: { bundledKeys: string[] }) {
             : null}
         </select>
       </label>
-      <label className="grid gap-1 text-small font-medium">
+      <label className="grid gap-1.5 text-small font-medium text-graphite">
         Make
         <select
           className={select}
@@ -114,6 +123,7 @@ export function CarSearch({ bundledKeys }: { bundledKeys: string[] }) {
           disabled={makes.state !== "ready"}
           onChange={(e) => {
             setMake(e.target.value);
+            setMissing(null);
             setModel("");
             setModels({ state: "idle" });
           }}
@@ -122,18 +132,21 @@ export function CarSearch({ bundledKeys }: { bundledKeys: string[] }) {
           {makes.state === "ready" ? makes.items.map((m) => <option key={m} value={m}>{m}</option>) : null}
         </select>
       </label>
-      <label className="grid gap-1 text-small font-medium">
+      <label className="grid gap-1.5 text-small font-medium text-graphite">
         Model
-        <select className={select} value={model} disabled={models.state !== "ready"} onChange={(e) => setModel(e.target.value)}>
+        <select className={select} value={model} disabled={models.state !== "ready"} onChange={(e) => {
+            setModel(e.target.value);
+            setMissing(null);
+          }}>
           <option value="">{models.state === "loading" ? "Loading models…" : "Choose a model"}</option>
           {models.state === "ready" ? models.items.map((m) => <option key={m} value={m}>{m}</option>) : null}
         </select>
       </label>
-      <button type="submit" className="btn btn-primary" disabled={!year || !make || !model}>
+      <button type="submit" className="btn btn-primary h-11">
         Check this car
       </button>
-      <p id="car-search-help" className="text-small text-graphite md:col-span-4" aria-live="polite">
-        {error ??
+      <p id="car-search-help" className={`text-small md:col-span-4 ${missing || error ? "text-ink" : "text-graphite"}`} aria-live="polite">
+        {missing ?? error ??
           (makes.state === "ready" && makes.items.length === 0
             ? "NHTSA lists no makes with complaints for that year."
             : models.state === "ready" && models.items.length === 0

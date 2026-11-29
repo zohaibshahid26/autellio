@@ -23,12 +23,15 @@ export function QuickCarInput({
   tone = "light",
   examples = [],
   autoFocus = false,
+  wide = false,
 }: {
   bundledKeys: string[];
   tone?: "light" | "dark";
   /** Example cars shown as one-click buttons, e.g. "2022 Ford Escape". */
   examples?: string[];
   autoFocus?: boolean;
+  /** Fill the container instead of the default 38rem. */
+  wide?: boolean;
 }) {
   const router = useRouter();
   const id = useId();
@@ -71,14 +74,16 @@ export function QuickCarInput({
         e.preventDefault();
         void go(text);
       }}
-      className="w-full max-w-[38rem]"
+      className={`w-full ${wide ? "" : "max-w-[38rem]"}`}
     >
       <label htmlFor={id} className="sr-only">
         Type any car
       </label>
       <div
-        className={`flex items-center gap-2 rounded-[12px] p-1.5 transition-shadow duration-150 focus-within:ring-2 focus-within:ring-chassis ${
-          dark ? "bg-white shadow-[0_16px_40px_-16px_rgb(0_0_0/0.7)] focus-within:ring-offset-2 focus-within:ring-offset-night" : "border border-field bg-sheet"
+        className={`flex items-center gap-2 rounded-[12px] p-1.5 transition-shadow duration-150 ${
+          dark
+            ? "bg-white shadow-[0_16px_40px_-16px_rgb(0_0_0/0.7)] focus-within:ring-2 focus-within:ring-chassis focus-within:ring-offset-2 focus-within:ring-offset-night"
+            : "hairline-shadow border border-field bg-sheet focus-within:border-chassis focus-within:ring-[3px] focus-within:ring-chassis/20"
         }`}
       >
         <svg aria-hidden="true" viewBox="0 0 20 20" className="ml-2.5 size-5 shrink-0 text-graphite">
