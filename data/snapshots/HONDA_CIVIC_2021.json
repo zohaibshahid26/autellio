@@ -1,0 +1,2584 @@
+{
+ "schemaVersion": 1,
+ "vehicle": {
+  "make": "HONDA",
+  "model": "CIVIC",
+  "modelYear": 2021
+ },
+ "fetchedAt": "2026-11-29T21:44:23.066Z",
+ "sources": [
+  "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=HONDA&model=CIVIC&modelYear=2021",
+  "https://api.nhtsa.gov/recalls/recallsByVehicle?make=HONDA&model=CIVIC&modelYear=2021"
+ ],
+ "rawCounts": {
+  "complaints": 149,
+  "recalls": 4
+ },
+ "complaints": [
+  {
+   "odi": "11400071",
+   "groups": [
+    "ELECTRICAL",
+    "LIGHTING"
+   ],
+   "labels": [
+    "ELECTRICAL SYSTEM",
+    "EXTERIOR LIGHTING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2021-03-09",
+   "filedDate": "2021-03-10",
+   "narrative": "HEADLIGHTS ARE TOO DIM, WITH POOR VISIBILITY AT NIGHT, EVEN WHEN THE FOG LIGHTS ARE ON. H ROAD NEEDS TO BE ILLUMINATED A LITTLE BIT MORE, OR EVEN HAVE A FURTHER BEAM. THE LED VERSION OF THE CIVIC HAS A EXCELLENT HEADLIGHT PATTERN/BRIGHTNESS. HOWEVER, LX, SPORT AND EX SHARE THE SAME DIM HEADLIGHTS AT NIGHT. THAT IS. A SAFETY ISSUE AND CAN CAUSE A CRASH, OR HIT SOMETHING THAT SHOULD HAVE BEEN ILLUMINATED MORE."
+  },
+  {
+   "odi": "11419733",
+   "groups": [
+    "ELECTRICAL"
+   ],
+   "labels": [
+    "ELECTRICAL SYSTEM"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2021-06-01",
+   "filedDate": "2021-06-05",
+   "narrative": "In first month of ownership, all four windows automatically opened after I parked the car and walked away. After some online investigation, I made an appointment with Honda Service Dept. and asked them to disable the remote window open feature. They said it could not be done. Then I found video on You Tube showing a Toyota technician enabling this option; if it can be enabled then it can also be DISABLED I would assume. Why is this disable remote window opening not available for my Honda Civic? The title of the You Tube video is 'Make Your Toyota Key Open Windows'. July 6, 2020. Link: [URL] or [URL] Links don't appear to be working here."
+  },
+  {
+   "odi": "11421697",
+   "groups": [
+    "ELECTRICAL",
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "BACK OVER PREVENTION",
+    "ELECTRICAL SYSTEM"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2021-05-22",
+   "filedDate": "2021-06-21",
+   "narrative": "The contact owns a 2021 Honda Civic. The contact stated while making a left turn, they noticed the rearview camera in the center console does not show an image or no notification alert for blind sport warning when making a turn. The contact took the vehicle to the local dealer who inspected the vehicle and inform the contact the failure experience on the vehicle is just the way the vehicle was manufactured and could not repair the issue. The vehicle was not repaired. The manufacture was made aware of the failure. The failure mileage was approximate 400."
+  },
+  {
+   "odi": "11435579",
+   "groups": [
+    "POWERTRAIN",
+    "ELECTRICAL",
+    "OTHER"
+   ],
+   "labels": [
+    "POWER TRAIN",
+    "ELECTRICAL SYSTEM",
+    "UNKNOWN OR OTHER"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2021-09-02",
+   "filedDate": "2021-10-05",
+   "narrative": "My car has multiple electric problems and it has been trying to die on me since I bought the car and they dealership doesn’t want to look at it unless I mention Apple CarPlay."
+  },
+  {
+   "odi": "11440302",
+   "groups": [
+    "BRAKES",
+    "SUSPENSION",
+    "OTHER"
+   ],
+   "labels": [
+    "SUSPENSION",
+    "UNKNOWN OR OTHER",
+    "SERVICE BRAKES"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2021-11-05",
+   "filedDate": "2021-11-13",
+   "narrative": "2125 miles on this Type R, fresh off the show room floor. At low speed turning into the slight dip in my driveway, the suspension in Sports Mode flexed enough for the driver side tin rotor back plate at the driver front wheel to get caught on the lower control arm. Drove it to Honda, and yes, they confirmed that this had happened, that the thin tin plate had indeed become stuck on the LCA! Screeching like you cannot believe b/c when this happens, the top of the plate is flexed onto the top of the brake rotor and it goes metal to metal. Honda told me they have no idea how this happened but myself, a professional mechanic can clearly see exactly what happened. Honda tried to bill me for this warranty repair to the tune of $475. I told them \"NO!\" They backed down. Yes, this vehicle is available for inspection any time you want. And yes, I can make the problem happen again just by hitting the dip while making a left-hand turn into my driveway."
+  },
+  {
+   "odi": "11450184",
+   "groups": [
+    "SPEED_CONTROL"
+   ],
+   "labels": [
+    "VEHICLE SPEED CONTROL"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2021-04-30",
+   "filedDate": "2022-02-03",
+   "narrative": "The contact owns a 2021 Honda Civic. The contact stated that while driving at 50 MPH, the vehicle inadvertently decelerated. The vehicle was not diagnosed nor repaired by an independent mechanic or dealer. The manufacturer was not made aware of the failure. The failure mileage was approximately 200."
+  },
+  {
+   "odi": "11454186",
+   "groups": [
+    "DRIVER_ASSIST",
+    "SPEED_CONTROL"
+   ],
+   "labels": [
+    "VEHICLE SPEED CONTROL",
+    "FORWARD COLLISION AVOIDANCE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2022-02-18",
+   "filedDate": "2022-02-25",
+   "narrative": "MANY times I've pressed the gas after a full stop and had the engine roar in response while the car only moved forward a few feet rather than at full speed. My life is in danger if I'm trying to make a turn across traffic when I have a space to do so and I CAN'T make the turn SAFELY because the car has \"stalled\" by not moving forward quickly after I let go of the brakes. It's a brand new car, and I took it to Honda. They said they couldn't replicate the incident. Since it happens sporadically, I have no idea what causes it but I DO know that it's VERY dangerous. Another issue happens when I'm driving in cruise control. Another car is in a turning lane, and my car will slow down abruptly. The car is in the NEXT lane, not in my lane, so having my car suddenly slow down is very dangerous as I can get rear ended. Again, this is dangerous."
+  },
+  {
+   "odi": "11454439",
+   "groups": [
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "FORWARD COLLISION AVOIDANCE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2022-02-10",
+   "filedDate": "2022-02-28",
+   "narrative": "I was driving at 55 mph on a clear day with no vehicles or other obstacles in front of my car when the collision mitigation braking system (cmbs) activated and stopped the car suddenly."
+  },
+  {
+   "odi": "11460227",
+   "groups": [
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "FORWARD COLLISION AVOIDANCE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2022-03-27",
+   "filedDate": "2022-04-09",
+   "narrative": "Car will randomly hit the brakes when adaptive cruise control is on. It will hit the brakes even though it doesn’t detect anyone in front, it will slow down a good 10-15mph before speeding back up."
+  },
+  {
+   "odi": "11461876",
+   "groups": [
+    "ENGINE",
+    "BRAKES",
+    "ELECTRICAL"
+   ],
+   "labels": [
+    "ELECTRICAL SYSTEM",
+    "SERVICE BRAKES",
+    "ENGINE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2021-07-14",
+   "filedDate": "2022-04-23",
+   "narrative": "Three issues I been having every since I got my car. 1. Car navigation displays not working properly, screen completely freezes or black-out. 2. Brake warning sign appears randomly in dashboard even if theres no vehicle in front, probably an issue with the car detection sensor camera . 3 Probably the most important. The car shuts down. Oil light and battery light shows in dashboard when this happens, usually when the vehicle is coming to a stop. This is an outgoing issue that is really concerning. I have take the car multiple times to the dealer and the have failed to solve any of this issues, the previously told me it was the turbo but never replace it, then i was told it was the electronic wastegate nothing was done then, now two days ago April 21, 2022 this happen again, haven't take the car to the dealer because I know they aren't going to do anything about it."
+  },
+  {
+   "odi": "11464241",
+   "groups": [
+    "SPEED_CONTROL"
+   ],
+   "labels": [
+    "VEHICLE SPEED CONTROL"
+   ],
+   "crash": true,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2021-05-15",
+   "filedDate": "2022-05-11",
+   "narrative": "was in reverse backing into parking spot. my foot was on the break; however, the car accelerated rapidly resulting in hitting a post. there were no warnings that registered took it to Honda and reported, they indicated they were not aware of this issue and did not run diagnostics as requested"
+  },
+  {
+   "odi": "11466489",
+   "groups": [
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "FORWARD COLLISION AVOIDANCE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2022-05-27",
+   "filedDate": "2022-05-28",
+   "narrative": "Driving home from work. Cruise set at 73mph. I had just passed another car and was about 600 yrd in front of them on the PKWY, when the car just started breaking and ding, I get multiple warnings on the dash as I'm trying to get out of the way of other vehicles. the car drove normal the next 5 miles under my control but the dash is still lit with a Collision Mitigation system problem, Adaptive Cruise Control Problem, Road Departure Mitigations system problem, Drive Carefully systems initializing problem, Brakes system light. I'll note that there was not bad weather, there was no rain or snow. it was 80F. There was no impact, accident, etc."
+  },
+  {
+   "odi": "11466807",
+   "groups": [
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "FORWARD COLLISION AVOIDANCE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2022-05-30",
+   "filedDate": "2022-05-31",
+   "narrative": "Automatic Emergency braking has gone off twice in 1 month on it's own. No car in front of me and the brakes went off and the \"BRAKE\" light went off on the dashboard. Yes, my safety was put at risk. I am not seeing any recalls for this Honda but I have read that this is an ongoing problem."
+  },
+  {
+   "odi": "11468518",
+   "groups": [
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "FORWARD COLLISION AVOIDANCE",
+    "LANE DEPARTURE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2022-03-14",
+   "filedDate": "2022-06-09",
+   "narrative": "I’ve had multiply times where my dash with start indicating I need to break while I’m driving an will break for me while on the freeway or street with traffic. For the lane departure my car will just start turning out of a lane there was two incidents where I almost hit the wall divider on the Freeway from my car almost turning me into it."
+  },
+  {
+   "odi": "11468636",
+   "groups": [
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "FORWARD COLLISION AVOIDANCE",
+    "LANE DEPARTURE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2022-01-13",
+   "filedDate": "2022-06-10",
+   "narrative": "Was merging onto the crossover lane and it senses the water barrels by the wall as you go slightly left in the lane it doesn’t seem to understand that and pulls you toward the wall and hits the auto brakes almost causing an accident. This was in the 10 freeway by morongo and it has happened multiple times. I have taken those assist programs off as it’s almost killed me"
+  },
+  {
+   "odi": "11471885",
+   "groups": [
+    "STEERING",
+    "ELECTRICAL"
+   ],
+   "labels": [
+    "ELECTRICAL SYSTEM",
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2022-06-16",
+   "filedDate": "2022-06-30",
+   "narrative": "Honda uses a soy-based insulation on the wires in its new cars. We have a brand new, less than 4,000 miles, Honda Civic. I recently went out to start it in the morning and received warning lights on virtually ALL of the systems you list. Why? Apparently rabbits are attracted to the soy-based insulation and will chew it. Honda knows about this problem -- they have had class action lawsuits filed against them already because THOUSANDS of consumers have had their Hondas disabled when rodents chewed the insulation on the wiring harnesses. I had to have the Honda towed into the dealership here in Helena, Montana because it was COMPLETELY DISABLED -- including no power steering. Notably, the service technician told me \"it's a common problem -- rodents like the soy insulation.\" The cost to repair the 18\" wire harness was $350.00!! Rather astounding sum to unclip both ends and clip in a new wire harness. But here's the rub. Honda knows about this problem and have already had class action lawsuits filed against the company for the obvious design and manufacturing flaw. If anyone doubted that, all they have to do is ask what Honda does to deal with the problem. The answer: They sell and install \"hot chili tape\" that they wrap on the wire harness so rodents/rabbits won't chew it. Obviously, they wouldn't need to produce their own chili tape if there wasn't a known -- well known -- problem with their wiring insulation. This is a very real problem for consumers because virtually everywhere on the planet there are rodents and rabbits. So if you park your Honda anywhere, you may wake up to find it no longer works and you will be stranded. This is particularly a problem in rural areas such as Montana, where dealerships can be hundreds of miles away. Honda does not warn consumers of this problem -- although they do laud their \"bumper-to-bumper\" 30,000 mile warranty. Oddly enough, the wire harness is located between the bumpers...but the warranty does NOT cover this."
+  },
+  {
+   "odi": "11472346",
+   "groups": [
+    "SUSPENSION"
+   ],
+   "labels": [
+    "SUSPENSION"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2022-07-01",
+   "filedDate": "2022-07-05",
+   "narrative": "rear suspension making cluncking noise over bumps off brakes at any speed"
+  },
+  {
+   "odi": "11472512",
+   "groups": [
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "FORWARD COLLISION AVOIDANCE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2022-02-21",
+   "filedDate": "2022-07-06",
+   "narrative": "I experienced a false positive forward collision alert warning and subsequent, brief automatic emergency braking during two (2) episodes. Fortunately, my safety nor any surrounding motorists' safety was not at risk. The problem was not reproduced or confirmed by the dealer though my car ADAS was inspected by them. Of the five episodes, I only recorded the last three episodes which did not include an automatic emergency braking component. The episodes only feature the collision warning alert. They are as follow: 02/21/2022, 1930; 02/22/2022, 0805; and 04/01/2022, 0810."
+  },
+  {
+   "odi": "11474344",
+   "groups": [
+    "ELECTRICAL"
+   ],
+   "labels": [
+    "ELECTRICAL SYSTEM"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2022-07-17",
+   "filedDate": "2022-07-17",
+   "narrative": "If your new car needs an expensive repair, which your bumper-to-bumper warranty should cover, the service staff tells you statements such as, \"We cannot duplicate your complaint.\" These statements free them from the need to repair your brand-new car. Then, the dealership staff, Group 1 Automotive (owner), and Honda, USA (in my case), work to talk you into a trade or a costly insurance claim or string you along until your warranty runs out. Or they talk you into buying an additional warranty that only offers you the same type of answer of non-duplication. By the time your warranty runs out, the costly not fixed repair is massive and usually a situation only the manufacturer can repair. You know what that means. Either you decide to pay for a trade-in, or you fall into the trap of only the dealership being able to handle the repair they knew was needed. Either way, because the dealership refused to honor your warranty, you are charged by them possibly thousands to make up for them not being able to duplicate your concerns. Or, as I have learned, repair your vehicle the right way the first time. I read about a woman whose tire light would not go out until she bought a new tire because the dealership sold her the wrong size tire. Or another possible SCAM is to give you unpleasant surprises. After you have your car a while, you learn that your payments are possibly much higher than you expected, or you do not have the vehicle that you thought you bought. One of Group 1 Automotive dealerships took advantage of a Vietnam Veteran with an increase of payments possible contract SCAM after he had eye surgery. The moral to that story, make sure you can read your contract before leaving the dealership because you need to ensure that you signed exactly as you bargained. My signed contract from Honda of Slidell informed me that I had bought 2020 when I bargained for a 2021. It was not until I convinced Honda of Slidell management that I was willing to inform the public of their m"
+  },
+  {
+   "odi": "11485030",
+   "groups": [
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "FORWARD COLLISION AVOIDANCE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2022-09-17",
+   "filedDate": "2022-09-18",
+   "narrative": "Forward collision warning and braking has falsely activated with no vehicles ahead of car. First, \"BRAKE\" warning flashed for no reason while driving on a three lane road on Virginia Rt 286 and Rt 50 interchange. Second, driving in right lane, vehicle ahead was taking exit and was clear of my path, car flashed BRAKE warning, then started braking. Third, while using Adaptive Cruise Control (ACC) on highway, a passing car changed lanes into my lane. Due to distance, a car length, and smaller speed difference, emergency brakes activated. However, if a passing car operating at a faster speed (>5 mph est.) the car won't brake. The third problem is annoying as it creates an unsafe situation for people following too close (which they should not). Additionally, my brain is processing the situation faster than the HONDA SENSE can, Honda needs to expand their recall from Accord, CR-V, and Pilot to ALL vehicles with HONDA SENSE."
+  },
+  {
+   "odi": "11485983",
+   "groups": [
+    "BRAKES",
+    "STEERING",
+    "ELECTRICAL"
+   ],
+   "labels": [
+    "STEERING",
+    "ELECTRICAL SYSTEM",
+    "SERVICE BRAKES"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2022-09-22",
+   "filedDate": "2022-09-23",
+   "narrative": "While accelerating on a multi-lane freeway, the dashboard speed suddenly indicated 0 MPH and flashed warnings for power steering, emergency braking, suspension, and many other systems. Steering became almost impossible to control, with no resistance felt through the wheel, and small movements of the wheel resulting in unpredictable jerky movements of the vehicle. It was almost impossible to control the vehicle while exiting the freeway and coming to a stop. OBD scanner pulled only one code: U0416(68) Invalid data received - vehicle dynamics control module"
+  },
+  {
+   "odi": "11489633",
+   "groups": [
+    "BRAKES",
+    "STEERING",
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "STEERING",
+    "SERVICE BRAKES",
+    "FORWARD COLLISION AVOIDANCE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2022-10-01",
+   "filedDate": "2022-10-17",
+   "narrative": "Rodents chewed thru the main computer cable while car was parked in our car port. When I went to start car it started but immediatley the warning lights on dash began flashing that the road assist features, brakes and steering were not operating.Called road side assistance for a tow to Arrowhead Honda were they replaced main computer cable and reprogrammed computer. This is the second time this has happened. I think the manufacture should change the exterior coating on the cable should be changed to a material that rodents are not attracted to."
+  },
+  {
+   "odi": "11495092",
+   "groups": [
+    "ELECTRICAL"
+   ],
+   "labels": [
+    "ELECTRICAL SYSTEM"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2022-11-26",
+   "filedDate": "2022-11-28",
+   "narrative": "The coating on the wiring harness is soy based and rodents chew the wires causing multiple electronic failures. Power steering failed, Adaptive Cruise Control failed, Automatic Emergency Braking failed, Lane Keeping Assistance failed. Vehicle is extremely unsafe!"
+  },
+  {
+   "odi": "11496237",
+   "groups": [
+    "VISIBILITY"
+   ],
+   "labels": [
+    "VISIBILITY"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2022-11-26",
+   "filedDate": "2022-12-06",
+   "narrative": "The contact owns a 2021 Honda Civic. The contact stated while driving 5 MPH and approaching a stop sign, the rear-view mirror casing detached from the vehicle without warning or impact. The contact detected an abnormally loud explosion. The contact stated that she taped the casing back together. The vehicle was taken to the local dealer who informed her that the failure was due to the rear-view mirror being struck. The vehicle was not repaired. The manufacturer was contacted and opened a case and spoke with the dealer. The failure mileage was approximately 15,071."
+  },
+  {
+   "odi": "11501974",
+   "groups": [
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "LANE DEPARTURE",
+    "FORWARD COLLISION AVOIDANCE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2022-11-12",
+   "filedDate": "2023-01-16",
+   "narrative": "The front windshield camera that utilizes Honda Sense safety tech keeps misreading certain traffic signals and inadvertently activates the phantom braking. Sometimes it blinks ultimate times to even cause the vehicle to apply it’s emergency brakes despite no objects present on or near the intersection(s) of major traffic light routes and or construction sites with very bright lighting. Luckily no other motorists were behind me. The Lane Departure warning feature would also mistake the vehicle for moving over the designated lane when driving down or uphill or in some interstate highways even though the vehicle is maintaining centered lane control. I have consulted my nearest Honda dealership on the matter and was told the manufacturer would have issue a recall for the Honda Safety Sense since they do not have the hardware nor software to resolve the matter in a timely fashion. Not sure if other 10th generation Honda Civic owners are experiencing the anomaly but it’s a monthly occurrence."
+  },
+  {
+   "odi": "11510243",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2022-12-14",
+   "filedDate": "2023-03-05",
+   "narrative": "My car has about 24k miles on it and at about 20-22k I started to notice something wrong with the steering. I was on an off ramp at about 45 mph and encountered a steering overcorrection that I didn't feel I caused on my own without another factor related to the vehicle being present. Since then I have been paying more attention to it and have the following to report. So far I only experience it when the vehicle is hot or warmed up and it feels like the steering wheel is sticking and then when you finally get it to break free you end up with a steering overcorrection or like a swerve that you didn't intend to cause due to your normal human driving inputs. There is definitely something going on here, my car did not do this for the first 20k miles and now it's essentially every time I drive it long enough to get warmed up. I hope that NHTSA is able to help us out here."
+  },
+  {
+   "odi": "11511661",
+   "groups": [
+    "STEERING",
+    "ELECTRICAL",
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "STEERING",
+    "ELECTRICAL SYSTEM",
+    "FORWARD COLLISION AVOIDANCE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2023-03-12",
+   "filedDate": "2023-03-13",
+   "narrative": "the vehicle has brakes with out cause. Two times I was on the street no cars in sight and the car just brakes without notice or cause. Then it happened again yesterday on the freeway. It was raining no cars close and it just brakes again in the middle of the freeway."
+  },
+  {
+   "odi": "11512288",
+   "groups": [
+    "SEAT_BELTS"
+   ],
+   "labels": [
+    "SEAT BELTS"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2022-11-30",
+   "filedDate": "2023-03-16",
+   "narrative": "Seatbelt does not latch properly. Reported to dealership at last oil change appointment."
+  },
+  {
+   "odi": "11513124",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2023-03-01",
+   "filedDate": "2023-03-21",
+   "narrative": "Steering wheel tries to stick in place randomly. Does not happen daily but has happened multiple times. The only way to make it stop is to stop driving the car for a few hours."
+  },
+  {
+   "odi": "11518179",
+   "groups": [
+    "VISIBILITY"
+   ],
+   "labels": [
+    "VISIBILITY/WIPER"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2023-04-01",
+   "filedDate": "2023-04-21",
+   "narrative": "The windshield of my 2021 Honda Civic Hatchback Sport Touring CVT has prematurely cracked in two places, inhibiting the frontward-facing view (and ultimate safety!) of both the driver's and passenger's sides of the vehicle. Neither crack was due to a chip or normal windshield damage caused from driving. Again, these cracks are NOT driver-induced and are not considered \"wear and tear!\" Both cracks began at the middle of very top of the windshield, in parallel with the position of the front collision camera nd also near the internal rearview mirror mounting stem."
+  },
+  {
+   "odi": "11518549",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2022-10-01",
+   "filedDate": "2023-04-23",
+   "narrative": "Car is constantly wandering and completely impossible to keep straight at highway speeds."
+  },
+  {
+   "odi": "11518971",
+   "groups": [
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "FORWARD COLLISION AVOIDANCE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2023-04-25",
+   "filedDate": "2023-04-25",
+   "narrative": "Automatic Emergency Braking (AEB) system alerted and engaged emergency braking on a clear road when there was no obstacle in the vehicle path."
+  },
+  {
+   "odi": "11519853",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2023-04-26",
+   "filedDate": "2023-05-01",
+   "narrative": "I'm experiencing “sticky steering.” I feel momentary increases in steering effort while driving the vehicle at highway speeds. I fear that I may over correct one day and cause an accident."
+  },
+  {
+   "odi": "11519965",
+   "groups": [
+    "OTHER"
+   ],
+   "labels": [
+    "UNKNOWN OR OTHER"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2023-05-02",
+   "filedDate": "2023-05-02",
+   "narrative": "Sunroof spontaneously shattered while driving on the highway. If the sunroof visor was open the occupants would have been sprayed with glass. It has the potential to cause injuries or an accident given the right circumstances."
+  },
+  {
+   "odi": "11523210",
+   "groups": [
+    "BRAKES",
+    "DRIVER_ASSIST",
+    "SPEED_CONTROL"
+   ],
+   "labels": [
+    "VEHICLE SPEED CONTROL",
+    "SERVICE BRAKES",
+    "FORWARD COLLISION AVOIDANCE"
+   ],
+   "crash": true,
+   "fire": true,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2022-06-06",
+   "filedDate": "2023-05-22",
+   "narrative": "Driving down the highway about 70 mph and it started to rain so little that I had not even needed the wipers yet. Then out of nowhere with absolutely no warning what so ever the breaks locked up and the car began to slide and was completely unresponsive to any solution possible. The steering wheel was locked in place and the break peddle was so far to the floor I was not able to reach it. After colliding with the propane delivery truck which I was unable to see due to passanger side airbags which inflated unnecessarily with no passanger in the vehicle. After finally coming to a stop I was going to try and catch my breath while I gather my thoughts but unfortunately it was not possible due to the unimaginable amount of smoke that came from the driver airbag in the steering wheel. I jumped out not sure if it was on fire and assessed the situation and learned that the smoke was just coming from the steering wheel so I did my best to get it out. Which took bottles of water poured into the office steering wheel to stop the cap smoking."
+  },
+  {
+   "odi": "11527434",
+   "groups": [
+    "STEERING",
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "STEERING",
+    "LANE DEPARTURE",
+    "FORWARD COLLISION AVOIDANCE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2023-06-14",
+   "filedDate": "2023-06-16",
+   "narrative": "The contact owns a 2021 Honda Civic. The contact stated that while driving, the Apple's car play screen went blank. While merging into the left lane, the Automatic Emergency Braking feature engaged. The vehicle was taken to the local dealer who reset the battery but was unable to duplicate the failure. Upon leaving the dealer and driving 25 MPH, the steering wheel was tight, and the vehicle continued to drift towards the left. The brakes, adaptive cruise control, and stability control warning lights were illuminated. The vehicle was taken back to the local dealer but was not diagnosed or repaired. The manufacturer was not contacted. The failure mileage was approximately 18,480."
+  },
+  {
+   "odi": "11535830",
+   "groups": [
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "FORWARD COLLISION AVOIDANCE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2023-07-31",
+   "filedDate": "2023-08-01",
+   "narrative": "Car will display BRAKE on the dashboard, and automatically brake without an object in front of vehicle, causing vehicles to have to slam on their brakes to avoid collision. Has happen multiple times. Dealership was unable to replicate the problem as it is very unpredictable and does not have any consistency as to when it happens."
+  },
+  {
+   "odi": "11539099",
+   "groups": [
+    "BRAKES"
+   ],
+   "labels": [
+    "SERVICE BRAKES"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2023-08-01",
+   "filedDate": "2023-08-17",
+   "narrative": "My Important Safety Recall is not showing up on my dealer's system or the following sites: Check for Recalls: Vehicle, Car Seat, Tire, Equipment | NHTSA Recall Information for Safety & Defects | Honda Owners Site Honda Campaign Number: AEV, VEW Service Bulletin Number: 23-051, 23-052 Brake Booster Assembly during production."
+  },
+  {
+   "odi": "11541121",
+   "groups": [
+    "OTHER"
+   ],
+   "labels": [
+    "UNKNOWN OR OTHER"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2023-08-26",
+   "filedDate": "2023-08-28",
+   "narrative": "While driving, the sunroof exploded, sounding like an explosion inside the car. The glass shattered while the inside cover was closed. Therefore, the cover contained the shattered glass. There was no traffic around, therefore no debris was thrown into the vehicle. There was no warning that this was going to occur. The suddenness and loudness is certainly enough to startle the driver enough to cause an accident. The vehicle has yet to be inspected and/or repaired."
+  },
+  {
+   "odi": "11549147",
+   "groups": [
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "FORWARD COLLISION AVOIDANCE",
+    "LANE DEPARTURE",
+    "BACK OVER PREVENTION"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2023-10-09",
+   "filedDate": "2023-10-10",
+   "narrative": "What is going down the highway and my car almost went into oncoming traffic"
+  },
+  {
+   "odi": "11558876",
+   "groups": [
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "FORWARD COLLISION AVOIDANCE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2023-11-29",
+   "filedDate": "2023-12-07",
+   "narrative": "Driving down the road sunny, dry roads, no vehicles around, car starts flashing brake and slams on break has happened 3 or 4 times. Also, Diver assist warning lights keep coming on with radar obstructed. Honda please do something about this before someone gets hurt. I am a single mother and loved this car until recently. I don't have the money to pay the dealership to run diagnostics and lie and say they don't know what's wrong because they cant make it happen again."
+  },
+  {
+   "odi": "11567795",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": true,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2023-11-13",
+   "filedDate": "2024-01-25",
+   "narrative": "This vehicle has started to randomly start pulling to the left or right as it's moving at a high rate of speed. It was diagnosed by the dealer to need the steering rack replaced. This is the same issue the 2022-2024 Honda Civic are being recalled for. The dealership stated that they have seen a lot of 2021 model coming in for this same issue so I am concerned it could involve the 2021 models as well. It has become very dangerous to drive."
+  },
+  {
+   "odi": "11572422",
+   "groups": [
+    "FUEL",
+    "ENGINE"
+   ],
+   "labels": [
+    "ENGINE",
+    "FUEL/PROPULSION SYSTEM"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-02-15",
+   "filedDate": "2024-02-16",
+   "narrative": "I was notified of a Safety Recall by American Honda regarding the fuel pump module. I contacted to dealership and they are stating they will not have a remedy within a reasonable time period (60 days), rather they will have the parts available for a remedy in the fall of 2024, which is over six months away. Per the recall information provided on this website, they are supposed to have a way to fix this issue within 60 days from the date I contact them, but they won't even offer an inspection to see if the defect exists on my car."
+  },
+  {
+   "odi": "11573490",
+   "groups": [
+    "BRAKES"
+   ],
+   "labels": [
+    "SERVICE BRAKES"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-02-22",
+   "filedDate": "2024-02-22",
+   "narrative": "The problem is unintended braking. It is possible for this malfunction would cause the car to be rear ended. Have not taken it to the dealer... yet. There is no warning, the car suddenly starts to brake while in cruise control mode without any other cars being near."
+  },
+  {
+   "odi": "11575281",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2023-12-01",
+   "filedDate": "2024-03-04",
+   "narrative": "Steering wheel gets “stuck” and have to jerk steering wheel either left or right to unstick it before it just gets stuck again. Doesn’t matter if I’m turning or going straight, it gets stuck."
+  },
+  {
+   "odi": "11577030",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-03-08",
+   "filedDate": "2024-03-12",
+   "narrative": "While driving up to about 50-60 miles I will begin to experience a sticky sensation in the steering wheel. The best way to explain it is essentially when taking a slight turn to merge into another lane there is resistance and or the feeling that might feel \"sticky\" like something is preventing it smoothly transitioning."
+  },
+  {
+   "odi": "11580178",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-03-29",
+   "filedDate": "2024-03-29",
+   "narrative": "Purchased a brand new 2021 Honda Civic Sedan in June of 2021. When I turn the steering wheel to the left to make a turn or turn the steering wheel to the left going around a curve or just turning into a parking space the steering wheel sticks for a second and then jerks back to the right while making a popping / clicking sound. My car will not stay in a straight path while driving on the road. The Honda service department has claimed to not “duplicate” the problem, but based on my complaints, Honda services stated “it’s probably the steering rack failure ”. A problem of this magnitude should not be occurring on my Civic with only 50,981 miles. This is a serious safety problem."
+  },
+  {
+   "odi": "11580981",
+   "groups": [
+    "BRAKES",
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "SERVICE BRAKES",
+    "FORWARD COLLISION AVOIDANCE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-03-29",
+   "filedDate": "2024-04-03",
+   "narrative": "While driving on a city street at about 25 to 30 MPH with no cars or people in front of me and on a clear day, my Civic's Collision Mitigation Braking System flashed \"Brakes\" on my heads up display and at the same time, it forcefully applied the brakes without me touching the brake pedal. This has happened to me at least twice in six weeks. In both instances, I tried to press on the gas pedal, but it did not let up on the brakes right away. I was nearly rear-ended by other cars both times, putting me and others at risk. I took the car to the dealership, and they told me they couldn't find any issues or codes, nor could they replicate the problem."
+  },
+  {
+   "odi": "11583725",
+   "groups": [
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "FORWARD COLLISION AVOIDANCE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-04-17",
+   "filedDate": "2024-04-17",
+   "narrative": "The vehicle has on numerous occasions performed automatic braking when no cars are near the front. This is causing the car to break abruptly and I’m fearful that a vehicle to the rear of me will collide due to the erratic and forceful application of the breaks."
+  },
+  {
+   "odi": "11585138",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-03-25",
+   "filedDate": "2024-04-25",
+   "narrative": "The contact owns a 2021 Honda Civic. The contact stated that while turning the steering wheel to the left or the right, excessive effort was needed to maneuver the vehicle. The failure became persistent and made it extremely difficult for the contact to operate the vehicle. There were no warning lights. The vehicle was taken to the dealer and the contact was informed that the rack and pinion had failed and needed to be replaced. The vehicle was not repaired. The manufacturer was made aware of the failure, and it was confirmed that the VIN was not included in a recall. The failure mileage was approximately 54,000."
+  },
+  {
+   "odi": "11586337",
+   "groups": [
+    "AIRBAGS"
+   ],
+   "labels": [
+    "AIR BAGS"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-05-01",
+   "filedDate": "2024-05-01",
+   "narrative": "I have contacted Honda Dealer and Customer Service in regards to NHTSA Recall Number 24V-064. Honda is declining to correct the recall due to shortage in supply of parts. Honda is indicating that only vehicle with the airbag sensor light on are being prioritize. This makes me uneasy as I do not know whether or not my vehicle airbag will work properly in case of an incident. There is no waitlist for remedy to be corrected."
+  },
+  {
+   "odi": "11587652",
+   "groups": [
+    "VISIBILITY"
+   ],
+   "labels": [
+    "VISIBILITY/WIPER"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-05-06",
+   "filedDate": "2024-05-08",
+   "narrative": "Driving [XXX] just south of [XXX] ~10 am on a Monday. No large trucks near by, and pretty minimal traffic otherwise. Heard loud thud and shattering. Slightly retracted sunshade and saw shattered glass where my sunroof used to be. Closed sunshade and exited freeway to survey the damage. No injuries, fortunately. INFORMATION REDACTED PURSUANT TO THE FREEDOM OF INFORMATION ACT (FOIA), 5 U.S.C. 552(B)(6)"
+  },
+  {
+   "odi": "11587708",
+   "groups": [
+    "BRAKES",
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "SERVICE BRAKES",
+    "FORWARD COLLISION AVOIDANCE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-02-22",
+   "filedDate": "2024-05-08",
+   "narrative": "The front sensor is too sensitive. If there is another car using a turn lane, the Civic will try to brake and will not pass the car. If another car is ahead on a curve, the automatic braking kicks in. This tends to only happen when using cruise control. It is dangerous on the freeway. The sudden braking could cause me to be rearended. I've been lucky, so far, and have only received dirty looks from the drivers that were behind me as they passed. Since it doesn't happen every single time, there seems no way to reproduce it. No one has inspected it for defects. No warning lights, beeps or messages appear before the braking starts. This has been happening since I first bought the car in 2022, but seems to be more frequent now. Probably the reason it was returned... in my opinion."
+  },
+  {
+   "odi": "11587710",
+   "groups": [
+    "BRAKES",
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "SERVICE BRAKES",
+    "FORWARD COLLISION AVOIDANCE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-04-01",
+   "filedDate": "2024-05-08",
+   "narrative": "The front sensor is too sensitive. If there is another car using a turn lane, the Civic will try to brake and will not pass the car. If another car is ahead on a curve, the automatic braking kicks in. This tends to only happen when using cruise control. It is dangerous on the freeway. The sudden braking could cause me to be rearended. I've been lucky, so far, and have only received dirty looks from the drivers that were behind me as they passed. Since it doesn't happen every single time, there seems no way to reproduce it. No one has inspected it for defects. No warning lights, beeps or messages appear before the braking starts. This has been happening since I first bought the car in 2022, but seems to be more frequent now. Probably the reason it was returned... in my opinion."
+  },
+  {
+   "odi": "11587717",
+   "groups": [
+    "BRAKES",
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "SERVICE BRAKES",
+    "FORWARD COLLISION AVOIDANCE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-05-05",
+   "filedDate": "2024-05-08",
+   "narrative": "The front sensor is too sensitive. If there is another car using a turn lane, the Civic will try to brake and will not pass the car. If another car is ahead on a curve, the automatic braking kicks in. This tends to only happen when using cruise control. It is dangerous on the freeway. The sudden braking could cause me to be rearended. I've been lucky, so far, and have only received dirty looks from the drivers that were behind me as they passed. Since it doesn't happen every single time, there seems no way to reproduce it. No one has inspected it for defects. No warning lights, beeps or messages appear before the braking starts. This has been happening since I first bought the car in 2022, but seems to be more frequent now. Probably the reason it was returned... in my opinion."
+  },
+  {
+   "odi": "11588475",
+   "groups": [
+    "ELECTRICAL"
+   ],
+   "labels": [
+    "ELECTRICAL SYSTEM"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-04-01",
+   "filedDate": "2024-05-13",
+   "narrative": "Blend door actuator failure"
+  },
+  {
+   "odi": "11589634",
+   "groups": [
+    "AIRBAGS"
+   ],
+   "labels": [
+    "AIR BAGS"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-05-20",
+   "filedDate": "2024-05-20",
+   "narrative": "The contact owns a 2021 Honda Civic. The contact received notification of NHTSA Campaign Number: 24V064000 (Air Bags) however, the part to do the recall repair was not yet available. The contact stated that the manufacturer had exceeded a reasonable amount of time for the recall repair. The dealer was made aware of the issue. The manufacturer was made aware of the issue and confirmed that parts were not yet available. The contact had not experienced a failure. Parts distribution disconnect."
+  },
+  {
+   "odi": "11589806",
+   "groups": [
+    "FUEL",
+    "ENGINE"
+   ],
+   "labels": [
+    "ENGINE",
+    "FUEL/PROPULSION SYSTEM"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-05-20",
+   "filedDate": "2024-05-20",
+   "narrative": "The 2021 Honda Civic experienced an emission system failure at 70,000 MPH and detected fault code p0340, possibly an injector failure"
+  },
+  {
+   "odi": "11591020",
+   "groups": [
+    "STEERING",
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "STEERING",
+    "LANE DEPARTURE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2023-10-01",
+   "filedDate": "2024-05-28",
+   "narrative": "Issue Description: -While traveling in a straight line, particularly at speeds above 45 mph, the steering wheel exhibits a sticky behavior. If left untouched for a few seconds, the wheel becomes difficult to turn, requiring significant force to break it free from the straight line. This resistance is felt both while driving straight and during turns, resulting in noticeable sticking and jerking. Details: -Lane keep assist and driver assist features are turned off. -When driving straight and not touching the wheel for a few seconds, attempting to make a minor correction causes the wheel to stick. This requires applying considerable pressure to free the wheel, often leading to over-correction. -In turns, if the wheel is held in a steady position for more than a second, it sticks and must be forcibly moved out of the turn. Once unstuck, the steering feels normal again. -The issue is most prominent at speeds above 45 mph affecting both slight left and right adjustments. -Potential causes include the steering rack/pinion assembly (EPS gearbox) and the possible need for additional lubricant/grease. Symptoms: -Sticking and jerking of the steering wheel during slight adjustments. -Increased resistance when attempting to correct the wheel after it remains in one position for a few seconds. -Inspection and repair of the steering rack/pinion assembly, with consideration for additional lubrication or grease application. -Further evaluation of steering wheel, steering column, column lock, steering rack/box, linkages, hydraulic power steering pumps and hoses, electrical power steering motors, actuators, wiring and related sensors, electronic control units and software needed to determine if other components contribute to the sticky steering issue."
+  },
+  {
+   "odi": "11593295",
+   "groups": [
+    "STEERING",
+    "WHEELS_TIRES",
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "STEERING",
+    "WHEELS",
+    "LANE DEPARTURE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-05-22",
+   "filedDate": "2024-06-09",
+   "narrative": "Steering wheel catches and I have had to replace a strut due to the car wearing out my tire. I have kept proper maintenance and align my wheels regularly. This is a manufacturer defect not yet recalled. I've seen multiple people with this issue claiming it may ve the LKAS system or steering worm or steering component issue. This needs to be recalled as it will cause death in the right circumstances. Honda do better. Your reputation is degrading."
+  },
+  {
+   "odi": "11600482",
+   "groups": [
+    "BRAKES",
+    "ELECTRICAL",
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "ELECTRICAL SYSTEM",
+    "SERVICE BRAKES",
+    "FORWARD COLLISION AVOIDANCE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-07-08",
+   "filedDate": "2024-07-09",
+   "narrative": "I have had a few incidents where I am driving and the brake signal starts flashing/dinging when I am nowhere near another car. In one instance; the car automatically braked in the middle of the highway with no car in front of me. This could have caused a major accident if I did not react quickly. In addition, I could have gotten major whiplash as I was driving over 40 MPH. I am also having issues with the auto lock feature on the car. Sometimes when I am driving the car will try to lock the doors even though the doors are already locked. It will continuously lock, the only way this issue has stopped is by turning off my auto lock function. I liked have the auto lock function on because it made me feel safe. There have been no warning lamps, messages or other symptoms prior to these incidences happening. I have not taken my car to the dealer or independent service center due to the cost of high cost the issue. I am open to someone coming to inspect the car as long as it is free of charge."
+  },
+  {
+   "odi": "11604677",
+   "groups": [
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "FORWARD COLLISION AVOIDANCE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-07-26",
+   "filedDate": "2024-07-26",
+   "narrative": "The contact owns a 2021 Honda Civic. The contact stated while driving on several occasions at approximately 70 MPH, and changing lanes, the Forward Collision Avoidance Automatic Emergency Braking system inadvertently activated. The vehicle was not diagnosed or repaired. The manufacturer was notified of the failure. The failure mileage was approximately 24,000."
+  },
+  {
+   "odi": "11608832",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-05-01",
+   "filedDate": "2024-08-15",
+   "narrative": "The steering system \"sticks\" when driving at highway speed. Minor course corrections require excessive driver input and once the resistance is overcome, overcorrection results in undesired swerving of the vehicle. This has the potential to cause loss of control of the vehicle. This vehicle has not been in an accident. The local Honda dealership has examined the vehicle and recommended replacement of the electronic power steering rack."
+  },
+  {
+   "odi": "11610839",
+   "groups": [
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "FORWARD COLLISION AVOIDANCE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-08-25",
+   "filedDate": "2024-08-26",
+   "narrative": "There is a warning flash to brake when there is no vehicle or anything in front or alongside. This has happened several times. I am concerned if vehicle is safe to drive."
+  },
+  {
+   "odi": "11611184",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-07-17",
+   "filedDate": "2024-08-27",
+   "narrative": "Steering can stick and cause a momentary increase in steering effort that could potentially cause overcorrection and an increased risk of a crash. The issue seems to occur after long bouts of highway driving and in warmer weather. My steering rack was just replaced under warranty -- but the issue is identical to what you are investigating here: [XXX] . I have read of many others with 2016-2021 Civic with this issue as well. I really believe you need to expand it to more model years, it is VERY dangerous to drive when it is happening. INFORMATION REDACTED PURSUANT TO THE FREEDOM OF INFORMATION ACT (FOIA), 5 U.S.C. 552(B)(6)"
+  },
+  {
+   "odi": "11613296",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-09-06",
+   "filedDate": "2024-09-08",
+   "narrative": "I have a 2021 Honda Civic Ex with 55, 000 miles on the odometer. The steering sticks at highway speeds and when correcting jerks to break free of the stickiness. Have taken it to the dealership and told the steering box is malfunctioning and would be $4,000 to replace. I work in the automotive industry and recognize this as a manufacture defect that Honda is aware of due to the current lawsuits against the company for this issue in 2022-2024 Honda Civics."
+  },
+  {
+   "odi": "11618975",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-03-01",
+   "filedDate": "2024-10-09",
+   "narrative": "While driving the steering wheel sticks occasionally and, without warning causes me to over-react and jerk the steering wheel."
+  },
+  {
+   "odi": "11619021",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-05-29",
+   "filedDate": "2024-10-09",
+   "narrative": "The steering wheel occasionally sticks and requires me to keep tugging at it to unstick it, then readjust the wheel again to straighten my car up on the road. On highway road trips I've taken (6 or so hours one way), it is an almost constant tug of the wheel for the whole drive. It happens both while driving straight and when going around curves."
+  },
+  {
+   "odi": "11624439",
+   "groups": [
+    "OTHER"
+   ],
+   "labels": [
+    "UNKNOWN OR OTHER"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-11-10",
+   "filedDate": "2024-11-10",
+   "narrative": "X"
+  },
+  {
+   "odi": "11624489",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-10-28",
+   "filedDate": "2024-11-11",
+   "narrative": "The steering has recently started sticking at random times while gradually turning left at around 55 mph. When it unsticks on its own it’s a slight jerk back to the right. In at aid if it doesn’t correct on its own I would have no choice but to go into the other lane and possibly hit oncoming traffic. This could absolutely cause an accident. The vehicle has not been inspected or taken to the dealership. There are no warnings indicated before the event takes place."
+  },
+  {
+   "odi": "11626339",
+   "groups": [
+    "AIRBAGS"
+   ],
+   "labels": [
+    "AIR BAGS"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-02-01",
+   "filedDate": "2024-11-20",
+   "narrative": "The contact owns a 2021 Honda Civic. The contact received notification of NHTSA Campaign Number: 24V064000 (Air Bags); however, the part to do the recall repair was not yet available. The local dealer was contacted. The contact stated that the manufacturer had exceeded a reasonable amount of time for the recall repair. The manufacturer was not made aware of the issue. The contact had not experienced a failure. Parts distribution disconnect."
+  },
+  {
+   "odi": "11626872",
+   "groups": [
+    "BRAKES",
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "SERVICE BRAKES",
+    "FORWARD COLLISION AVOIDANCE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-11-22",
+   "filedDate": "2024-11-22",
+   "narrative": "I have had dozens of incidents where I will be driving down the road and my car will just break for no apparent reason. It is totally random and at times terrifying. It happens with no other vehicles in front of my vehicle as well as while I am just driving in traffic with cars behind me. Many times, after it happens initially, I cannot accelerate the car due to the breaks locking up. I have to put the car in park and then drive to accelerate. I have asked my service providers at HONDA the dealership about this, and they have no idea why this is happening. This is so dangerous and frightening."
+  },
+  {
+   "odi": "11632083",
+   "groups": [
+    "SEATS",
+    "OTHER"
+   ],
+   "labels": [
+    "SEATS",
+    "UNKNOWN OR OTHER"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-04-09",
+   "filedDate": "2024-12-23",
+   "narrative": "There’s been a safety recall and I took my car like more than a year ago to repairs and then the check the car but told me the piece it’s not ready yet. I have to wait almost a whole year for it and I receive the notification that the piece was ready. When I call to make the appointment the lady told me that I receive the notification but the piece it’s not on the Honda yet and I have to wait. Wait more ? I’m seriously concerned about my car and even though I receive the notification that it’s ready she says they haven’t receive the piece yet ? This is a serious matter and my car and even my family we are driving the car and this is absolutely not ok. I don’t know how much more do I have to wait."
+  },
+  {
+   "odi": "11632366",
+   "groups": [
+    "BRAKES",
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "SERVICE BRAKES",
+    "LANE DEPARTURE",
+    "FORWARD COLLISION AVOIDANCE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-12-25",
+   "filedDate": "2024-12-26",
+   "narrative": "On multiple occasions my car has applied the brake while driving on the highway as well as my caliper has become frozen and I have replaced brakes 3 times in less than one calendar year. I have all old brakes that have needed to be replaced and there is uneven wear on them."
+  },
+  {
+   "odi": "11633363",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-12-31",
+   "filedDate": "2024-12-31",
+   "narrative": "Steering is becoming sticky while on roadway. Seems like it is developing hard spots."
+  },
+  {
+   "odi": "11634914",
+   "groups": [
+    "LIGHTING"
+   ],
+   "labels": [
+    "EXTERIOR LIGHTING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-12-28",
+   "filedDate": "2025-01-08",
+   "narrative": "both fog lights have cracked due to placement and cheap plastic covers on the outta fog light."
+  },
+  {
+   "odi": "11642563",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-02-13",
+   "filedDate": "2025-02-13",
+   "narrative": "Similar to the recall made for Honda civics years 2022-2024 for difficulty steering due to improperly produced steering gearbox, in experiencing difficulty steering. In particular, it is felt as a sticky feeling when making left turns. When making slight left turns, the steering wheel will remain “stuck” in a turned position unless forced to realign straight. The sticky wheel and extra effort to stay aligned in lanes increased risk to crashes and accidents. Many people online have expressed issues in this generation of civics (10th gen 2016-2021) but since it is not a recall, it is costly to diagnose or fix even though a recall was made for those made after."
+  },
+  {
+   "odi": "11644351",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-01-23",
+   "filedDate": "2025-02-23",
+   "narrative": "Noticed steering wheel “sticks” when lightly turning to the left. I have to use significantly more force to move the steering wheel past this stick compared to the rest of its travel."
+  },
+  {
+   "odi": "11645202",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-02-26",
+   "filedDate": "2025-02-27",
+   "narrative": "after prolonged driving steering becomes \"sticky\", steering wheel will jerk when steering, causing over correction on straights and turns"
+  },
+  {
+   "odi": "11646128",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-03-03",
+   "filedDate": "2025-03-03",
+   "narrative": "The steering system in my 2021 Honda Civic appears to be malfunctioning, causing the steering wheel to feel \"sticky\" when making small adjustments while driving on the highway. This issue is most noticeable at speeds between 45-70 mph, where the steering momentarily resists movement before suddenly adjusting, making it difficult to maintain smooth lane control. The steering system appears to be the affected component. The Issue seems to be with the EPS not having enough grease which there is a recall for 2022-2025 models. This problem puts my safety and the safety of others at risk because it reduces my ability to make precise steering corrections, especially at highway speeds. The delayed response in the steering makes the vehicle feel unstable, increasing the potential for unintended lane deviations or overcorrections. There were no warning lights, messages, or prior symptoms before this issue began occurring."
+  },
+  {
+   "odi": "11646846",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-03-06",
+   "filedDate": "2025-03-06",
+   "narrative": "Sticky steering due to faulty eps gearbox. Recall is for 2022-2025 but many 2021 are affected. Steering is stiff and difficult, constant corrections being made just trying to steer straight, steering wheel does not want to return to zero position after taking a curve. Steering gets worse when it's cold out or after some rain due to the moisture."
+  },
+  {
+   "odi": "11648117",
+   "groups": [
+    "AIRBAGS"
+   ],
+   "labels": [
+    "AIR BAGS"
+   ],
+   "crash": true,
+   "fire": false,
+   "injuries": 2,
+   "deaths": 0,
+   "incidentDate": "2025-01-26",
+   "filedDate": "2025-03-13",
+   "narrative": "The contact owned a 2021 Honda Civic. The contact stated that his wife was driving at 30-35 MPH, when another vehicle suddenly merged in front of the vehicle causing a T-bone collision. The vehicle was pushed into the middle of the road from the impact where it came to a stop. All air bags deployed. However, the front passenger-side air bag deployed backward onto the front windshield instead of deploying forward. The contact was unsure whether there was a warning light illuminated. A police report was not filed. EMS was called however, refused to take the contact and his wife to the hospital. The contact's wife sustained unknown injuries and was pending an MRI. The contact sustained whiplash and no medical attention was sought. The insurance company towed the vehicle to a storage location and deemed the vehicle a total loss. The manufacturer was notified of the failure. The failure mileage was 78,000."
+  },
+  {
+   "odi": "11650520",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-02-20",
+   "filedDate": "2025-03-25",
+   "narrative": "The contact owned a 2021 Honda Civic. The contact stated while driving 55 MPH and attempting to make a right turn, the steering wheel became difficult to turn. The contact stated that the failure only occurred while making a right turn. No warning light was illuminated. An unknown dealer was contacted. The vehicle was not taken to be diagnosed. The vehicle was not repaired. The contact related the failure to NHTSA Campaign Number: 23V704000 (STEERING); however, the VIN was not included in the recall. The manufacturer was not notified of the failure. The failure mileage was 88,000."
+  },
+  {
+   "odi": "11650738",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-02-01",
+   "filedDate": "2025-03-26",
+   "narrative": "At highway speeds, the steering has a hitch in it when making slight lane adjustments. This becomes more noticeable over 60mph and after driving for 20-30 minutes."
+  },
+  {
+   "odi": "11653808",
+   "groups": [
+    "AIRBAGS"
+   ],
+   "labels": [
+    "AIR BAGS"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-04-09",
+   "filedDate": "2025-04-10",
+   "narrative": "Dealer can not complete recall as they have no parts - I tried 2 times in the last 6 months"
+  },
+  {
+   "odi": "11656300",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-04-22",
+   "filedDate": "2025-04-23",
+   "narrative": "Steering Rack Needs Replaced As Per Moses Honda In West Virginia Where I Purchased It New In 2021. 3,ooo repair. It is out of warranty by 10 Months and it has only 28,500mi. Moses honda is trying to help in this matter with American Honda. No Recall on this year. the steering is becoming more difficult as i keep driving it.........."
+  },
+  {
+   "odi": "11659892",
+   "groups": [
+    "BRAKES",
+    "ELECTRICAL",
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "ELECTRICAL SYSTEM",
+    "SERVICE BRAKES",
+    "FORWARD COLLISION AVOIDANCE"
+   ],
+   "crash": true,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2023-07-31",
+   "filedDate": "2025-05-09",
+   "narrative": "My 2021 Honda civic ex’ forward collision sensor light flashed mid intersection my brakes locked up causing me to be a victim of a hit and run. As I was in between policies with my insurance therefore I wasn’t covered for the accident and I am now suffering financial hardships.. dealership didn’t want to hear what I had to say because it was a new car & no recalls were announced at the time."
+  },
+  {
+   "odi": "11660222",
+   "groups": [
+    "OTHER"
+   ],
+   "labels": [
+    "UNKNOWN OR OTHER"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-05-11",
+   "filedDate": "2025-05-11",
+   "narrative": "Unknown"
+  },
+  {
+   "odi": "11661392",
+   "groups": [
+    "AIRBAGS"
+   ],
+   "labels": [
+    "AIR BAGS"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-05-16",
+   "filedDate": "2025-05-16",
+   "narrative": "Unknown"
+  },
+  {
+   "odi": "11663720",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-12-01",
+   "filedDate": "2025-05-29",
+   "narrative": "The contact owns a 2021 Honda Civic. The contact stated while driving 65 MPH, the steering wheel was sticking while turning. The contact stated that the failure had occurred on several occasions. There were no warning lights illuminated. The contact stated that the failure was related to NHTSA Campaign Number: 24V744000 (Steering); however, the VIN was not included. The vehicle was taken to the local dealer, and it was confirmed that the vehicle was not included in the recall. There dealer was unable to replicate the failure. The vehicle was not diagnosed or repaired. The manufacturer was not contacted. The failure mileage was approximately 30,000."
+  },
+  {
+   "odi": "11663958",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-03-02",
+   "filedDate": "2025-05-30",
+   "narrative": "See attached document for complaint."
+  },
+  {
+   "odi": "11666454",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-06-09",
+   "filedDate": "2025-06-12",
+   "narrative": "My steering wheel sticks while driving. It is difficult to keep the car on the highway. I feel that eventually, I will have a wreck due to this issue. It is very scary driving the vehicle. The steering wheel is sticking constantly in the center position. The car is hard to control and keep on the highway."
+  },
+  {
+   "odi": "11666789",
+   "groups": [
+    "STEERING",
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "STEERING",
+    "FORWARD COLLISION AVOIDANCE",
+    "LANE DEPARTURE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-05-26",
+   "filedDate": "2025-06-13",
+   "narrative": "Steering wheel sticks once at highway speed, wheel turns but with a glitch"
+  },
+  {
+   "odi": "11666885",
+   "groups": [
+    "AIRBAGS"
+   ],
+   "labels": [
+    "AIR BAGS"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-06-14",
+   "filedDate": "2025-06-14",
+   "narrative": "While driving my 2021 Honda Civic Sport, both front airbags deployed without warning and without any accident or impact. There were no warning lights beforehand, and no collision occurred. The deployment also caused my windshield to crack. After the airbags went off, the dashboard displayed a ‘SRS airbag system problem’ message. This is a serious safety concern as the vehicle was operating normally at the time. I’m requesting that this be investigated as a potential manufacturer defect"
+  },
+  {
+   "odi": "11667187",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-06-16",
+   "filedDate": "2025-06-16",
+   "narrative": "The contact owns a 2021 Honda Civic. The contact stated while driving 55 MPH, the electronic power steering assist was not functioning properly, requiring an increased effort to maneuver the vehicle. The vehicle returned to normal functionality, but the failure became a regular occurrence. No warning lights were illuminated. The vehicle was taken to the dealer, who was unable to determine the cause of the failure. The vehicle was not repaired. The manufacturer was not notified of the failure. The failure mileage was unknown. The VIN was not available."
+  },
+  {
+   "odi": "11667763",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-04-12",
+   "filedDate": "2025-06-18",
+   "narrative": "steering sticks and requires extra effort to start movement but then moves with normal effort. there is a recall for this on ‘22 cars but not my ‘21, sadly"
+  },
+  {
+   "odi": "11667805",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-03-03",
+   "filedDate": "2025-06-18",
+   "narrative": "STICKY STEERING LIKE THE 2022 RECALLS"
+  },
+  {
+   "odi": "11669887",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-05-19",
+   "filedDate": "2025-06-28",
+   "narrative": "Steering of the car at highway speeds is impaired. The steering becomes sticky and hard to control, both hands need to be tightly gripping the steering wheel in order to keep the car under control as it comes and goes and one cannot anticipate the reaction of the car. Steering should be smooth and not jerky, this creates an exhausting and unsafe occurrence. I have taken the car to two different Honda dealers, the one where I purchased the vehicle and a larger well known dealer an hour and a half from my home. Attached is the most recent inspection report and cost breakdown. Roush Honda offered to contact Honda directly regarding this inspection, issue and recommendation. There were no warning lamps or messages. This issue started a little over 30 days ago. It has taken some time to get it into the two different Honda locations to get an inspection."
+  },
+  {
+   "odi": "11670114",
+   "groups": [
+    "FUEL",
+    "ELECTRICAL"
+   ],
+   "labels": [
+    "ELECTRICAL SYSTEM",
+    "FUEL/PROPULSION SYSTEM"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-04-07",
+   "filedDate": "2025-06-29",
+   "narrative": "Our battery died in April 2025. We've had this car since October 2021 with only 8 miles on it. We've replaced: The PCV valve The PCV valve tube The MAF sensor The sparks plugs 3 times which was $90 each time Replaced our battery 2 times since April 2025 3 oil changes And finally replacing our entire fuel injector system with the hard fuel line. And replacing the battery the first time is what revealed all these issues because we kept getting codes on our obd-ii scanner of P0172, U0038 and U0100. Honda told us once the fuel injectors were replaced then our car would be fixed but that is not the case. The car can't travel further then 5 minutes before the spark plus burn. We replaced the spark plugs on Sunday morning and we went to the store and they were charred after that drive same day."
+  },
+  {
+   "odi": "11671533",
+   "groups": [
+    "SEATS"
+   ],
+   "labels": [
+    "SEATS"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-01-31",
+   "filedDate": "2025-07-07",
+   "narrative": "I was informed of a recall notice for my vehicle in the summer months of 2024 (approximately). I took my vehicle to the Culver City Honda dealership in Los Angeles to address this, however they informed me that the issue was not critical and that they did not have the parts. Hence, the recall notice has still not been addressed. I recently (June 2025) imported this vehicle to Canada and I am unable to proceed with the import procedure because of this outstanding recall notice."
+  },
+  {
+   "odi": "11671788",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-02-19",
+   "filedDate": "2025-07-07",
+   "narrative": "Steering has progressively become more \"sticky\", hitching around 12 o' clock. It gets worse at higher speeds and makes it difficult to drive in straight line, and I end up bouncing back and forth between lane lines when driving on highway."
+  },
+  {
+   "odi": "11673457",
+   "groups": [
+    "WHEELS_TIRES"
+   ],
+   "labels": [
+    "TIRES"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-07-14",
+   "filedDate": "2025-07-14",
+   "narrative": "23540 r Tire sidewall separated and burned up while traveling on the highway."
+  },
+  {
+   "odi": "11674074",
+   "groups": [
+    "ELECTRICAL"
+   ],
+   "labels": [
+    "ELECTRICAL SYSTEM"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-07-16",
+   "filedDate": "2025-07-16",
+   "narrative": "With my steering wheel, when turning, the wheel will sometimes get “sticky”. Making it so I have to use extra force to get he wheel “unstuck”. Took it to my mechanic, they found a recall for the ‘22-‘23 year model civics for this same problem. The electric steering motor can sometimes fault and cause the wheel to get stuck while turning.This was not for the ‘21 year. I called my dealership, they said there was nothing I could do as there is no recall for my vin, although I’m having the exact same problem as the ‘22-‘23 models. He recommended I can the Honda 1-800 number. Pretty much got told the same thing. I was looking to get a goodwill extension, he said that would not apply due to Honda warranties. Next best thing was for me to be here filing a complaint."
+  },
+  {
+   "odi": "11674832",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-07-15",
+   "filedDate": "2025-07-20",
+   "narrative": "The component that has failed is my electric power steering motor. Yes, it is available for inspection upon request. While driving, the steering wheel should turn in a fluid motion, without requiring much force to turn the wheel. When i turn my wheel, it sometimes will get stuck mid turning. Another time when this happens is when i am driving in a straight line. Making the micro adjustments to stay straight in between the lines. The steering wheel will catch, and i will have to exert additional force to get the wheel unstuck. Obviously, this has caused safety issues, as sometimes the strength to overcome the wheel being stuck will cause me to oversteer. This has also been found to be a problem on some 2022 and 2023 year Civics. There is already a recall for this problem, but not for my year civic. It does greatly lower my safety while driving, when i should never be uncomfortable in my own car. The problem has been confirmed by my own mechanic, and by Honda. It has been inspected by my own mechanic as well. There were no indications on the dash to warn me the motor was going to fault. I do not remember the exact date it happened, but sometime last week when i took my car in to have the CV joints replaced. The problem has steadily gotten worse since then."
+  },
+  {
+   "odi": "11678317",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-08-01",
+   "filedDate": "2025-08-04",
+   "narrative": "At higher speeds the steering wheel sticks, this make making minor corrections to stay within the lane difficult, subsequently causing the vehicle to swerve while making these adjustments."
+  },
+  {
+   "odi": "11679571",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-08-09",
+   "filedDate": "2025-08-09",
+   "narrative": "While driving at interstate speeds and turning left into a curve the steering wheel sticks and you have to forcibly pull it back to drive straight jerking the vehicle dangerously. Possibly a known steering rack issue."
+  },
+  {
+   "odi": "11681077",
+   "groups": [
+    "ELECTRICAL"
+   ],
+   "labels": [
+    "ELECTRICAL SYSTEM"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-07-21",
+   "filedDate": "2025-08-16",
+   "narrative": "A recent Electric Power Steering (EPS) failure on my 2021 Honda Civic that resulted in a repair of the entire steering rack. I took my vehicle to Vandedrgriff dealership for routine maintenance, including tire replacement, alignment, oil change, and a multi-point inspection. The car passed all checks and was deemed safe to drive. However, immediately after leaving, the steering became sticky and difficult to control on the freeway — a serious safety risk. Upon returning the next day, I was informed of an internal EPS failure, with a repair estimate exceeding $4,584.30. I later discovered this failure involves a part number tied to a known Honda recall. Although my VIN is not currently part of the recall, the symptoms and overall failed part match exactly. The failure occurred immediately after authorized dealership service without warning. The EPS unit is associated with a known defect. The failure occurred just outside the 3-year warranty and before its time. An EPS is guranteed good over 100,00 miles. The issue created a dangerous situation on the road. Honda America Corporate has inspected the vehicle and refused to cover the repair because I am right outside of my warranty. I am a loyal Honda customer and trust in Honda's commitment for safety and customer satisfaction."
+  },
+  {
+   "odi": "11684534",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-04-01",
+   "filedDate": "2025-09-02",
+   "narrative": "When I’m turning, the steering wheel gets sticky/stuck in place. Whenever it unlocks, it’s usually a very jerky movement:"
+  },
+  {
+   "odi": "11685521",
+   "groups": [
+    "ELECTRICAL",
+    "OTHER"
+   ],
+   "labels": [
+    "ELECTRICAL SYSTEM",
+    "UNKNOWN OR OTHER"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2023-08-21",
+   "filedDate": "2025-09-07",
+   "narrative": "The infotainment system in these vehicles is poor when using the navigation. Having the phone connected via wire will cause the phone and infotainment system to malfunction constantly causing restarts and making the mobile device extremely hot too the touch. The android auto function in the car loses connection and begins to cause the arrow marker to jump around on the map causing confusion, turn directions down wrong roads causing drivers to enter areas of no thruway due to a business being there. Researched this for 2 years and there is no current fix from HONDA other owners through REDDIT have the same issue and have been told by HONDA that nothing can be done to fix the hardware system."
+  },
+  {
+   "odi": "11696081",
+   "groups": [
+    "AIRBAGS"
+   ],
+   "labels": [
+    "AIR BAGS"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-10-28",
+   "filedDate": "2025-10-28",
+   "narrative": "The contact owns a 2021 Honda Civic. The contact received notification of NHTSA Campaign Number: 24V064000 (Air Bags); however, the part to do the recall repair was not yet available. The local dealer was contacted. The contact stated that the manufacturer had exceeded a reasonable amount of time for the recall repair. The manufacturer was made aware of the issue. The contact had not experienced a failure."
+  },
+  {
+   "odi": "11698512",
+   "groups": [
+    "SEATS",
+    "OTHER"
+   ],
+   "labels": [
+    "SEATS",
+    "UNKNOWN OR OTHER"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-11-10",
+   "filedDate": "2025-11-10",
+   "narrative": "I have been calling my local dealership for over a year trying to get my car fixed due to the recall and the dealership keeps saying they do not have the parts and will call when they do."
+  },
+  {
+   "odi": "11699460",
+   "groups": [
+    "BRAKES",
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "SERVICE BRAKES",
+    "FORWARD COLLISION AVOIDANCE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-11-09",
+   "filedDate": "2025-11-14",
+   "narrative": "Nov 9th, 3:00pm, Fruitridge Rd 35 mph, driving with foot on the gas The safety brake feature overrode my ability to drive by forcefully coming to a complete stop while flashing 'brake' messege appeared on dashboard. No car, item or person was in front of me. The car behind me (who was also going around 35 mph) almost hit me and drove off angrily."
+  },
+  {
+   "odi": "11703991",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-01-01",
+   "filedDate": "2025-12-09",
+   "narrative": "I drive on the highway everyday to get to work and my steering makes it impossible to drive in a straight line it takes every bit of effort to remain in my lane and when I make a slight adjustment it reacts too much. It is unpredictable and it becomes obvious to drivers around me and makes me look like a bad/crazy driver. It becomes so overwhelming to drive to and from work that I don't want my car anymore. Please investigate this. It is a big safety issue for me and the people on the road. I pray something is done about this problem that me and so many other civic owners are experiencing."
+  },
+  {
+   "odi": "11706973",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-11-25",
+   "filedDate": "2025-12-24",
+   "narrative": "Steering is sticking. Honda has recalls for this exact issue for but not for 2021. The steering wheel sticks left or right and has to be forced out of the direction. Same exact symptoms as the current steering recall."
+  },
+  {
+   "odi": "11707912",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-12-09",
+   "filedDate": "2025-12-30",
+   "narrative": "My car has sticky steering when making turns and has a difficult time making micro adjustments. This appears to be the same issue that there is a recall for but my VIN is not recalled. This is a huge safety issue as the steering is more difficult to control on the highways, turning on and off ramps, driving straight, etc. I find myself having to pull the wheel back to center to straighten it out after a turn and when making adjustments on the highway, the wheel jerks back and forth. Honda has refused to fix the issue since I am 9k miles out of warranty. The dealer diagnosed my issue as an internal failure of Honda's part and wants to charge me $5400 to replace their faulty steering rack. They refuse to cover this because I am out of warranty even though this is a safety issue and is the result of their faulty part."
+  },
+  {
+   "odi": "11709926",
+   "groups": [
+    "ENGINE",
+    "BRAKES",
+    "SPEED_CONTROL"
+   ],
+   "labels": [
+    "SERVICE BRAKES, HYDRAULIC",
+    "ENGINE AND ENGINE COOLING",
+    "VEHICLE SPEED CONTROL"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-12-19",
+   "filedDate": "2026-01-09",
+   "narrative": "The contact owns a 2021 Honda Civic. The contact stated that while driving approximately 37 MPH, the vehicle stalled. The check engine, master cylinder, and adaptive cruise control warning lights were illuminated. The vehicle was taken to a dealer, where it was diagnosed and determined that the brake master cylinder, fuel pump, and ignition coils needed to be replaced. The contact researched and was made aware of an unknown recall; however, the VIN was not under recall. The vehicle was not repaired. The manufacturer was not notified of the failure. The failure mileage was approximately 108,000."
+  },
+  {
+   "odi": "11713048",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-01-01",
+   "filedDate": "2026-01-24",
+   "narrative": "Vehicle is experiencing sticky steering. Same as discovered in recall report 24V-744. A ton of 10th generation owners are experiencing the same exact problems. You have over 1,200 reports on record for the 10th generation years. Please do something about this, it would be easy to add additional years into the report and get Honda to fix these cars before more people get hurt."
+  },
+  {
+   "odi": "11715374",
+   "groups": [
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "LANE DEPARTURE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-02-03",
+   "filedDate": "2026-02-03",
+   "narrative": "The contact owns a 2021 Honda Civic. The contact stated that while driving at an undisclosed speed, the Lane Keep Steering Assist failed to function as intended. In addition, the contact stated that the steering wheel was sticking. No warning lights were illuminated. The vehicle was taken to two dealers, and the vehicle was diagnosed with steering rack assembly failure. The contact was informed that the steering rack assembly needed to be replaced. The vehicle was not repaired. In addition, the contact stated that the failure was a known failure with the vehicle. The manufacturer was made aware of the failure, and a case was filed. The failure mileage was approximately 36,200."
+  },
+  {
+   "odi": "11718048",
+   "groups": [
+    "STEERING",
+    "OTHER"
+   ],
+   "labels": [
+    "STEERING",
+    "UNKNOWN OR OTHER"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2026-02-14",
+   "filedDate": "2026-02-14",
+   "narrative": "Steering wheel seems to \"stick\" when positioned in the center and \"unsticking\" it requires extra effort causing the wheel to jerk free and making you overcorrect for what would be a minor lane adjustment. It causes you to zig zag back and forth in your lane as you try to correct each time the steering wheel stick. It has happened to me multiple times on multi hour drives on the highway and persists until the end of the drive. The vehicle has not been inspected yet by any professionals and the first signs of the sticking issue appeared several weeks ago beginning this winter."
+  },
+  {
+   "odi": "11722620",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2026-02-07",
+   "filedDate": "2026-03-06",
+   "narrative": "My steering wheel becomes \"sticky\" when I am accelerating 40mph and up. It is hard to make minor corrections without potentially over correcting due to the stickiness."
+  },
+  {
+   "odi": "11725983",
+   "groups": [
+    "WHEELS_TIRES"
+   ],
+   "labels": [
+    "TIRES"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-11-07",
+   "filedDate": "2026-03-20",
+   "narrative": "I went to my dealership for the recall on November seventh of 2025 and the service crew notified me that my car did not have the lug nuts Honda was worried about."
+  },
+  {
+   "odi": "11728303",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2026-03-10",
+   "filedDate": "2026-03-31",
+   "narrative": "There’s a sticky notch in my steering that becomes noticeable at highway speeds. I see later models (2022-) already have been recalled by the exact issue is happening on my relatively new 2021 Civic"
+  },
+  {
+   "odi": "11731202",
+   "groups": [
+    "STEERING",
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "STEERING",
+    "LANE DEPARTURE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2026-04-12",
+   "filedDate": "2026-04-14",
+   "narrative": "The Steering Gearbox, Electronic Power Steering failed. The steering was resistant and sticks on the highway, causing jerking and overcorrection to control the vehicle. This was with both manual driving and Lane Assist. Took the vehicle to the local Honda dealership, they confirmed the problem, and replaced the steering gearbox, EPS, because it was still under warranty. However, this is the same exact part and this problem will occur again. The car did not display any warnings."
+  },
+  {
+   "odi": "11733110",
+   "groups": [
+    "ENGINE"
+   ],
+   "labels": [
+    "ENGINE"
+   ],
+   "crash": false,
+   "fire": true,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2026-04-17",
+   "filedDate": "2026-04-22",
+   "narrative": "While driving the car began to smoke from under hood and engine stopped. Interior and under hood flooded with smoke and fire under hood. This was a major fire, fire company put it out. No repairs were made or needed on car since purchase October 2024."
+  },
+  {
+   "odi": "11734939",
+   "groups": [
+    "POWERTRAIN"
+   ],
+   "labels": [
+    "POWER TRAIN"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2026-03-02",
+   "filedDate": "2026-04-30",
+   "narrative": "The clutch began slipping while driving vehicle. Lost power and could not accelerate while on highway."
+  },
+  {
+   "odi": "11735761",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2026-05-01",
+   "filedDate": "2026-05-05",
+   "narrative": "The steering wheel gets stuck in lock position making the steering wheel feel sticky. Issue happens at highway speeds of around 40-60mph causing to overcorrect while driving."
+  },
+  {
+   "odi": "11736942",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-11-19",
+   "filedDate": "2026-05-11",
+   "narrative": "At speeds between 40 and 70 my 2021 Honda Civic EX Hatchback steering feels sticky when making small adjustments. There is a slight resistant in steering when a slight correction is needed. Once that resistant is overcome, the steering wheel jerks in the direction of the correction potentially causing an over correction. This is a safety problem and can cause an accident. I am not seeing any warning lights or warning noises."
+  },
+  {
+   "odi": "11738707",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-01-22",
+   "filedDate": "2026-05-19",
+   "narrative": "Steering rack binds and requires extra effort to return to center. Specifically for me, when proceeding on a long curve that requires me to turn my steering wheel left more than like 40 degrees the steering will \"stick\" in place and won't automatically return to center when releasing the wheel requiring me manually start returning the wheel to center before it will auto center. It happens after having driven for about 20 or more minutes. It happens at smaller degrees when driving at highway speeds trying to keep the car centered in the lane. (Adjusting the wheel to the left more then 5 degrees will cause the steering wheel to stick left requiring manually effort to return to center.) I informed my dealership (Metro Honda of Jersey City) of the steering feeling sticky but they couldn't replicate it at the time."
+  },
+  {
+   "odi": "11739931",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2026-05-12",
+   "filedDate": "2026-05-25",
+   "narrative": "Vehicle: 2021 Honda Civic Mileage: Approximately 58,000 miles Over the past couple of months, I have experienced a steering issue that appears to be worsening. While driving at highway speeds, the steering wheel intermittently feels as though it “sticks” or catches near center, requiring constant small corrections to maintain a straight path. The steering does not feel smooth or normal and creates difficulty maintaining lane position comfortably. I have also noticed similar catching/resistance during sharper turns at moderate speeds. To attempt to resolve the issue, I have: * Replaced a flat tire * Had two separate wheel alignments performed *opened case with Honda directly Neither repair corrected the issue. The symptoms appear similar to “sticky steering” complaints and steering investigations reported on newer Honda Civic models. Because this issue affects steering control and highway driving, I believe it may present a potential safety concern. The problem occurs intermittently but repeatedly during normal driving conditions and is most noticeable at higher speeds."
+  },
+  {
+   "odi": "11743031",
+   "groups": [
+    "FUEL",
+    "ENGINE"
+   ],
+   "labels": [
+    "ENGINE",
+    "FUEL/PROPULSION SYSTEM"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2026-05-25",
+   "filedDate": "2026-06-09",
+   "narrative": "High pressure fuel pump issue diagnosed by mechanic. The models prior to mine up to and some 2021 vehicles were included in the recall but my VIN is not considered within the recall. My vehicle is a very early 2021 bought in 202 that likely has the same fuel filter as 2020sz"
+  },
+  {
+   "odi": "11743881",
+   "groups": [
+    "OTHER"
+   ],
+   "labels": [
+    "UNKNOWN OR OTHER"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-10-06",
+   "filedDate": "2026-06-13",
+   "narrative": "A/C System completely failed. During a diagnostic they found three components with refrigerant leaks. 1) Compressor Shaft Seal 2) A/C Condenser 3) Evaporator Core A certified Honda Service center completed the diagnostic. The issue first appeared in late 2025. During the winter I rarely use Air Conditioning but now in Spring/Summer it does not cool at all. Honda knows there is an issue with the Air Conditioning system on this generation of Honda Civic, they cover the Compressor shaft seal but not the other components, on an extended warranty. My main issue is that Honda covers replacement of the A/C Condenser for 2016-2020 Honda Civics, the last year of the generation is 2021 and it is not on the Extended Warranty bulletin. 2021 cars should be covered, it is the same exact generation. Not only that, the Evaporator core and any other Air Conditioning component should be cover as well. This is not normal wear and tear, my vehicle only has 40,000 miles."
+  },
+  {
+   "odi": "11745360",
+   "groups": [
+    "BRAKES",
+    "DRIVER_ASSIST",
+    "SPEED_CONTROL"
+   ],
+   "labels": [
+    "VEHICLE SPEED CONTROL",
+    "SERVICE BRAKES",
+    "FORWARD COLLISION AVOIDANCE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2026-06-01",
+   "filedDate": "2026-06-20",
+   "narrative": "Cruise control does not disengage upon electronic parking brake being engaged while moving, causing the car to accelerate aggressively after the brake is released. While it does disengage after enough speed is lost, it should disengage immediately as it does when the brake pedal is tapped"
+  },
+  {
+   "odi": "11746766",
+   "groups": [
+    "OTHER"
+   ],
+   "labels": [
+    "UNKNOWN OR OTHER"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2026-06-11",
+   "filedDate": "2026-06-26",
+   "narrative": "Spontaneous rear window shattering while parked. Problem not confirmed or reproduced Insurance claim filed for repair No warning lamps, messages or symptoms of impending problem."
+  },
+  {
+   "odi": "11749998",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-07-08",
+   "filedDate": "2026-07-13",
+   "narrative": "The contact owns a 2021 Honda Civic. The contact stated that while driving at an undisclosed speed, there was an abnormal clicking sound coming from the vehicle, and the steering wheel was sticking. The contact stated that the steering wheel was continuously turned while attempting to prevent it from sticking. No warning lights were illuminated. The contact stated that the failure was a persistent failure. The vehicle was taken to the dealer, where it was diagnosed with a power steering rack assembly failure. The contact was informed that the power steering rack assembly needed to be replaced. The vehicle was not repaired. The contact referenced an unknown recall; however, the VIN was not associated with a recall related to the failure. The manufacturer was made aware of the failure, and a case was filed. The failure mileage was approximately 36,000."
+  },
+  {
+   "odi": "11752576",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-10-15",
+   "filedDate": "2026-07-24",
+   "narrative": "The contact owns a 2021 Honda Civic. The contact stated that while driving on several occasions at various speeds, the steering wheel became firm and was sticking while driving. The contact used excessive force to turn the steering wheel while driving. The vehicle was not diagnosed or repaired. The manufacturer was notified of the failure. The failure mileage was approximately 15,000."
+  },
+  {
+   "odi": "11753123",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2026-07-27",
+   "filedDate": "2026-07-27",
+   "narrative": "Vehicle: 2021 Honda Civic Hatchback Current Mileage: ~24,400 miles Component: Steering / Electronic Power Steering (EPS) Gearbox / Steering Rack Summary of Issue: Vehicle is experiencing severe \"sticky steering\" (mechanical binding) in the Electronic Power Steering (EPS) assembly while driving, most noticeably at highway speeds. The steering wheel feels stuck when trying to make minor lane adjustments, requiring noticeable extra force to break free, which causes the vehicle to over-correct and weave. This is an active safety hazard that interferes with normal vehicle control. The vehicle has only ~24,400 miles. A Honda dealership diagnosed the issue as a faulty steering rack/gearbox requiring full replacement at a quoted cost of $5,000. This behavior matches the known defect detailed in NHTSA Campaign 24V-744 (gearbox worm gear binding/sticky steering) affecting millions of Honda vehicles sharing this same EPS architecture for 2022-2025 models. Requesting an investigation to expand coverage to 2021 models."
+  },
+  {
+   "odi": "11753496",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2026-07-24",
+   "filedDate": "2026-07-29",
+   "narrative": "Steering locks up at highway speeds. This vehicle has only 36,526 miles on the odometer. This is a serious safety issue and could easily cause a high speed crash. The dealer has road tested and confirms the problem. The dealer states the electric steering box is at fault. We are having the electric steering box replaced by the dealer."
+  },
+  {
+   "odi": "11754955",
+   "groups": [
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "FORWARD COLLISION AVOIDANCE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2026-07-24",
+   "filedDate": "2026-08-05",
+   "narrative": "while driving last week with my family, doing some grocery shopping, we got on the highway which is 75mph in our 2021 Honda Civic and it had a catastrophic failure on its ADAS system out of nowhere it stopped and made my car swerve off the road and applied the breaks like it detected a car in front of us, it took us from 75 to 0 pretty darn fast fortunately no one was behind us, after the event im not able to use any features that involve the camera which includes crucial features of the car including cruise control, i can't even see what any info that is supposed to be displayed on the dash, I took it to the dealership where they said that their ADAS system doing this's a common occurrence and that most likely the camera it self will need replacement, i truly believe this to be a very dangerous feature that should be looked into and if the camera is prone to getting messed up like they said they are there should be a recall on this equipment before there's a bad accident! also yes my vehicle is and can be inspected whenever it is needed and no we didn't have any problems whatsoever with the ADAS system before it just failed"
+  },
+  {
+   "odi": "11754981",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-03-12",
+   "filedDate": "2026-08-05",
+   "narrative": "Sticky steering, especially when it’s hot or humid. The issue has been going on since the car was at 60k miles, taken in multiple times and they don’t see and issue. It’s at 117k now issue still present. Same issue as the 2022-25 that got a recall"
+  },
+  {
+   "odi": "11759478",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2026-07-29",
+   "filedDate": "2026-08-25",
+   "narrative": "The contact owns a 2021 Honda Civic. The contact stated that while driving at an undisclosed speed, the contact experienced an intermittent failure, and the steering wheel became very firm and became difficult to turn. During the failure, the power steering became inoperable, causing several malfunctions, and several warning lights were simultaneously illuminated on the instrument panel. The vehicle was taken to an authorized dealer, and the technician diagnosed the vehicle and determined that the electronic power steering assembly needed to be replaced. The vehicle was not repaired. The manufacturer was notified of the failure. The failure mileage was 58,000."
+  },
+  {
+   "odi": "11760492",
+   "groups": [
+    "SUSPENSION"
+   ],
+   "labels": [
+    "SUSPENSION"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "1969-12-31",
+   "filedDate": "2026-08-28",
+   "narrative": "Struts good bad really quick"
+  },
+  {
+   "odi": "11761450",
+   "groups": [
+    "AIRBAGS"
+   ],
+   "labels": [
+    "AIR BAGS"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2026-08-31",
+   "filedDate": "2026-09-01",
+   "narrative": "Driving down street after pulling out of parking lot and driver’s side air bag employed for unknown reason."
+  },
+  {
+   "odi": "11762215",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2026-07-01",
+   "filedDate": "2026-09-04",
+   "narrative": "While I am driving there is a stickiness in my steering wheel and it causes me to overcorrect my steering and becomes an issue. Feels dangerous to me. This has gotten worse over time."
+  },
+  {
+   "odi": "11765597",
+   "groups": [
+    "STEERING",
+    "ELECTRICAL"
+   ],
+   "labels": [
+    "STEERING",
+    "ELECTRICAL SYSTEM"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2026-09-17",
+   "filedDate": "2026-09-20",
+   "narrative": "On September 17, 2026 at approximately 8:00 a.m. I was driving my 2021 Honda civic Lx with my children in the vehicle when multiple warning lights and system malfunction messages suddenly appeared on the dash board. The vehicle appeared to experience an electrical malfunction/ reset while still driving and I suddenly lost normal power- steering assistance. The steering wheel became extremely difficult to turn and control while the vehicle was moving.I was able to call for assistance and when jumper cables were hooked on to battery underneath the vehicles hood the vehicle engine was able to restart, then was able to get the vehicle home without a collision or injury. The sudden loss of steering assistance created a serious safety risk to me, my children and others on the road. I photographed multiple warnings displayed on the dash panel, including Electric Parking break problem and collision mitigation system problem. This vehicle has a documented history of electrical/ mechanical concerns and prior repairs, including battery and alternator replacement. The exact cause of this most recent failure is currently UNKNOWN. American Honda motor co. has also opened a case #[ID] regarding this incident. I am reporting this to NHTSA due to the sudden loss of power- steering assistance occured while the vehicle was actively being driven and could have resulted in a collision."
+  },
+  {
+   "odi": "11767602",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-05-01",
+   "filedDate": "2026-09-28",
+   "narrative": "When it is warm and humid, at highway speeds and slight turns, the steering sticks and the wheel does not recenter on its own. All driver assist features are off when this occurs. It takes additional force to unstick and causes overcorrection in the steering. Symptoms are consistent with the 11th gen civic recalls, yet mine is a 2021 and no recall yet. This is very scary and dangerous at highway speeds, a crash waiting to happen. Issues started before my 3 year/36k mile warranty ran out, and was taken to a Honda dealership which claimed they could not recreate the issue (drove around the block, checked for codes and checked suspension). No repairs were made by the dealership. This issue remains at current 5 years and 60k miles and seems to be getting worse (sticking harder). Issue more consistently noticeable in humid weather. No indicator lights."
+  },
+  {
+   "odi": "11771777",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2026-10-14",
+   "filedDate": "2026-10-17",
+   "narrative": "Sticky/notch feeling when going straight I over correct because of it stiffness of it it’s very dangerous"
+  },
+  {
+   "odi": "11771892",
+   "groups": [
+    "OTHER"
+   ],
+   "labels": [
+    "UNKNOWN OR OTHER"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2026-10-16",
+   "filedDate": "2026-10-18",
+   "narrative": "The infotainment and connectivity system in this 2021 Honda Civic EX suffers from critical, persistent hardware and software defects regarding Android Auto. The system continuously and unpredictably disconnects during active operation when wired, and fails to establish or maintain any reliable wireless connection. Due to a personal medical condition (topographical agnosia), I am entirely directionless and completely dependent on real-time turn-by-turn navigation to travel safely. When the infotainment system abruptly cuts out, maps vanish, forcing an immediate, dangerous choice between driving blindly or dangerously diverting visual attention down to a handheld mobile device while navigating traffic. This recurring equipment failure creates a severe, unacceptable safety hazard and driver distraction risk on public roadways. This was undisclosed to me at time of purchase, and actively prohibits me from safely driving the vehicle. Additionally, I am unable to connect wirelessly, which was also undisclosed. This is appears to be a known issue with the model according to internet forms, but was never actively recalled by Honda. The dealership has not been responsive in my request to reprocess a deal on a model that does not have this safety defect."
+  },
+  {
+   "odi": "11774591",
+   "groups": [
+    "STEERING"
+   ],
+   "labels": [
+    "STEERING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2026-10-04",
+   "filedDate": "2026-10-30",
+   "narrative": "“My 2021 Honda Civic experiences intermittent steering resistance. At approximately 0- plus speed, the steering feels sticky at or near TDC of the steering wheel, requiring a little nudge. to correct it. It occurs frequent during warm and/or humid conditions. The vehicle has approximately 81,000 miles. I just bought it so I don't know how long this has been happening in the past years. I will be training my son to drive in this car. So, I worry of it getting stuck. The dealer has not inspected the vehicle yet because they charge for the check.?"
+  },
+  {
+   "odi": "11777316",
+   "groups": [
+    "AIRBAGS"
+   ],
+   "labels": [
+    "AIR BAGS"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2026-11-11",
+   "filedDate": "2026-11-11",
+   "narrative": "My Honda Civic 2021 Hatchback EX has a passenger airbag light that comes on and should be part of a widespread recall, but my VIN is not showing up in their system as being recalled. Their own documentation states 2021 Civic Hatchback ALL Trims are eligible. VIN: [XXX] INFORMATION REDACTED PURSUANT TO THE FREEDOM OF INFORMATION ACT (FOIA), 5 U.S.C. 552(B)(6)"
+  }
+ ],
+ "recalls": [
+  {
+   "campaign": "23V458000",
+   "groups": [
+    "BRAKES"
+   ],
+   "componentPath": "SERVICE BRAKES, HYDRAULIC:FOUNDATION COMPONENTS:MASTER CYLINDER",
+   "reportReceivedDate": "2023-06-29",
+   "summary": "Honda (American Honda Motor Co.) is recalling certain 2020-2021 Civic, 2020-2023 Ridgeline, 2021-2023 Passport, 2021-2022 Pilot, and 2020 Acura MDX vehicles. The tie rod fastener that connects the brake booster and the brake master cylinder may have been improperly assembled during manufacturing, which can cause the brake master cylinder to separate from the booster assembly.",
+   "consequence": "Brake master cylinder separation can cause a loss of brake function and increase the risk of a crash.",
+   "remedy": "Dealers will inspect and repair the brake booster assembly as necessary, free of charge. Owner notification letters were mailed August 7, 2023. Owners may contact Honda customer service at [PHONE]. Honda's numbers for this recall are VEU, AEV, and ZET.",
+   "parkIt": false,
+   "parkOutSide": false,
+   "overTheAirUpdate": false
+  },
+  {
+   "campaign": "23V858000",
+   "groups": [
+    "FUEL"
+   ],
+   "componentPath": "FUEL SYSTEM, GASOLINE:DELIVERY:FUEL PUMP",
+   "reportReceivedDate": "2023-12-19",
+   "summary": "Honda (American Honda Motor Co.) is recalling certain 2013-2023 Honda Accord, Civic Coupe, Civic Sedan, Civic Hatchback, Civic Type R, CR-V, HR-V, Ridgeline, Odyssey, Acura ILX, MDX, MDX Hybrid, RDX, RLX, TLX, 2019-2022 Honda Insight, Passport, 2020 Honda CR-V Hybrid, 2018-2019 Honda Clarity PHEV, Fit, and 2015-2020 Honda Accord Hybrid, Pilot, Acura NSX vehicles. The fuel pump inside the fuel tank may fail.",
+   "consequence": "Fuel pump failure can cause an engine stall while driving, increasing the risk of a crash.",
+   "remedy": "Dealers will replace the fuel pump module, free of charge. Owner letters were mailed September 6, 2024. Owners may contact Honda customer service at [PHONE]. Honda's numbers for this recall are KGC and KGD. This recall is an expansion of NHTSA recall numbers 21V-215 and 20V-314.",
+   "parkIt": false,
+   "parkOutSide": false,
+   "overTheAirUpdate": false
+  },
+  {
+   "campaign": "24V064000",
+   "groups": [
+    "AIRBAGS"
+   ],
+   "componentPath": "AIR BAGS:SENSOR:OCCUPANT CLASSIFICATION:FRONT PASSENGER",
+   "reportReceivedDate": "2024-02-01",
+   "summary": "Honda (American Honda Motor Co.) is recalling certain 2020-2022 Pilot, Accord, Civic sedan, HR-V, Odyssey, 2020 Civic coupe, Fit, 2021-2022 Civic hatchback, 2021 Civic Type R, Insight, 2020-2021 CR-V, CR-V Hybrid, Passport, Ridgeline, Accord Hybrid, 2020 Acura MDX, 2022 Acura MDX, 2020-2022 Acura RDX, and 2020-2021 Acura TLX vehicles. The front passenger seat weight sensor may crack and short circuit, failing to suppress the air bag as intended.",
+   "consequence": "An air bag that deploys unintentionally during a crash can increase the risk of injury.",
+   "remedy": "Dealers will replace the seat weight sensors, free of charge. Owner notification letters were mailed March 28, 2024. This is a phased recall. Owners may contact Honda customer service at [PHONE]. Honda's numbers for these recalls are XHP and VHQ.",
+   "parkIt": false,
+   "parkOutSide": false,
+   "overTheAirUpdate": false
+  },
+  {
+   "campaign": "26V332000",
+   "groups": [
+    "AIRBAGS"
+   ],
+   "componentPath": "AIR BAGS:SENSOR:OCCUPANT CLASSIFICATION:FRONT PASSENGER",
+   "reportReceivedDate": "2026-05-22",
+   "summary": "Honda (American Honda Motor Co.) is recalling certain 2018-2021, 2023 Acura TLX, 2019-2024 RDX, 2017-2020, 2022-2026 MDX, 2017-2021, 2023, 2025 Honda Ridgeline, 2017-2022 Pilot, 2019-2021 Passport, 2018-2026 Odyssey, 2019-2022 Insight, 2019-2021 HR-V, 2018-2020 Fit, 2020-2022 CR-V Hybrid, 2017-2022 CR-V, 2017-2018, 2021 Civic Type R, 2017-2021 Civic hatchback, 2016-2020 Civic coupe, 2016-2022 Civic, 2017-2022 Accord Hybrid, and 2016-2022 Accord vehicles. The front passenger seat weight sensor may crack and short circuit, which can cause the air bags to deploy unintentionally during a crash.",
+   "consequence": "Air bags that deploy unintentionally during a crash increase the risk of injury.",
+   "remedy": "Dealers will replace the seat weight sensors, free of charge. Owner notification letters were mailed July 7, 2026. Owners may contact Honda's customer service at [PHONE]. Honda's numbers for this recall are BOL, WO9, OOA, WOM, XOH, NOC, POD, BOE, UOF, POB, EOG, AOI, QO8, TOJ, DO7, and SOK. This recall expands previous NHTSA recall number 24V064. Vehicle Identification Numbers (VINs) involved in this recall will be searchable on NHTSA.gov beginning May 29, 2026.",
+   "parkIt": false,
+   "parkOutSide": false,
+   "overTheAirUpdate": false
+  }
+ ],
+ "metrics": {
+  "unmappedLabels": 0,
+  "unmappedLabelList": [],
+  "unparsedDates": 0,
+  "excludedComplaints": 0,
+  "excludedRecalls": 0
+ },
+ "redaction": {
+  "version": 1,
+  "hits": {
+   "email": 0,
+   "url": 2,
+   "phone": 4,
+   "vin": 0,
+   "id": 1,
+   "address": 0,
+   "name": 0
+  }
+ }
+}

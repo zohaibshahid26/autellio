@@ -55,6 +55,10 @@ describe.each(presets)("preset $id", (p) => {
     if (p.id === "ford-escape-2022-fuel") {
       expect(r.b.flagged).toBe(true);
       expect(r.ceiling).toBe("WARRANTS_ENGINEERING_REVIEW");
+    } else if (p.id === "honda-civic-2019-fuel") {
+      // Added 2026-11-30: complaints keep coming after three fuel recalls; the checks alone reach Review.
+      expect(r.a.flagged || r.b.flagged).toBe(true);
+      expect(r.ceiling).toBe("WARRANTS_ENGINEERING_REVIEW");
     } else if (p.id === "honda-crv-2018-engine") {
       expect(r.a.flagged).toBe(true);
       expect(r.a.detail.rule).toBe("A2_NO_RECALL");

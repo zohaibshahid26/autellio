@@ -235,6 +235,8 @@ The preset vehicles are **selected in Phase 1** by screening snapshots. A preset
   - **2018 Honda CR-V, engine:** the recall-coverage story. It has 545 complaints, and there is no recall in 2017, 2018, or 2019.
   - **2022 Mazda CX-30, engine:** the control. It comes out "Insufficient evidence".
 
+  - **2019 Honda Civic, fuel system** (added 2026-11-30, the featured case): three fuel recalls, complaints still arriving. The checks reach "Warrants engineering review" and the Skeptic's doubts lower it to "Watch", which shows the second opinion changing an outcome.
+
   The screening table is in `PLAN.md`.
 
 ---

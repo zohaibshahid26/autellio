@@ -12,9 +12,10 @@ function report(key: string) {
 }
 
 describe("quick check", () => {
-  it("lists all 13 bundled vehicles with stable keys", () => {
+  it("lists all 18 bundled vehicles with stable keys", () => {
     const list = listSnapshotVehicles();
-    expect(list).toHaveLength(13);
+    expect(list).toHaveLength(18);
+    expect(list.map((v) => v.key)).toContain("HONDA_CIVIC_2019");
     expect(list.map((v) => v.key)).toContain("FORD_ESCAPE_2022");
     expect(list.map((v) => v.key)).toContain("HONDA_CR_V_2018");
   });

@@ -27,8 +27,8 @@
 | Step | Do this | What you'll see | Rubric criterion it shows |
 |---|---|---|---|
 | 1 | Open https://autellio.vercel.app | "Did the recall fix hold? AI agents find out.", a box to type any car, and a live demo replaying a real run: the orchestration map lights up whichever AI agent is working and animates each handoff, then ends on the verdict and three plain answers. Below: **What Autellio.ai does** (six steps) and **Why it takes AI agents** (filled from a real recorded run) | Presentation and live product |
-| 2 | Scroll to **Why it takes agents** | Each hard part of the problem next to what the agents did in the recorded Escape run: the cars it picked from code's options (and its own reason), quotes verified word for word, the Skeptic's doubts and the revision, and the evidence checks | Completeness and creativity: why a single prompt or a script couldn't do this |
-| 3 | Under **Recorded investigations**, press **Watch it** on the 2022 Ford Escape | The case page starts playing at once. The top panel shows the current step, a progress bar, the live map, and the agents' conversation. The left column lists all 15 steps, with tool calls, pivot choices and evidence gates | Completeness, technical execution |
+| 2 | Scroll to **Why it takes agents** | Each hard part of the problem next to what the agents did in the recorded 2019 Honda Civic run: the cars it picked from code's options (and its own reason), quotes verified word for word, the Skeptic's doubts and the revision, and the evidence checks | Completeness and creativity: why a single prompt or a script couldn't do this |
+| 3 | Under **Recorded investigations**, press **Watch it** on the 2019 Honda Civic | The case page starts playing at once. The top panel shows the current step, a progress bar, the live map, and the agents' conversation. The left column lists all 15 steps, with tool calls, pivot choices and evidence gates | Completeness, technical execution |
 | 4 | When it finishes, read the **Summary** | The verdict tag, what it means for a buyer, three questions answered in plain words, charts, the second opinion's doubts, and how the verdict was reached | Business value, presentation |
 | 5 | Switch to **Full investigation**, then select any finding | Its evidence highlights in the sources table. Open a complaint number to read the redacted NHTSA record | Technical execution: every number traced |
 | 6 | On any case page choose **Live run**, then **Run the AI agents live** | The real agents run now through the LiteLLM gateway, in about a minute, within hard caps. The meter shows calls, tokens and the gateway's own cost | Works end to end, live |
@@ -53,6 +53,7 @@ The three recorded cases:
 
 | Case | Why it was picked | Recorded verdict |
 |---|---|---|
+| 2019 Honda Civic, fuel system | Three fuel recalls: did any of them fix the problem? | Watch (the evidence alone pointed to "Warrants engineering review"; 4 of the Skeptic's 5 doubts lowered it) |
 | 2022 Ford Escape, fuel system | Complaints keep arriving after the recall fix | Warrants engineering review (the second opinion raised a doubt, and the findings were revised) |
 | 2018 Honda CR-V, engine | Hundreds of engine complaints, and no recall in any examined year | Warrants engineering review (6 doubts; the findings were revised and 2 doubts resolved) |
 | 2022 Mazda CX-30, engine | Control case: too little evidence, and the app says so | Insufficient evidence |

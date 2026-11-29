@@ -14,6 +14,7 @@ import { listSnapshotVehicles, loadPresets, loadVehicle, snapshotDate } from "@/
 import { storyFor } from "@/lib/data/stories";
 import { demoTimeline } from "@/lib/client/demo";
 import { stripRefs, type ActorLabel } from "@/lib/client/runView";
+import { plainLabel } from "@/lib/client/plainWords";
 import { DOUBT, DOUBT_KIND, plainAnswers } from "@/lib/client/plainAnswers";
 import { relabelForReplay } from "@/lib/replay/player";
 import { COMPONENT_GROUP_NAMES } from "@/lib/ingest/components";
@@ -21,9 +22,21 @@ import { hasValidReplay, loadReplay } from "@/lib/replay/store";
 
 /** Who uses the answer, and for which decision (SPEC §3), in plain words. */
 const AUDIENCE = [
-  { who: "Car marketplaces, lenders and insurers", asks: "Does this car need an inspection, a warning to the buyer, or a different price?" },
-  { who: "Quality teams at carmakers and suppliers", asks: "Did a recall miss some cars, and did the fix really work?" },
-  { who: "People buying a used car", asks: "Is this car's known problem actually fixed?" },
+  {
+    who: "Car marketplaces, lenders and insurers",
+    asks: "Does this car need an inspection, a warning to the buyer, or a different price?",
+    gets: "A verdict and the evidence to back a listing, a loan or a premium decision.",
+  },
+  {
+    who: "Quality teams at carmakers and suppliers",
+    asks: "Did a recall miss some cars, and did the fix really work?",
+    gets: "An early signal from public data, with every owner quote and recall traced.",
+  },
+  {
+    who: "People buying a used car",
+    asks: "Is this car's known problem actually fixed?",
+    gets: "One plain sentence to act on before they buy.",
+  },
 ];
 
 /** The workflow, in run order. Actor rule colors match the case page. */
@@ -105,7 +118,7 @@ export default function Home() {
                 After the first pass found {firstFinding ? `“${firstFinding.question.replace(/\?$/, "")}: ${firstFinding.answer.toLowerCase()}”` : "its first results"}, the
                 Investigator picked {list(chosen.map((c) => labelOf(c.optionId)))} from the {menu.length} options the orchestrator offered, and passed on {declined.length}.
               </p>
-              {disproveReason ? <p className="mt-2 border-l-[3px] border-ink pl-3 text-small text-graphite">Its reason, in its words: &ldquo;{clip(disproveReason, 180)}&rdquo;</p> : null}
+              {disproveReason ? <p className="mt-2 border-l-[3px] border-ink pl-3 text-small text-graphite">Its reason, in its words: &ldquo;{clip(plainLabel(disproveReason), 180)}&rdquo;</p> : null}
             </>
           ),
         },
@@ -274,11 +287,15 @@ export default function Home() {
           <h2 id="who-heading" className="font-display text-h2">
             Who it&apos;s for
           </h2>
+          <p className="prose-measure mt-2 text-h3 font-normal text-graphite">
+            Answering &ldquo;did the recall fix hold?&rdquo; by hand means reading hundreds of owner complaints and matching them against recall dates. Autellio.ai does it for any car in about a minute, and shows its sources.
+          </p>
           <ul className="mt-6 grid gap-8 md:grid-cols-3">
             {AUDIENCE.map((a) => (
               <li key={a.who} className="border-t-2 border-ink pt-4">
                 <h3 className="font-medium">{a.who}</h3>
                 <p className="mt-2 font-display text-h3 font-normal text-graphite">&ldquo;{a.asks}&rdquo;</p>
+                <p className="mt-2 text-small">{a.gets}</p>
               </li>
             ))}
           </ul>

@@ -62,6 +62,24 @@
       "focus": [
         "ENGINE"
       ]
+    },
+    {
+      "id": "honda-civic-2019",
+      "base": {
+        "make": "HONDA",
+        "model": "CIVIC",
+        "modelYear": 2019
+      },
+      "adjacentYears": [
+        2017,
+        2018,
+        2020,
+        2021
+      ],
+      "siblings": [],
+      "focus": [
+        "FUEL"
+      ]
     }
   ]
 }
