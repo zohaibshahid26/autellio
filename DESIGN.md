@@ -487,6 +487,7 @@ The audience includes car buyers and non-technical evaluators, so the case page 
 - **Every "See…" link** switches to Full investigation and scrolls to that section.
 - **Full investigation** keeps the numbered document (§6.13), now under the renamed sections.
 - **Glossary:** `Term` gives a short definition for NHTSA, complaint, recall, fix and second opinion. It opens on hover, focus or tap and closes on Esc or moving away. The definition is the button's accessible description.
+- **NHTSA everywhere (2026-11-30):** every visible "NHTSA" carries the glossary tooltip. Code-written strings use `NhtsaText`, which wraps each occurrence. Links (header and footer "NHTSA recalls") can't hold a button, so they carry the definition as a `title`. The exact disclaimer copy (DATA_AND_SAFETY §4) already spells the name out and is left as it is.
 
 ### 6.18 The agents, live; owner charts (2026-11-29)
 - **Agent conversation (`ConversationFeed`, built by `conversation()` in `runView.ts`):** the run as a chat between Investigator, Reader, Code and Skeptic.

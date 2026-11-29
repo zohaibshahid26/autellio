@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { COPY, attributionCopy } from "@/lib/config";
+import { NHTSA_TITLE, Term } from "./Term";
 
 /**
  * Site footer on the night band (DESIGN §6.21): wordmark and main links, then the required attribution
@@ -19,7 +20,7 @@ export function SiteFooter({ dataSnapshotDate }: { dataSnapshotDate: string }) {
               Autellio<span className="text-night-link">.ai</span>
             </span>
           </p>
-          <p className="prose-measure mt-2 text-small">AI agents investigate public NHTSA data to find out if a recall fix held. Code backs every number.</p>
+          <p className="prose-measure mt-2 text-small">AI agents investigate public <Term term="NHTSA">NHTSA</Term> data to find out if a recall fix held. Code backs every number.</p>
         </div>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 text-small">
           <Link href="/check" className="text-white/90 hover:text-white">
@@ -31,7 +32,7 @@ export function SiteFooter({ dataSnapshotDate }: { dataSnapshotDate: string }) {
           <Link href="/#how-it-works" className="text-white/90 hover:text-white">
             How it works
           </Link>
-          <a href="https://www.nhtsa.gov/recalls" target="_blank" rel="noreferrer" className="text-white/90 hover:text-white">
+          <a href="https://www.nhtsa.gov/recalls" title={NHTSA_TITLE} target="_blank" rel="noreferrer" className="text-white/90 hover:text-white">
             NHTSA recalls
           </a>
         </nav>

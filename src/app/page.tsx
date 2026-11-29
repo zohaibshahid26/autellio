@@ -4,7 +4,7 @@ import { PresetTable, type PresetRow } from "@/components/PresetTable";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { HeroDemo } from "@/components/HeroDemo";
-import { Term } from "@/components/Term";
+import { NhtsaText, Term } from "@/components/Term";
 import { QuickCarInput } from "@/components/QuickCarInput";
 import { VerdictChip } from "@/components/VerdictChip";
 import { AiBadge } from "@/components/AiBadge";
@@ -220,7 +220,7 @@ export default function Home() {
                   {s.actor === "Investigator" || s.actor === "Reader" || s.actor === "Skeptic" ? <AiBadge /> : null}
                 </p>
                 <h3 className="mt-3 font-display text-h3 font-semibold">{s.title}</h3>
-                <p className="mt-1 text-small text-graphite">{s.text}</p>
+                <p className="mt-1 text-small text-graphite"><NhtsaText>{s.text}</NhtsaText></p>
               </li>
             ))}
           </ol>

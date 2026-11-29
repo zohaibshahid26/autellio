@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NHTSA_TITLE } from "./Term";
 
 export function SiteHeader() {
   return (
@@ -21,7 +22,7 @@ export function SiteHeader() {
           <Link href="/#how-it-works" className="hidden hover:text-ink sm:inline">
             How it works
           </Link>
-          <a href="https://www.nhtsa.gov/recalls" className="hidden hover:text-ink md:inline" rel="noreferrer" target="_blank">
+          <a href="https://www.nhtsa.gov/recalls" title={NHTSA_TITLE} className="hidden hover:text-ink md:inline" rel="noreferrer" target="_blank">
             NHTSA recalls
           </a>
           <Link

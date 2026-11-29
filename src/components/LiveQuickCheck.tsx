@@ -7,6 +7,7 @@ import type { QuickCheckResult } from "@/lib/api/carSearch";
 import { partSlug } from "@/lib/client/partSlug";
 import { vehicleLabel } from "@/lib/defectMath/types";
 import { QuickCheckView } from "./QuickCheckView";
+import { NhtsaText, Term } from "./Term";
 
 type State = { state: "loading" } | { state: "ready"; result: QuickCheckResult } | { state: "error"; message: string };
 
@@ -66,7 +67,7 @@ export function LiveQuickCheck() {
             </div>
             {s.state === "ready" ? (
               <p className="tnum text-small text-graphite">
-                {s.result.source === "live" ? `Fetched live from NHTSA on ${s.result.dataSnapshotDate}` : `NHTSA data snapshot ${s.result.dataSnapshotDate}`}
+                <NhtsaText>{s.result.source === "live" ? `Fetched live from NHTSA on ${s.result.dataSnapshotDate}` : `NHTSA data snapshot ${s.result.dataSnapshotDate}`}</NhtsaText>
               </p>
             ) : null}
           </div>
@@ -75,7 +76,7 @@ export function LiveQuickCheck() {
       <main className="mx-auto w-full max-w-[1280px] px-4 py-8 sm:px-8">
         {s.state === "loading" ? (
           <div className="panel p-6" role="status">
-            <p className="font-display text-h3 font-semibold">Getting {label}&apos;s complaints and recalls from NHTSA</p>
+            <p className="font-display text-h3 font-semibold">Getting {label}&apos;s complaints and recalls from <Term term="NHTSA">NHTSA</Term></p>
             <p className="mt-1 text-graphite">This takes a few seconds the first time, and the neighbouring model years come too, for comparison.</p>
             <div className="mt-4 h-1.5 w-full max-w-[420px] overflow-hidden rounded-[2px] bg-rule">
               <div className="anim-typing h-full w-1/3 bg-chassis" />

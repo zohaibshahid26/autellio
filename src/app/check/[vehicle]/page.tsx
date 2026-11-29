@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { quickCheck } from "@/lib/client/quickCheck";
 import { familyVehicles, listSnapshotVehicles, loadPresets, loadVehicle, snapshotDate } from "@/lib/data/snapshots";
 import type { VehicleData } from "@/lib/defectMath/types";
+import { Term } from "@/components/Term";
 import { COMPONENT_GROUP_NAMES } from "@/lib/ingest/components";
 
 // Cache Components: every bundled car is prerendered; unknown keys get notFound().
@@ -55,7 +56,7 @@ export default async function QuickCheckPage({ params }: { params: Promise<{ veh
               </p>
             </div>
             <p className="tnum text-small text-graphite" title={report.comparedWith.join(", ")}>
-              NHTSA data snapshot {date}
+              <Term term="NHTSA">NHTSA</Term> data snapshot {date}
             </p>
           </div>
         </div>

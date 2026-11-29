@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { NhtsaText, Term } from "./Term";
 
 type Load<T> = { state: "idle" } | { state: "loading" } | { state: "ready"; items: T[] } | { state: "error"; message: string };
 
@@ -89,7 +90,7 @@ export function CarSearch({ bundledKeys }: { bundledKeys: string[] }) {
       }}
       aria-describedby="car-search-help"
     >
-      <h2 className="font-medium md:col-span-4">Or pick it from NHTSA&apos;s lists</h2>
+      <h2 className="font-medium md:col-span-4">Or pick it from <Term term="NHTSA">NHTSA</Term>&apos;s lists</h2>
       <label className="grid gap-1.5 text-small font-medium text-graphite">
         Model year
         <select
@@ -146,12 +147,12 @@ export function CarSearch({ bundledKeys }: { bundledKeys: string[] }) {
         Check this car
       </button>
       <p id="car-search-help" className={`text-small md:col-span-4 ${missing || error ? "text-ink" : "text-graphite"}`} aria-live="polite">
-        {missing ?? error ??
+        {missing ?? error ?? <NhtsaText>{
           (makes.state === "ready" && makes.items.length === 0
             ? "NHTSA lists no makes with complaints for that year."
             : models.state === "ready" && models.items.length === 0
               ? "NHTSA lists no models with complaints for that make and year."
-              : "Any car with complaints filed with NHTSA. The lists come straight from NHTSA.")}
+              : "Any car with complaints filed with NHTSA. The lists come straight from NHTSA.")}</NhtsaText>}
       </p>
     </form>
   );

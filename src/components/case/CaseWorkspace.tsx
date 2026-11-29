@@ -10,6 +10,7 @@ import { ACTOR_NAME } from "@/lib/client/plainWords";
 import { OrchestrationMap } from "../OrchestrationMap";
 import type { AutellioEvent, CaseFile, LedgerSource } from "@/lib/events/types";
 import { VerdictChip } from "../VerdictChip";
+import { Term } from "../Term";
 import { VerdictTag, verdictSubLabel } from "../VerdictTag";
 import { CASE_SECTIONS } from "./CaseSection";
 import { CheckPanels } from "./CheckPanels";
@@ -480,7 +481,7 @@ export function CaseWorkspace({ presetId, vehicle, group, question, dataSnapshot
                   {running ? <p className="tnum text-small text-graphite">{elapsed} s elapsed</p> : null}
                 </div>
                 <h2 id="live-heading" className="mt-1 font-display text-h2" aria-live="polite">
-                  {running ? (progress.currentName ?? (recorded ? "Starting" : "Getting this car's public record from NHTSA")) : "Investigation stopped"}
+                  {running ? (progress.currentName ?? (recorded ? "Starting" : <>Getting this car&apos;s public record from <Term term="NHTSA">NHTSA</Term></>)) : "Investigation stopped"}
                 </h2>
                 <div
                   role="progressbar"

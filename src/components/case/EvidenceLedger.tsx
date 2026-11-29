@@ -6,6 +6,7 @@ import type { CaseFile, LedgerEntry, LedgerSource } from "@/lib/events/types";
 import { COMPONENT_GROUP_NAMES } from "@/lib/ingest/components";
 import { CaseSection } from "./CaseSection";
 import { EvidenceChip } from "./EvidenceChip";
+import { NhtsaText } from "../Term";
 import { plainLabel, producedByLabel } from "@/lib/client/plainWords";
 
 /** Ledger sections, in reading order, keyed by the module that produced the entry. */
@@ -131,7 +132,7 @@ export function EvidenceLedger({
                       >
                         <td className="code whitespace-nowrap px-6 py-2 align-top text-[13px]">{e.id}</td>
                         <td className="px-3 py-2 align-top">
-                          <p>{plainLabel(e.label)}</p>
+                          <p><NhtsaText>{plainLabel(e.label)}</NhtsaText></p>
                           {e.kind === "quote" ? <p className="mt-0.5 italic">&ldquo;{String(e.value)}&rdquo;</p> : null}
                           <p className="mt-0.5 truncate text-small text-graphite" title={`Module: ${e.producedBy}`}>
                             {producedByLabel(e.producedBy)}
