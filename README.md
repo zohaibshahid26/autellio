@@ -32,7 +32,7 @@
 | 4 | When it finishes, read the **Summary** | The verdict tag, what it means for a buyer, three questions answered in plain words, charts, the second opinion's doubts, and how the verdict was reached | Business value, presentation |
 | 5 | Switch to **Full investigation**, then select any finding | Its evidence highlights in the sources table. Open a complaint number to read the redacted NHTSA record | Technical execution: every number traced |
 | 6 | Back on the home page, press **Run a live investigation** (or choose **Live run** on any case), then **Run the agents live** | The real agents run now through the LiteLLM gateway, in about a minute, within hard caps. The meter shows calls, tokens and the gateway's own cost | Works end to end, live |
-| 7 | Open **Check a car**, pick any of the 13 cars, then press **Run the agents on the {part}** | A free code-only check of every part, then a live agent investigation of the part you pick, on a car that has no recording | Business value and completeness: the agents work on any car, not only the demos |
+| 7 | Open **Check a car** and search any car (year, make, model), for example a 2020 Toyota Camry, then press **Run the agents on the {part}** | NHTSA data fetched live for that car and its neighbouring years, a free code-only check of every part, then a live agent investigation of the part you pick | Business value and completeness: the agents work on any car, not only the demos |
 | 8 | Try the CR-V and the Mazda CX-30 | One case flags a recall-coverage gap; the control case says plainly that the evidence is thin | Creativity: honest about uncertainty |
 
 ## The problem and who it's for
@@ -170,7 +170,9 @@ The recorded runs are real live runs saved as event streams. They are never hand
 |---|---|
 | `/` | The pitch and a live demo of a recorded run; the three ways to use the app, each with real measured facts; what each agent produced in one real investigation; the cases; who it's for |
 | `/case/{case}` | Watch a recorded investigation or run the agents live. A **Summary** of plain answers first, and the **Full investigation** one click away: second opinion, the three checks per car, complaint timeline, cited findings, every source, and a JSON export |
-| `/check` | A searchable list of the 13 cars with bundled data |
+| `/check` | Search any car NHTSA lists, or open one of the 13 bundled cars |
+| `/car` | The quick check of a searched car, with its NHTSA data fetched live |
+| `/car/investigate` | A live agent investigation of a searched car and part |
 | `/check/{car}` | A free, code-only quick check of every part of one car, with a button to run the agents on the part you pick |
 | `/investigate/{car}/{part}` | A live agent investigation of any bundled car and part: the same screens as a case, live-only |
 
@@ -231,6 +233,7 @@ The recorded runs are real live runs saved as event streams. They are never hand
    | `LITELLM_API_KEY` | your key |
    | `LITELLM_MODEL` | `claude-haiku` |
    | `AUTELLIO_LIVE_ENABLED` | `true` |
+   | `AUTELLIO_CUSTOM_VEHICLES` | `true` to search any car (fetched live from NHTSA) |
 
 | Command | What it does |
 |---|---|

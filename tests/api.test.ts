@@ -95,6 +95,24 @@ describe("POST /api/investigate", () => {
     expect(created).toBe(false);
   });
 
+  it("fetches a searched car on demand only when the flag is on, and only after the live gate passes", async () => {
+    const car = { make: "TOYOTA", model: "CAMRY", modelYear: 2020, focusComponent: "FUEL", mode: "live" };
+    let fetches = 0;
+    const prepareVehicle = async () => ((fetches += 1), false);
+    // Flag off: rejected without touching NHTSA.
+    expect((await handleInvestigate(post(car), deps({ prepareVehicle }))).status).toBe(400);
+    // Flag on, kill switch off: refused before any NHTSA request.
+    expect((await handleInvestigate(post(car), deps({ prepareVehicle, isCustomVehiclesEnabled: () => true, isLiveEnabled: () => false }))).status).toBe(503);
+    expect(fetches).toBe(0);
+    // Flag on, NHTSA has nothing: a clear 503 DATA_UNAVAILABLE, no LLM client created.
+    let created = false;
+    const res = await handleInvestigate(post(car), deps({ prepareVehicle, isCustomVehiclesEnabled: () => true, getLlm: () => ((created = true), new ScriptedLlm()) }));
+    expect(res.status).toBe(503);
+    expect((await res.json()).code).toBe("DATA_UNAVAILABLE");
+    expect(fetches).toBe(1);
+    expect(created).toBe(false);
+  });
+
   it("503 when the budget is exhausted", async () => {
     const res = await handleInvestigate(post({ presetId: "test-escape", mode: "live" }), deps({ isBudgetExhausted: () => true }));
     expect(res.status).toBe(503);

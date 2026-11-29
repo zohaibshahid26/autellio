@@ -647,6 +647,13 @@ Supersedes §6.14, §6.20's stepper and §6.24's stepper use. The map appears on
   - The evidence drawer looks records up by the car's key.
 - **When live runs are off:** the page says so in one line ("…this car has no recorded run. Watch one of the recorded cases instead.") and the Run button is disabled. It never shows an error page.
 
+### 6.27 Search any car (2026-11-29)
+- **`/check`:** opens with "Search any car": three linked lists (model year, make, model) from NHTSA's own lists, so only real cars can be picked. Under it, "Cars ready to open" keeps the bundled list.
+- **Where a search goes:** a bundled car opens its prerendered quick check; any other car opens `/car?year=&make=&model=`.
+- **`/car`:** says what it is doing while NHTSA data loads ("Getting {car}'s complaints and recalls from NHTSA…"), then shows the same quick-check view with "Fetched live from NHTSA on {date}". If the car can't be checked, a plain message offers "Pick another car" and "Try again".
+- **`/car/investigate`:** the live-only case workspace for a searched car and part, the same as §6.26.
+- **When search is switched off:** the lists say so in one line, and the bundled list still works.
+
 ## 7. Motion
 
 **One orchestrated moment:** the investigation itself, driven by real events. There are no decorative entrances, no scroll reveals, and no hover lifts.

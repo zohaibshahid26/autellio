@@ -18,12 +18,15 @@ import { partSlug } from "@/lib/client/partSlug";
 export function QuickCheckView({
   report,
   carKey,
+  agentsHref,
   defaultGroup,
   preset,
 }: {
   report: QuickReport;
   /** The car's snapshot key, for the live investigation link. */
   carKey: string;
+  /** Where "Run the agents" goes for a part; defaults to /investigate/{carKey}/{part}. */
+  agentsHref?: (group: ComponentGroup) => string;
   defaultGroup: ComponentGroup | null;
   preset: { id: string; group: ComponentGroup; name: string } | null;
 }) {
@@ -114,7 +117,7 @@ export function QuickCheckView({
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-3">
               {part.group !== "OTHER" ? (
-                <Link href={`/investigate/${carKey}/${partSlug(part.group)}`} className="btn btn-primary btn-lg">
+                <Link href={agentsHref ? agentsHref(part.group) : `/investigate/${carKey}/${partSlug(part.group)}`} className="btn btn-primary btn-lg">
                   Run the agents on the {partName}
                 </Link>
               ) : null}

@@ -74,6 +74,12 @@ export interface InvestigateDeps {
   siblings: () => readonly SiblingPair[];
   snapshotDate: (v: VehicleRef) => string;
   concurrency: ConcurrencyGate;
+  /**
+   * Fetch a car that has no bundled data (and its adjacent years) from NHTSA, so loadVehicle and
+   * hasVehicle can serve it. Resolves false when NHTSA has nothing for it. Only called when the
+   * custom-vehicles flag is on and the live-run gate has passed.
+   */
+  prepareVehicle?: (v: VehicleRef) => Promise<boolean>;
   now?: () => Date;
 }
 
@@ -108,6 +114,7 @@ export async function handleInvestigate(request: Request, deps: InvestigateDeps)
   let vehicle: VehicleRef;
   let focus: ComponentGroup | null = null;
   let caseIdPrefix = "custom";
+  let needsFetch = false;
   if ("presetId" in parsed.data) {
     const preset = deps.findPreset(parsed.data.presetId);
     if (!preset) return jsonError(400, "BAD_INPUT", "Unknown case.", { field: "presetId" });
@@ -117,10 +124,13 @@ export async function handleInvestigate(request: Request, deps: InvestigateDeps)
   } else {
     vehicle = { make: parsed.data.make, model: parsed.data.model, modelYear: parsed.data.modelYear };
     focus = (parsed.data.focusComponent as ComponentGroup | undefined) ?? null;
-    // Any car with bundled NHTSA data can be investigated live. Cars without bundled data would need a
-    // live NHTSA fetch, which stays behind the custom-vehicles flag.
-    if (!deps.hasVehicle(vehicle) && !deps.isCustomVehiclesEnabled()) {
-      return jsonError(400, "BAD_INPUT", "There's no bundled data for that car. Pick one from the list of cars.", { field: "make" });
+    // Any car with bundled NHTSA data can be investigated live. Any other car is fetched from NHTSA
+    // first, which the custom-vehicles flag controls.
+    if (!deps.hasVehicle(vehicle)) {
+      if (!deps.isCustomVehiclesEnabled() || !deps.prepareVehicle) {
+        return jsonError(400, "BAD_INPUT", "There's no bundled data for that car. Pick one from the list of cars.", { field: "make" });
+      }
+      needsFetch = true;
     }
   }
   const replayUrl = caseIdPrefix === "custom" ? undefined : replayUrlFor(caseIdPrefix);
@@ -129,6 +139,18 @@ export async function handleInvestigate(request: Request, deps: InvestigateDeps)
   // must be able to run it freely; the per-run caps and the key's own budget bound the spend.
   if (!deps.isLiveEnabled() || deps.isBudgetExhausted()) {
     return jsonError(503, "LIVE_DISABLED", "Live runs are switched off to protect the shared budget. Replays show the same investigation.", { replayUrl });
+  }
+  // A searched car: fetch its NHTSA data now (after the live gate, so a refused run costs no requests).
+  if (needsFetch) {
+    let ok = false;
+    try {
+      ok = (await deps.prepareVehicle?.(vehicle)) === true;
+    } catch {
+      ok = false;
+    }
+    if (!ok) {
+      return jsonError(503, "DATA_UNAVAILABLE", "NHTSA has no complaints or recalls for that car, or isn't responding right now. Try again, or pick another car.");
+    }
   }
   // Create the client before streaming, so a missing gateway config is a clean 503, not an empty stream.
   let llm: LlmPort;
@@ -201,6 +223,8 @@ export function handleReplay(request: Request, presetId: string, deps: ReplayDep
 // ---------------------------------------------------------------------------
 export interface EvidenceDeps {
   findPreset: (id: string) => PresetInfo | null;
+  /** For path "live": the searched car named by ?year=&make=&model=, or null. */
+  liveVehicle?: (q: URLSearchParams) => VehicleRef | null;
   /** A bundled car by its snapshot key (e.g. FORD_ESCAPE_2021), for live runs on any car. */
   findVehicleByKey?: (key: string) => VehicleRef | null;
   familyVehicles: (v: VehicleRef) => VehicleRef[];
@@ -210,11 +234,17 @@ export interface EvidenceDeps {
 }
 
 export function handleEvidence(request: Request, presetId: string, deps: EvidenceDeps): Response {
-  // The path segment is a case id (lowercase) or a bundled car's snapshot key (uppercase).
-  const isCase = /^[a-z0-9-]{1,64}$/.test(presetId);
+  // The path segment is a case id (lowercase), a bundled car's snapshot key (uppercase), or "live" for a
+  // searched car named by query parameters.
+  const isLive = presetId === "live";
+  const isCase = !isLive && /^[a-z0-9-]{1,64}$/.test(presetId);
   const isCar = /^[A-Z0-9_-]{3,64}$/.test(presetId);
-  if (!isCase && !isCar) return jsonError(400, "BAD_INPUT", "Unknown case.", { field: "presetId" });
-  const base = isCase ? (deps.findPreset(presetId)?.vehicle ?? null) : (deps.findVehicleByKey?.(presetId) ?? null);
+  if (!isLive && !isCase && !isCar) return jsonError(400, "BAD_INPUT", "Unknown case.", { field: "presetId" });
+  const base = isLive
+    ? (deps.liveVehicle?.(new URL(request.url).searchParams) ?? null)
+    : isCase
+      ? (deps.findPreset(presetId)?.vehicle ?? null)
+      : (deps.findVehicleByKey?.(presetId) ?? null);
   if (!base) return jsonError(404, "BAD_INPUT", "Unknown case.", { field: "presetId" });
   const rate = deps.limiter.check(clientKey(request.headers));
   if (!rate.ok) return jsonError(429, "RATE_LIMITED", "Too many requests. Try again shortly.", { retryAfterSec: rate.retryAfterSec });

@@ -24,7 +24,8 @@ export function ExcerptDrawer({ presetId, source, onClose }: { presetId: string;
     if (!source || !key) return;
     const ac = new AbortController();
     const q = source.type === "odi" ? `odi=${encodeURIComponent(source.id)}` : `campaign=${encodeURIComponent(source.id)}`;
-    fetch(`/api/evidence/${presetId}?${q}`, { signal: ac.signal })
+    // presetId may already carry a query (a searched car: "live?year=…&make=…&model=…").
+    fetch(`/api/evidence/${presetId}${presetId.includes("?") ? "&" : "?"}${q}`, { signal: ac.signal })
       .then(async (r) =>
         r.ok
           ? setResult({ key, data: (await r.json()) as Evidence })

@@ -46,6 +46,10 @@ src/
     check/page.tsx                   Check a car: make/model/year picker over the bundled snapshots
     check/[vehicle]/page.tsx         Free code-only quick check for one car (prerendered per snapshot; no LLM, no network)
     investigate/[vehicle]/[part]/page.tsx  Live agent investigation of any bundled car and part (prerendered per car × part with complaints; the case workspace, live-only)
+    car/page.tsx                     Quick check of any searched car (?year=&make=&model=); prerendered shell, data from /api/quick-check
+    car/investigate/page.tsx         Live agent investigation of any searched car and part; prerendered shell, live-only workspace
+    api/vehicles/route.ts            GET, model years, makes and models with NHTSA complaint data (search lists; CDN-cached a day)
+    api/quick-check/route.ts         GET, the code-only quick check of any car: bundled snapshot, or NHTSA fetched live
     api/investigate/route.ts         POST, live run, SSE        (maxDuration = 120)
     api/replay/[presetId]/route.ts   GET, recorded run, SSE     (maxDuration = 90)
     api/health/route.ts              GET, { liveEnabled, presets[], dataSnapshotDate, version }
@@ -299,6 +303,7 @@ interface Objection {
 ### `getVehicleData(vehicle, opts)` resolution order
 1. **Snapshot:** use `data/snapshots/{MAKE}_{MODEL}_{YEAR}.json` if it exists. This is always the path for presets and their menu vehicles.
    Any bundled car can be investigated live (`POST /api/investigate` with make, model, year and focus component): its snapshot is the data, exactly as for presets.
+   Any other car (flag on) is fetched by `nhtsa/live.ts` (`live-core.ts` is the testable core): the car and its adjacent years (±1, ±2), redacted through the same ingest, cached per instance. `POST /api/investigate` fetches only after the live gate passes; the quick-check and evidence routes use the same cache.
 2. **Live fetch** (cars without a snapshot only, stretch flag `AUTELLIO_CUSTOM_VEHICLES`):
    - Fetch the complaints and recalls endpoints with `AbortSignal.timeout(8000)`.
    - Retry at most 2 times with jittered backoff (500 ms, 1500 ms).

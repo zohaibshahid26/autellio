@@ -252,7 +252,7 @@ The preset vehicles are **selected in Phase 1** by screening snapshots. A preset
 - A public `*.vercel.app` deployment that matches the public GitHub repo
 
 ### Stretch (only after everything above passes)
-- Custom make/model/year in live mode (`AUTELLIO_CUSTOM_VEHICLES=true`), for cars with no bundled data. *Done for every bundled car (2026-11-29): any of the 13 cars and any part with complaints can be investigated live from its quick check, at `/investigate/{car}/{part}`, under the same caps. Cars without bundled data still need this flag and a live NHTSA fetch.*
+- Custom make/model/year in live mode (`AUTELLIO_CUSTOM_VEHICLES=true`), for cars with no bundled data. *Done (2026-11-29). Any of the 13 bundled cars can be investigated live from its quick check (`/investigate/{car}/{part}`). With the flag on, any car NHTSA lists can be searched (year, make, model from NHTSA's own lists) at `/check`. Its data is fetched live, redacted and cached, and the quick check (`/car`) and live agent run (`/car/investigate`) work for it, under the same caps.*
 - NHTSA investigations API to align spikes with investigation openings
 - A shareable read-only permalink for a completed replay
 
