@@ -12,6 +12,8 @@ export interface DemoFrame {
   step: number;
   stepName: string | null;
   working: ActorLabel | null;
+  /** The actor that handed the work to `working` (for the orchestration map's handoff), or null. */
+  from: ActorLabel | null;
   /** The newest conversation line at this moment, if one appeared. */
   message: ChatMessage | null;
 }
@@ -29,7 +31,17 @@ export function demoTimeline(events: AutellioEvent[]): DemoTimeline {
   let view = initialRunView();
   let seen = 0;
   let lastStep = -1;
+  // Handoffs follow who is shown working, frame by frame: the last different actor handed over.
+  let shown: ActorLabel | null = null;
+  let from: ActorLabel | null = null;
   const frames: DemoFrame[] = [];
+  const push = (f: Omit<DemoFrame, "from">) => {
+    if (f.working && f.working !== shown) {
+      from = shown;
+      shown = f.working;
+    }
+    frames.push({ ...f, from });
+  };
   for (const e of events) {
     view = reduceRun(view, e);
     const chat = conversation(view);
@@ -37,8 +49,8 @@ export function demoTimeline(events: AutellioEvent[]): DemoTimeline {
     const working = STEPS.find((s) => s.state === view.current)?.actor ?? null;
     const fresh = chat.slice(seen);
     seen = chat.length;
-    for (const m of fresh) frames.push({ t: e.t, step: p.done, stepName: p.currentName, working: m.actor, message: m });
-    if (!fresh.length && p.done !== lastStep) frames.push({ t: e.t, step: p.done, stepName: p.currentName, working, message: null });
+    for (const m of fresh) push({ t: e.t, step: p.done, stepName: p.currentName, working: m.actor, message: m });
+    if (!fresh.length && p.done !== lastStep) push({ t: e.t, step: p.done, stepName: p.currentName, working, message: null });
     lastStep = p.done;
   }
   // Lines can gain detail after they first appear (a car name arrives with its result): show each line in its final wording.

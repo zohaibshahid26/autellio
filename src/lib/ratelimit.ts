@@ -65,6 +65,5 @@ export function clientKey(headers: Headers): string {
   return fwd || headers.get("x-real-ip")?.trim() || "unknown";
 }
 
-export const liveRunLimiter = new SlidingWindowLimiter(RATE_LIMITS.LIVE_RUNS_PER_HOUR_PER_IP, 60 * 60_000);
 export const replayLimiter = new SlidingWindowLimiter(RATE_LIMITS.REPLAY_REQUESTS_PER_MIN_PER_IP, 60_000);
 export const liveConcurrency = new ConcurrencyGate(RATE_LIMITS.LIVE_CONCURRENCY_PER_INSTANCE);

@@ -14,20 +14,20 @@ export interface PresetRow {
   story: string;
 }
 
-/** The case docket (DESIGN §6.1): a table, not a card grid. */
+/** The case docket (DESIGN §6.1): a table, not a card grid. Each row starts its recorded run on open. */
 export function PresetTable({ rows }: { rows: PresetRow[] }) {
   return (
-    <div className="overflow-x-auto rounded-[10px] border border-rule bg-sheet">
+    <div className="relative overflow-x-auto rounded-[10px] border border-rule bg-sheet">
       <table className="w-full min-w-[760px] border-collapse text-left">
         <caption className="sr-only">Recorded investigations you can open</caption>
         <thead>
           <tr className="border-b border-rule text-small text-graphite">
-            <th scope="col" className="px-5 py-3 font-medium">Vehicle</th>
-            <th scope="col" className="px-5 py-3 font-medium">Component</th>
+            <th scope="col" className="px-5 py-3 font-medium">Car and question</th>
+            <th scope="col" className="px-5 py-3 font-medium">Part</th>
             <th scope="col" className="px-5 py-3 text-right font-medium">Complaints</th>
             <th scope="col" className="px-5 py-3 text-right font-medium">Recalls</th>
-            <th scope="col" className="px-5 py-3 font-medium">Recorded verdict</th>
-            <th scope="col" className="px-5 py-3"><span className="sr-only">Open</span></th>
+            <th scope="col" className="px-5 py-3 font-medium">Verdict</th>
+            <th scope="col" className="px-5 py-3"><span className="sr-only">Watch</span></th>
           </tr>
         </thead>
         <tbody>
@@ -36,7 +36,7 @@ export function PresetTable({ rows }: { rows: PresetRow[] }) {
               <th scope="row" className="px-5 py-4 text-left font-normal">
                 <span className="block text-h3 font-medium">
                   {r.vehicle}
-                  {r.control ? <span className="ml-3 align-middle text-small font-normal text-graphite">Control case</span> : null}
+                  {r.control ? <span className="ml-3 align-middle text-small font-normal text-graphite">Control</span> : null}
                 </span>
                 {r.story ? <span className="mt-0.5 block text-small text-graphite">{r.story}</span> : null}
               </th>
@@ -48,11 +48,11 @@ export function PresetTable({ rows }: { rows: PresetRow[] }) {
               </td>
               <td className="px-5 py-4 text-right">
                 <Link
-                  href={`/case/${r.id}`}
-                  className="btn btn-primary"
-                  aria-label={`Open case: ${r.vehicle}, ${r.component.toLowerCase()}`}
+                  href={`/case/${r.id}?play=1`}
+                  className="btn btn-secondary"
+                  aria-label={`Watch the investigation: ${r.vehicle}, ${r.component.toLowerCase()}`}
                 >
-                  Open case
+                  Watch it
                 </Link>
               </td>
             </tr>

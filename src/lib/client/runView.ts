@@ -40,10 +40,10 @@ export const GATE_NAMES: Record<string, string> = {
 };
 
 export const TOOL_NAMES: Record<string, string> = {
-  nhtsa_inspect_vehicle: "Inspect vehicle",
-  nhtsa_read_complaints: "Read complaints",
-  case_recheck: "Recheck a result",
-  case_get_ledger: "Look up evidence",
+  nhtsa_inspect_vehicle: "Looked at a related car",
+  nhtsa_read_complaints: "Read owner complaints",
+  case_recheck: "Rechecked a result",
+  case_get_ledger: "Looked up sources",
 };
 
 export type TraceLine =
@@ -209,6 +209,21 @@ export function progressOf(view: RunView): { done: number; total: number; curren
   const done = view.steps.filter((s) => s.status === "done" || s.status === "skipped" || s.status === "failed").length;
   const cur = view.steps.find((s) => s.state === view.current);
   return { done, total: view.steps.length, currentName: cur?.name ?? null };
+}
+
+/**
+ * Who is working now and who handed the work over, for the orchestration map. `from` is the actor of the
+ * most recent finished step before the current one whose actor differs. Skipped steps are not handoffs.
+ */
+export function handoffOf(view: RunView): { working: ActorLabel | null; from: ActorLabel | null } {
+  const idx = view.steps.findIndex((s) => s.state === view.current);
+  if (idx < 0) return { working: null, from: null };
+  const working = view.steps[idx].actor;
+  for (let i = idx - 1; i >= 0; i--) {
+    const s = view.steps[i];
+    if (s.status === "done" && s.actor !== working) return { working, from: s.actor };
+  }
+  return { working, from: null };
 }
 
 // ---------------------------------------------------------------------------

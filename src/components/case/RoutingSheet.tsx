@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { GATE_NAMES, TOOL_NAMES, progressOf, type RunView, type StepView, type TraceLine } from "@/lib/client/runView";
+import { DOUBT } from "@/lib/client/plainAnswers";
 import { BudgetMeter } from "./BudgetMeter";
 
 const GLYPH: Record<StepView["status"], string> = { pending: "·", running: "●", done: "✓", skipped: "–", failed: "✕" };
@@ -12,10 +13,18 @@ const ACTOR_RULE: Record<StepView["actor"], string> = {
   Skeptic: "border-l-redpencil",
 };
 
-function argsText(args: Record<string, unknown>): string {
-  return Object.entries(args)
-    .map(([k, v]) => `${k}: ${Array.isArray(v) ? v.join(", ") : String(v)}`)
-    .join("; ");
+/** Plain names for the three checks, as the reader sees them elsewhere. */
+const CHECK_WORD: Record<string, string> = { A: "Recall coverage", B: "After the fix", C: "Lasting or burst" };
+
+const title = (w: string) => w.charAt(0) + w.slice(1).toLowerCase();
+function carName(v: unknown): string | null {
+  if (typeof v === "string") return v;
+  if (v && typeof v === "object" && "make" in v && "model" in v && "modelYear" in v) {
+    const r = v as { make: string; model: string; modelYear: number };
+    const model = /[0-9-]/.test(r.model) ? r.model : r.model.split(" ").map(title).join(" ");
+    return `${r.modelYear} ${title(r.make)} ${model}`;
+  }
+  return null;
 }
 
 function shortSummary(summary?: string): string {
@@ -23,8 +32,12 @@ function shortSummary(summary?: string): string {
   try {
     const j = JSON.parse(summary.replace(/…"\[truncated[^\]]*\]"$/, ""));
     if (j.error) return `${j.error.code}: ${j.error.message}`;
-    if (Array.isArray(j.checks)) return j.checks.map((c: { check: string; flagged: boolean; label: string }) => `${c.check} ${c.flagged ? "▲" : "○"} ${c.label}`).join("; ");
-    if (j.checkId) return `${j.checkId}: ${j.flagged ? "flagged" : "not flagged"}, ${j.matchesReported ? "matches the reported result" : "differs from the reported result"}`;
+    if (Array.isArray(j.checks)) {
+      const car = carName(j.vehicle);
+      const parts = j.checks.map((c: { check: string; flagged: boolean; label: string }) => `${CHECK_WORD[c.check] ?? c.check} ${c.flagged ? "▲" : "○"} ${c.label}`);
+      return (car ? `${car}: ` : "") + parts.join("; ");
+    }
+    if (j.checkId) return `${CHECK_WORD[String(j.checkId).charAt(0)] ?? "Check"}: ${j.flagged ? "flagged" : "not flagged"}, ${j.matchesReported ? "same result as reported" : "differs from the reported result"}`;
     if (Array.isArray(j.excerpts)) return `${j.excerpts.length} complaint excerpt${j.excerpts.length === 1 ? "" : "s"} read`;
     if (Array.isArray(j.entries)) return `${j.entries.length} evidence entr${j.entries.length === 1 ? "y" : "ies"} read`;
   } catch {
@@ -39,10 +52,9 @@ function Line({ line }: { line: TraceLine }) {
       return (
         <li className="grid gap-0.5">
           <span>
-            <span className="code text-micro text-graphite">{line.tool}</span> {TOOL_NAMES[line.tool] ?? line.tool}
+            {TOOL_NAMES[line.tool] ?? line.tool}
             {line.ok === false ? <span className="text-redpencil"> ✕</span> : null}
           </span>
-          <span className="text-graphite">{argsText(line.args)}</span>
           {line.summary ? <span className="text-graphite">{shortSummary(line.summary)}</span> : null}
         </li>
       );
@@ -57,7 +69,7 @@ function Line({ line }: { line: TraceLine }) {
       return (
         <li className="grid gap-1">
           <span>
-            Focus: {line.focus.toLowerCase().replace(/_/g, " ")}; complaints to read: {line.strategy.replace(/_/g, " ")}
+            Focus: {line.focus.toLowerCase().replace(/_/g, " ")}. Complaints to read first: {line.strategy.replace(/_/g, " ")}
             {line.fallback ? " (code default plan)" : ""}
           </span>
           {line.hypotheses.map((h) => (
@@ -81,7 +93,7 @@ function Line({ line }: { line: TraceLine }) {
     case "objection":
       return (
         <li className="text-redpencil">
-          {line.severity === "high" ? "▲" : line.severity === "medium" ? "◆" : "○"} {line.id}, {line.severity}
+          {(DOUBT[line.severity as keyof typeof DOUBT] ?? DOUBT.low).glyph} {(DOUBT[line.severity as keyof typeof DOUBT] ?? DOUBT.low).word}
         </li>
       );
     case "revision":

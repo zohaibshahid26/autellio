@@ -8,17 +8,22 @@ import type { ComponentGroup } from "@/lib/ingest/components";
 import { Term } from "./Term";
 import { TONE } from "./case/CaseSummary";
 import { fmtDate } from "./case/format";
+import { partSlug } from "@/lib/client/partSlug";
 
 /**
  * The free, code-only quick check for one car (DESIGN §6.19). Pick a part; the three questions, the
- * related cars and the recalls follow it. No verdict: that needs the agents and the second opinion.
+ * related cars and the recalls follow it. No verdict here: the button runs the live agents on the chosen
+ * part (/investigate/{car}/{part}), and a recorded case is linked when one exists for that part.
  */
 export function QuickCheckView({
   report,
+  carKey,
   defaultGroup,
   preset,
 }: {
   report: QuickReport;
+  /** The car's snapshot key, for the live investigation link. */
+  carKey: string;
   defaultGroup: ComponentGroup | null;
   preset: { id: string; group: ComponentGroup; name: string } | null;
 }) {
@@ -108,22 +113,17 @@ export function QuickCheckView({
               quotes owners word for word, and a <Term term="second opinion">second opinion</Term> that can only lower the result.
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-3">
-              {preset ? (
-                <Link
-                  href={`/case/${preset.id}?play=1`}
-                  className="btn btn-primary btn-lg"
-                >
-                  Watch the agents investigate the {preset.name.toLowerCase()}
+              {part.group !== "OTHER" ? (
+                <Link href={`/investigate/${carKey}/${partSlug(part.group)}`} className="btn btn-primary btn-lg">
+                  Run the agents on the {partName}
                 </Link>
-              ) : (
-                <Link
-                  href="/#cases"
-                  className="btn btn-primary btn-lg"
-                >
-                  See the recorded agent investigations
+              ) : null}
+              {preset && preset.group === part.group ? (
+                <Link href={`/case/${preset.id}?play=1`} className="btn btn-secondary btn-lg">
+                  Watch the recorded investigation
                 </Link>
-              )}
-              <span className="text-small text-graphite">Free to watch, about 30 seconds.</span>
+              ) : null}
+              <span className="text-small text-graphite">A live run takes about a minute.{preset && preset.group === part.group ? " The recorded one is free and instant." : ""}</span>
             </div>
           </section>
 

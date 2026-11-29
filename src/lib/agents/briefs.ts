@@ -74,7 +74,7 @@ export function reviewBrief(vehicle: VehicleRef, focus: ComponentGroup, checks: 
     `Check results: ${json(checks.map(checkSummary))}`,
     ledgerLines(ledger),
     `Claims to review: ${json(claims.map((c) => ({ id: c.id, text: c.text, ledgerRefs: c.ledgerRefs, check: c.check })))}`,
-    `Tools: case_recheck, nhtsa_read_complaints, case_get_ledger. Output: call submit_review. Limits: at most 6 objections, each at most 280 characters; 2 turns.`,
+    `Tools: case_recheck (recheck a number or flag before objecting to it), nhtsa_read_complaints (test whether cited complaints support a claim), case_get_ledger (see what a cited entry measures). Output: call submit_review. Limits: at most 6 objections, each at most 400 characters; 2 turns.`,
   ].join("\n");
 }
 

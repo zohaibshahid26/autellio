@@ -55,7 +55,7 @@ export function CarIndex({ rows }: { rows: CarRow[] }) {
           {shown.length === rows.length ? `${rows.length} cars` : `${shown.length} of ${rows.length} cars`}
         </p>
       </div>
-      <div className="overflow-x-auto">
+      <div className="relative overflow-x-auto">
         <table className="w-full min-w-[720px] border-collapse text-left">
           <caption className="sr-only">Cars with public NHTSA data. Select a row to open its free quick check.</caption>
           <thead>

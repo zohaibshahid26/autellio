@@ -198,8 +198,7 @@ The verdict card always shows the line: **"Counts are not rates: no sales or fle
 | `MAX_RUN_TOKENS` | 80,000 total (input + output) per run |
 | `MAX_NARRATIVES_CODED` | 40 per run, in batches of at most 20: up to 30 base-vehicle narratives in round 1 and the rest for one pivot in round 2 |
 | Kill switch | `AUTELLIO_LIVE_ENABLED=false` disables live mode; replay keeps working |
-| Live passcode | Optional `LIVE_PASSCODE`: when set, live runs need it (header `x-autellio-passcode`). It is a budget lock, not an account: everything else stays open with no login, and the passcode goes in the submission notes |
-| Rate limit | Best-effort per-IP limiter (3 live runs/hour); the LiteLLM key budget is the hard backstop |
+| Open access | Live runs are open to every visitor: no passcode and no per-visitor quota (owner decision, 2026-11-29: judges must be able to use everything without friction). Spend is bounded by the per-run caps above, at most 2 concurrent live runs per instance, the kill switch, and the LiteLLM key's own budget |
 | Model reasoning mode | Sonnet calls send `thinking: {type: "between_tools"}`. The gateway's default extended thinking spent the entire output limit on hidden reasoning (probe, 2026-11-28). |
 
 When a cap is hit, the run stops, records the cap in the trace, and returns the best case file so far with the verdict computed from completed checks.
@@ -253,7 +252,7 @@ The preset vehicles are **selected in Phase 1** by screening snapshots. A preset
 - A public `*.vercel.app` deployment that matches the public GitHub repo
 
 ### Stretch (only after everything above passes)
-- Custom make/model/year in live mode (`AUTELLIO_CUSTOM_VEHICLES=true`)
+- Custom make/model/year in live mode (`AUTELLIO_CUSTOM_VEHICLES=true`), for cars with no bundled data. *Done for every bundled car (2026-11-29): any of the 13 cars and any part with complaints can be investigated live from its quick check, at `/investigate/{car}/{part}`, under the same caps. Cars without bundled data still need this flag and a live NHTSA fetch.*
 - NHTSA investigations API to align spikes with investigation openings
 - A shareable read-only permalink for a completed replay
 

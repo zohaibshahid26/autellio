@@ -4,16 +4,16 @@ import Link from "next/link";
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { COPY } from "@/lib/config";
 import { ApiError, streamEvents } from "@/lib/client/stream";
-import { STEPS, conversation, initialRunView, keyMoments, progressOf, reduceRun, stopRun, type ChatMessage, type Moment, type RunView } from "@/lib/client/runView";
+import { conversation, handoffOf, initialRunView, keyMoments, progressOf, reduceRun, stopRun, type ChatMessage, type Moment, type RunView } from "@/lib/client/runView";
 import { ConversationFeed } from "./ConversationFeed";
-import { AgentStage } from "../AgentStage";
+import { OrchestrationMap } from "../OrchestrationMap";
 import type { AutellioEvent, CaseFile, LedgerSource } from "@/lib/events/types";
 import { VerdictChip } from "../VerdictChip";
 import { VerdictTag, verdictSubLabel } from "../VerdictTag";
 import { CASE_SECTIONS } from "./CaseSection";
 import { CheckPanels } from "./CheckPanels";
 import { CaseSummary, TONE } from "./CaseSummary";
-import { plainAnswers } from "@/lib/client/plainAnswers";
+import { QUESTIONS, plainAnswers } from "@/lib/client/plainAnswers";
 import { ClaimsWithMargin } from "./ClaimsWithMargin";
 import { ErrorCard } from "./ErrorCard";
 import { EvidenceLedger } from "./EvidenceLedger";
@@ -34,22 +34,21 @@ export interface CaseWorkspaceProps {
   presetId: string;
   vehicle: string;
   group: string;
+  /** The plain question this case was chosen to answer. */
+  question: string;
   dataSnapshotDate: string;
   recordedAt: string | null;
   recordedCostUsd: number | null;
+  /** False for a car with no recorded run: the page is live-only. */
+  recorded?: boolean;
+  /** Body for POST /api/investigate; defaults to this case's preset. */
+  liveBody?: Record<string, unknown>;
+  /** Case id or car key the evidence drawer looks records up by; defaults to presetId. */
+  evidenceKey?: string;
+  back?: { href: string; label: string };
 }
 
 const fmtRecorded = (iso: string) => new Date(iso).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }) + " UTC";
-
-/** One field of the title block: a small label over its value. */
-function Field({ label, children, className = "" }: { label: string; children: React.ReactNode; className?: string }) {
-  return (
-    <div className={`min-w-0 px-4 py-3 ${className}`}>
-      <dt className="text-small text-graphite">{label}</dt>
-      <dd className="mt-0.5 truncate">{children}</dd>
-    </div>
-  );
-}
 
 /** One-line findings under the verdict; each links to the section that explains it. */
 function Findings({ caseFile }: { caseFile: CaseFile }) {
@@ -107,13 +106,18 @@ function KeyMoments({ moments, live }: { moments: Moment[]; live: boolean }) {
 
 /** The finished run's agent conversation, folded away by default under the short story. */
 function AgentConversation({ messages }: { messages: ChatMessage[] }) {
+  const [open, setOpen] = useState(false);
   if (messages.length === 0) return null;
+  // The feed renders only while open: a closed <details> still lays out its content, and some browsers
+  // count that height toward the page's scroll area, leaving blank space under the footer.
   return (
-    <details className="border-t border-rule px-6 py-4">
+    <details className="border-t border-rule px-6 py-4" onToggle={(e) => setOpen(e.currentTarget.open)}>
       <summary className="font-medium text-chassis">Read the agents&apos; conversation ({messages.length} messages)</summary>
-      <div className="mt-4">
-        <ConversationFeed messages={messages} live={false} working={null} />
-      </div>
+      {open ? (
+        <div className="mt-4">
+          <ConversationFeed messages={messages} live={false} working={null} />
+        </div>
+      ) : null}
     </details>
   );
 }
@@ -141,15 +145,13 @@ function SectionIndex({ active }: { active: string }) {
   );
 }
 
-export function CaseWorkspace({ presetId, vehicle, group, dataSnapshotDate, recordedAt, recordedCostUsd }: CaseWorkspaceProps) {
+export function CaseWorkspace({ presetId, vehicle, group, question, dataSnapshotDate, recordedAt, recordedCostUsd, recorded = true, liveBody, evidenceKey, back }: CaseWorkspaceProps) {
   const [view, dispatch] = useReducer(reducer, undefined, initialRunView);
-  const [mode, setMode] = useState<Mode>("replay");
+  const [mode, setMode] = useState<Mode>(recorded ? "replay" : "live");
+  const liveJson = JSON.stringify(liveBody ?? { presetId, mode: "live" });
   const [speed, setSpeed] = useState(2);
   const [liveEnabled, setLiveEnabled] = useState<boolean | null>(null);
-  const [passcodeRequired, setPasscodeRequired] = useState(false);
-  const [passcode, setPasscode] = useState("");
-  const [passcodeError, setPasscodeError] = useState(false);
-  const [rateLimitedMin, setRateLimitedMin] = useState<number | null>(null);
+  const [busy, setBusy] = useState(false);
   const [uiError, setUiError] = useState<string | null>(null);
   const [highlight, setHighlight] = useState<string[]>([]);
   const [focusToken, setFocusToken] = useState(0);
@@ -170,13 +172,14 @@ export function CaseWorkspace({ presetId, vehicle, group, dataSnapshotDate, reco
     const ac = new AbortController();
     fetch("/api/health", { signal: ac.signal })
       .then((r) => r.json())
-      .then((h: { liveEnabled?: boolean; livePasscodeRequired?: boolean }) => {
+      .then((h: { liveEnabled?: boolean }) => {
         setLiveEnabled(h.liveEnabled === true);
-        setPasscodeRequired(h.livePasscodeRequired === true);
+        // A link may ask for live mode; when live runs are off, fall back to the recorded run.
+        if (h.liveEnabled !== true && recorded) setMode("replay");
       })
       .catch(() => !ac.signal.aborted && setLiveEnabled(false));
     return () => ac.abort();
-  }, []);
+  }, [recorded]);
   useEffect(() => () => abort.current?.abort(), []);
 
   // "Watch an investigation" on the landing page links here with ?play=1: start the replay once.
@@ -237,31 +240,37 @@ export function CaseWorkspace({ presetId, vehicle, group, dataSnapshotDate, reco
           ? { method: "GET" }
           : {
               method: "POST",
-              headers: { "content-type": "application/json", ...(passcode ? { "x-autellio-passcode": passcode } : {}) },
-              body: JSON.stringify({ presetId, mode: "live" }),
+              headers: { "content-type": "application/json" },
+              body: liveJson,
             };
-      setPasscodeError(false);
+      setBusy(false);
       streamEvents(url, init, (e) => dispatch({ type: "event", e }), ac.signal).catch((err: unknown) => {
         if (ac.signal.aborted) return;
         if (err instanceof ApiError) {
-          if (err.code === "RATE_LIMITED" && err.retryAfterSec) setRateLimitedMin(Math.max(1, Math.ceil(err.retryAfterSec / 60)));
-          if (err.code === "PASSCODE_REQUIRED") {
-            setPasscodeRequired(true);
-            setPasscodeError(true);
+          if (err.code === "RATE_LIMITED") {
+            setBusy(true);
             dispatch({ type: "stop" });
             return;
           }
           if (err.code === "LIVE_DISABLED") {
             setLiveEnabled(false);
-            setMode("replay");
+            if (recorded) setMode("replay");
           }
-          setUiError(err.code === "NETWORK" ? `${err.message} Play the recorded investigation instead.` : err.message);
-        } else setUiError("The investigation stopped unexpectedly. Play the recorded investigation instead.");
+          const fallback = recorded ? " Play the recorded investigation instead." : " Try again in a moment, or watch one of the recorded cases.";
+          setUiError(err.code === "NETWORK" ? `${err.message}${fallback}` : err.message);
+        } else setUiError(`The investigation stopped unexpectedly.${recorded ? " Play the recorded investigation instead." : " Try again in a moment."}`);
         dispatch({ type: "stop" });
       });
     },
-    [presetId, speed, passcode],
+    [presetId, speed, liveJson, recorded],
   );
+
+  // "?mode=live" (from the landing page's live tile) opens with Live selected; the visitor still presses Run.
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("mode") !== "live") return;
+    const t = window.setTimeout(() => setMode("live"), 0);
+    return () => window.clearTimeout(t);
+  }, []);
 
   useEffect(() => {
     if (autoplayed.current || new URLSearchParams(window.location.search).get("play") !== "1") return;
@@ -313,7 +322,7 @@ export function CaseWorkspace({ presetId, vehicle, group, dataSnapshotDate, reco
   const progress = progressOf(view);
   const moments = keyMoments(view);
   const chat = conversation(view);
-  const working = STEPS.find((st) => st.state === view.current)?.actor ?? null;
+  const { working, from } = handoffOf(view);
   const pct = Math.round((progress.done / progress.total) * 100);
   const chatCounts = { Investigator: 0, Reader: 0, Code: 0, Skeptic: 0 };
   for (const m of chat) chatCounts[m.actor]++;
@@ -328,75 +337,44 @@ export function CaseWorkspace({ presetId, vehicle, group, dataSnapshotDate, reco
           ? "Investigation stopped. Results so far are shown below."
           : view.phase === "error"
             ? "Investigation stopped"
-            : "Ready to play";
-  const playLabel = mode === "replay" ? "Play investigation" : "Run investigation";
+            : "Ready";
+  const playLabel = mode === "replay" ? "Play the investigation" : "Run the agents live";
 
   return (
     <>
-      {/* Title block: the case's identity, like the title block of an engineering drawing (DESIGN §6.13). */}
+      {/* Case header: the car, the part, the question this case answers, and the one control strip. */}
       <div className="border-b border-rule bg-sheet">
         <div className="mx-auto max-w-[1280px] px-4 pb-5 pt-5 sm:px-8">
-          <Link href="/" className="text-small text-chassis underline-offset-2 hover:underline">
-            All cases
+          <Link href={back?.href ?? "/#cases"} className="text-small text-chassis underline-offset-2 hover:underline">
+            {back?.label ?? "All cases"}
           </Link>
-          <div className="mt-3 rounded-[10px] border border-ink/70">
-            <dl className="grid grid-cols-2 divide-rule md:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))] md:divide-x">
-              <div className="col-span-2 border-b border-rule px-4 py-3 md:col-span-1 md:border-b-0">
-                <dt className="sr-only">Vehicle and component</dt>
-                <dd>
-                  <h1 className="font-display text-h1 tracking-[-0.01em]">{vehicle}</h1>
-                  <p className="text-h3 font-normal text-graphite">{group}</p>
-                </dd>
-              </div>
-              <Field label="Case file">
-                <span className="code text-[13px]" title={cf?.caseId}>{cf?.caseId ?? "Not run yet"}</span>
-              </Field>
-              <Field label="Data snapshot" className="border-l border-rule md:border-l-0">
-                <span className="tnum">{dataSnapshotDate}</span>
-              </Field>
-              <Field label="Status" className="col-span-2 border-t border-rule md:col-span-1 md:border-t-0">
-                <span className="flex flex-wrap items-center gap-2">
-                  {level ? <VerdictChip level={level} /> : null}
-                  <span className={level ? "text-small text-graphite" : ""} aria-live="polite">
-                    {running ? `${view.mode === "live" ? "Running" : "Playing"}, step ${progress.done} of ${progress.total}` : statusLine}
-                  </span>
-                </span>
-              </Field>
-            </dl>
-            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-ink/70 bg-vellum/40 px-4 py-3">
-              <ModeSwitch
-                mode={mode}
-                onMode={setMode}
-                liveEnabled={liveEnabled}
-                speed={speed}
-                onSpeed={setSpeed}
-                disabled={running}
-                rateLimitedMin={rateLimitedMin}
-                passcodeRequired={passcodeRequired}
-                passcode={passcode}
-                onPasscode={(v) => {
-                  setPasscode(v);
-                  setPasscodeError(false);
-                }}
-                passcodeError={passcodeError}
-              />
-              <div className="flex items-center gap-3">
-                {view.mode === "replay" && recordedAt ? <span className="hidden text-small text-graphite md:inline">Recorded {fmtRecorded(recordedAt)}</span> : null}
-                {running ? (
-                  <button type="button" onClick={stop} className="btn btn-quiet btn-lg border-ink">
-                    Stop
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => start(mode)}
-                    disabled={mode === "live" && liveEnabled === false}
-                    className="btn btn-primary btn-lg"
-                  >
-                    {view.phase === "done" ? `${playLabel} again` : playLabel}
-                  </button>
-                )}
-              </div>
+          <div className="mt-3 flex flex-wrap items-start justify-between gap-x-8 gap-y-3">
+            <div className="min-w-0">
+              <h1 className="font-display text-h1 tracking-[-0.01em] sm:text-[2.5rem] sm:leading-[2.75rem]">
+                {vehicle}, <span className="text-graphite">{group.toLowerCase()}</span>
+              </h1>
+              {question ? <p className="prose-measure mt-1 text-h3 font-normal text-graphite">{question}</p> : null}
+            </div>
+            <p className="flex flex-wrap items-center gap-2 pt-2" aria-live="polite">
+              {level ? <VerdictChip level={level} /> : null}
+              <span className="text-small text-graphite">
+                {running ? `${view.mode === "live" ? "Running live" : "Playing"}, step ${progress.done} of ${progress.total}` : statusLine}
+              </span>
+            </p>
+          </div>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-4 rounded-[10px] border border-rule bg-vellum/50 px-4 py-3">
+            <ModeSwitch mode={mode} onMode={setMode} liveEnabled={liveEnabled} speed={speed} onSpeed={setSpeed} disabled={running} busy={busy} recordedAvailable={recorded} />
+            <div className="flex items-center gap-3">
+              {view.mode === "replay" && recordedAt ? <span className="hidden text-small text-graphite md:inline">Recorded {fmtRecorded(recordedAt)}</span> : null}
+              {running ? (
+                <button type="button" onClick={stop} className="btn btn-quiet btn-lg border-ink">
+                  Stop
+                </button>
+              ) : (
+                <button type="button" onClick={() => start(mode)} disabled={mode === "live" && liveEnabled === false} className="btn btn-primary btn-lg">
+                  {view.phase === "done" ? `${playLabel} again` : playLabel}
+                </button>
+              )}
             </div>
           </div>
         </div>
@@ -406,153 +384,160 @@ export function CaseWorkspace({ presetId, vehicle, group, dataSnapshotDate, reco
         <RoutingSheet view={view} recordedCostUsd={recordedCostUsd} />
 
         <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-6">
-          {uiError ? <ErrorCard message={uiError} onPlay={mode === "replay" ? undefined : () => { setMode("replay"); start("replay"); }} /> : null}
+          {uiError ? <ErrorCard message={uiError} onPlay={mode === "replay" || !recorded ? undefined : () => { setMode("replay"); start("replay"); }} /> : null}
           {view.phase === "error" && view.error ? (
-            <ErrorCard message={view.error.message} onPlay={() => { setMode("replay"); start("replay"); }} />
+            <ErrorCard message={view.error.message} onPlay={recorded ? () => { setMode("replay"); start("replay"); } : undefined} />
           ) : null}
 
-          {/* The case file: one document, numbered sections separated by rules. */}
           <article aria-label="Case file" className="panel">
             {cf ? (
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rule px-4 py-2.5">
-                <div role="radiogroup" aria-label="How much detail to show" className="inline-flex overflow-hidden rounded-[8px] border border-rule">
-                  {([
-                    ["summary", "Summary"],
-                    ["full", "Full investigation"],
-                  ] as const).map(([v, label]) => (
-                    <button
-                      key={v}
-                      type="button"
-                      role="radio"
-                      aria-checked={layout === v}
-                      onClick={() => setLayout(v)}
-                      className={`hit-control px-3 py-1.5 text-small font-medium transition-colors duration-100 ${layout === v ? "bg-ink text-white" : "text-ink hover:bg-chassis-tint"}`}
-                    >
-                      {label}
-                    </button>
-                  ))}
-                </div>
-                <p className="text-small text-graphite">{layout === "summary" ? "Plain answers first. Every detail is one click away." : "Every step, number, and source."}</p>
-              </div>
-            ) : null}
-            {cf && layout === "full" ? <SectionIndex active={active} /> : null}
-
-            <section id="verdict" aria-labelledby="verdict-heading" className="scroll-mt-16">
-              <h2 id="verdict-heading" className="sr-only">
-                Verdict
-              </h2>
-              <div className="grid gap-6 p-6 md:grid-cols-[300px_minmax(0,1fr)]">
-                <VerdictTag id="case" level={level} vehicle={vehicle} group={group} downgradedBy={view.verdict?.downgradedBy} stamp />
-                <div className="grid content-center gap-2">
-                  {level ? <p className="font-display text-h3 font-semibold">{verdictSubLabel(level)}</p> : null}
-                  {cf ? (
-                    <div className="mt-1 rounded-[10px] border border-rule bg-vellum/50 px-4 py-3">
-                      <h3 className="text-small font-medium text-graphite">What this means for you</h3>
-                      <p className="prose-measure mt-1">{cf.buyerSummary}</p>
-                      <a href="https://www.nhtsa.gov/recalls" target="_blank" rel="noreferrer" className="mt-1 inline-block text-small text-chassis underline-offset-2 hover:underline">
-                        Check a specific car&apos;s open recalls at nhtsa.gov
-                      </a>
-                    </div>
-                  ) : running ? (
-                    <div>
-                      <p className="font-display text-h3 font-semibold" aria-live="polite">
-                        {progress.currentName ? `Now: ${progress.currentName}` : "Starting"}
-                      </p>
-                      <div
-                        role="progressbar"
-                        aria-label="Investigation progress"
-                        aria-valuemin={0}
-                        aria-valuemax={progress.total}
-                        aria-valuenow={progress.done}
-                        className="mt-2 h-1.5 w-full max-w-[420px] overflow-hidden rounded-[2px] bg-rule"
-                      >
-                        <div className="h-full bg-chassis transition-[transform] duration-300 ease-out" style={{ width: "100%", transform: `translateX(${pct - 100}%)` }} />
-                      </div>
-                      <p className="mt-1.5 text-small text-graphite">
-                        Step {progress.done} of {progress.total}. Follow the agents below; the full case file appears when they finish.
-                      </p>
-                    </div>
-                  ) : (
-                    <p className="prose-measure text-graphite">
-                      Play the recorded investigation to watch the agents work step by step. It takes about 30 seconds at 2× and costs nothing.
-                    </p>
-                  )}
-                  <p className="text-small">{COPY.NO_RATES}</p>
-                  <p className="text-small text-graphite">Data snapshot {dataSnapshotDate}.{view.mode === "replay" && recordedAt ? ` Recorded run, ${fmtRecorded(recordedAt)}.` : ""}</p>
-                </div>
-              </div>
-              {cf && layout === "full" ? <Findings caseFile={cf} /> : null}
-              {cf && layout === "full" ? <KeyMoments moments={moments} live={false} /> : null}
-              {cf && layout === "full" ? <AgentConversation messages={chat} /> : null}
-            </section>
-
-            {cf && layout === "summary" ? (
-              <CaseSummary caseFile={cf} onFull={openFull} onExport={exportJson} exported={exported} story={
-                  <>
-                    <KeyMoments moments={moments} live={false} />
-                    <AgentConversation messages={chat} />
-                  </>
-                }
-              />
-            ) : cf ? (
               <>
-                <SkepticReview caseFile={cf} />
-                <CheckPanels caseFile={cf} highlight={highlight} onEvidence={showEvidence} />
-                <Timeline caseFile={cf} />
-                <ClaimsWithMargin caseFile={cf} highlight={highlight} onEvidence={showEvidence} />
-                <EvidenceLedger caseFile={cf} highlight={highlight} focusToken={focusToken} onSource={openSource} onClear={() => setHighlight([])} />
-                <div className="flex flex-wrap items-center gap-3 border-t border-rule px-6 py-5">
-                  <button
-                    type="button"
-                    onClick={exportJson}
-                    className="btn btn-secondary"
-                  >
-                    Download case file (JSON)
-                  </button>
-                  <span className="text-small text-graphite" aria-live="polite">
-                    {exported ? `Downloaded autellio-${cf.caseId}.json.` : "The full case file: checks, ledger, brief, objections, and caps used."}
-                  </span>
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rule px-4 py-2.5">
+                  <div role="radiogroup" aria-label="How much detail to show" className="inline-flex overflow-hidden rounded-[8px] border border-rule">
+                    {([
+                      ["summary", "Summary"],
+                      ["full", "Full investigation"],
+                    ] as const).map(([v, label]) => (
+                      <button
+                        key={v}
+                        type="button"
+                        role="radio"
+                        aria-checked={layout === v}
+                        onClick={() => setLayout(v)}
+                        className={`hit-control px-3 py-1.5 text-small font-medium transition-colors duration-100 ${layout === v ? "bg-ink text-white" : "text-ink hover:bg-chassis-tint"}`}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                  <p className="text-small text-graphite">{layout === "summary" ? "Plain answers first. Every detail is one click away." : "Every step, number, and source."}</p>
                 </div>
+                {layout === "full" ? <SectionIndex active={active} /> : null}
+
+                <section id="verdict" aria-labelledby="verdict-heading" className="scroll-mt-16">
+                  <h2 id="verdict-heading" className="sr-only">
+                    Verdict
+                  </h2>
+                  <div className="grid gap-6 p-6 md:grid-cols-[300px_minmax(0,1fr)]">
+                    <VerdictTag id="case" level={level} vehicle={vehicle} group={group} downgradedBy={view.verdict?.downgradedBy} stamp />
+                    <div className="grid content-center gap-2">
+                      {level ? <p className="font-display text-h3 font-semibold">{verdictSubLabel(level)}</p> : null}
+                      <div className="mt-1 rounded-[10px] border border-rule bg-vellum/50 px-4 py-3">
+                        <h3 className="text-small font-medium text-graphite">What this means for you</h3>
+                        <p className="prose-measure mt-1">{cf.buyerSummary}</p>
+                        <a href="https://www.nhtsa.gov/recalls" target="_blank" rel="noreferrer" className="mt-1 inline-block text-small text-chassis underline-offset-2 hover:underline">
+                          Check a specific car&apos;s open recalls at nhtsa.gov
+                        </a>
+                      </div>
+                      <p className="text-small">{COPY.NO_RATES}</p>
+                      <p className="text-small text-graphite">
+                        Data snapshot {dataSnapshotDate}.{view.mode === "replay" && recordedAt ? ` Recorded run, ${fmtRecorded(recordedAt)}.` : " Live run."}
+                      </p>
+                    </div>
+                  </div>
+                  {layout === "full" ? <Findings caseFile={cf} /> : null}
+                  {layout === "full" ? <KeyMoments moments={moments} live={false} /> : null}
+                  {layout === "full" ? <AgentConversation messages={chat} /> : null}
+                </section>
+
+                {layout === "summary" ? (
+                  <CaseSummary
+                    caseFile={cf}
+                    onFull={openFull}
+                    onExport={exportJson}
+                    exported={exported}
+                    story={
+                      <>
+                        <KeyMoments moments={moments} live={false} />
+                        <AgentConversation messages={chat} />
+                      </>
+                    }
+                  />
+                ) : (
+                  <>
+                    <SkepticReview caseFile={cf} />
+                    <CheckPanels caseFile={cf} highlight={highlight} onEvidence={showEvidence} />
+                    <Timeline caseFile={cf} />
+                    <ClaimsWithMargin caseFile={cf} highlight={highlight} onEvidence={showEvidence} />
+                    <EvidenceLedger caseFile={cf} highlight={highlight} focusToken={focusToken} onSource={openSource} onClear={() => setHighlight([])} />
+                    <div className="flex flex-wrap items-center gap-3 border-t border-rule px-6 py-5">
+                      <button type="button" onClick={exportJson} className="btn btn-secondary">
+                        Download case file (JSON)
+                      </button>
+                      <span className="text-small text-graphite" aria-live="polite">
+                        {exported ? `Downloaded autellio-${cf.caseId}.json.` : "The full case file: checks, sources, findings, doubts, and limits used."}
+                      </span>
+                    </div>
+                  </>
+                )}
               </>
             ) : running || chat.length > 0 ? (
-              <div className="border-t border-rule px-6 py-5">
+              /* While the agents work: what is happening now, who is working, and their conversation, first. */
+              <section aria-labelledby="live-heading" className="px-6 py-5">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="text-small font-medium text-graphite">{running ? "The agents, live" : "What the agents said"}</h3>
+                  <p className="text-small text-graphite">{running ? (view.mode === "live" ? "Live run" : "Recorded run") : "Stopped"}</p>
                   {running ? <p className="tnum text-small text-graphite">{elapsed} s elapsed</p> : null}
                 </div>
-                <div className="mt-3">
-                  <AgentStage working={running ? working : null} counts={chatCounts} finished={!running} />
+                <h2 id="live-heading" className="mt-1 font-display text-h2" aria-live="polite">
+                  {running ? (progress.currentName ?? "Starting") : "Investigation stopped"}
+                </h2>
+                <div
+                  role="progressbar"
+                  aria-label="Investigation progress"
+                  aria-valuemin={0}
+                  aria-valuemax={progress.total}
+                  aria-valuenow={progress.done}
+                  className="mt-3 h-1.5 w-full overflow-hidden rounded-[2px] bg-rule"
+                >
+                  <div className="h-full bg-chassis transition-[transform] duration-300 ease-out" style={{ width: "100%", transform: `translateX(${pct - 100}%)` }} />
                 </div>
-                <div className="mt-3">
+                <p className="mt-1.5 text-small text-graphite">
+                  Step {progress.done} of {progress.total}. {running ? "The answer appears here when the agents finish." : "Results so far are shown below. Press Play to start again."}
+                </p>
+                <div className="mt-5">
+                  <OrchestrationMap working={running ? working : null} from={running ? from : null} counts={chatCounts} finished={!running} />
+                </div>
+                <div className="mt-4">
                   <ConversationFeed messages={chat} live={running} working={running ? working : null} />
                 </div>
-              </div>
+              </section>
             ) : (
-              <div className="border-t border-rule px-6 py-5">
-                <h3 className="text-small font-medium text-graphite">This case file will contain</h3>
-                <ol className="mt-3 grid gap-x-8 gap-y-3 md:grid-cols-2">
-                  {CASE_SECTIONS.map((s, i) => (
-                    <li key={s.id} className="flex gap-3">
-                      <span className="tnum w-4 shrink-0 text-graphite">{i + 1}</span>
-                      <span>
-                        <span className="font-medium">{s.title}</span>
-                        <span className="block text-small text-graphite">{s.blurb}</span>
-                      </span>
-                    </li>
-                  ))}
-                </ol>
-                <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-rule pt-4">
-                  <button type="button" disabled className="btn btn-quiet text-graphite">
-                    Download case file (JSON)
-                  </button>
-                  <span className="text-small text-graphite">Available when the investigation finishes.</span>
+              /* Before the first run: who the agents are and what this case will answer. */
+              <section aria-labelledby="intro-heading" className="grid gap-6 px-6 py-6">
+                <div>
+                  <h2 id="intro-heading" className="font-display text-h2">
+                    Watch three AI agents investigate this car
+                  </h2>
+                  <p className="prose-measure mt-2 text-graphite">
+                    The investigator plans and picks cars to compare. The reader quotes owner complaints word for word. A second-opinion agent challenges the findings. Code does every count and sets the verdict.
+                  </p>
                 </div>
-              </div>
+                <OrchestrationMap working={null} from={null} counts={chatCounts} finished={false} />
+                <div>
+                  <h3 className="text-small font-medium text-graphite">This case answers three questions</h3>
+                  <ol className="mt-2 grid gap-2 md:grid-cols-3">
+                    {Object.values(QUESTIONS).map((q, i) => (
+                      <li key={q} className="flex gap-3 rounded-[10px] border border-rule px-4 py-3">
+                        <span className="tnum text-graphite">{i + 1}</span>
+                        <span>{q}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+                <div className="flex flex-wrap items-center gap-3 border-t border-rule pt-5">
+                  <button type="button" onClick={() => start(mode)} disabled={mode === "live" && liveEnabled === false} className="btn btn-primary btn-lg">
+                    {playLabel}
+                  </button>
+                  <span className="text-small text-graphite">
+                    {mode === "replay" ? "About 30 seconds at 2×. Nothing to sign in to, nothing to pay." : "Takes about a minute. Every step shows as it happens."}
+                  </span>
+                </div>
+              </section>
             )}
           </article>
         </div>
       </main>
-      <ExcerptDrawer presetId={presetId} source={drawer} onClose={closeDrawer} />
+      <ExcerptDrawer presetId={evidenceKey ?? presetId} source={drawer} onClose={closeDrawer} />
     </>
   );
 }

@@ -3,7 +3,6 @@
  * §8). Route files stay thin; these take plain Request objects and injected
  * dependencies, so they're unit-testable without Next.js or the network.
  */
-import { createHash, timingSafeEqual } from "node:crypto";
 import { z } from "zod";
 import type { LlmPort } from "../agents/port";
 import { isComponentGroup, type ComponentGroup } from "../ingest/components";
@@ -74,22 +73,8 @@ export interface InvestigateDeps {
   hasVehicle: (v: VehicleRef) => boolean;
   siblings: () => readonly SiblingPair[];
   snapshotDate: (v: VehicleRef) => string;
-  limiter: SlidingWindowLimiter;
   concurrency: ConcurrencyGate;
-  /** Shared live-run passcode, or null when none is required. */
-  livePasscode?: () => string | null;
   now?: () => Date;
-}
-
-/** Header that carries the live-run passcode. Kept out of the JSON body so the input schema stays strict. */
-export const PASSCODE_HEADER = "x-autellio-passcode";
-
-/** Constant-time comparison of a supplied passcode with the configured one (hashes equalize lengths). */
-export function passcodeMatches(supplied: string | null, expected: string): boolean {
-  if (!supplied) return false;
-  const a = createHash("sha256").update(supplied.trim()).digest();
-  const b = createHash("sha256").update(expected).digest();
-  return timingSafeEqual(a, b);
 }
 
 function stampOf(d: Date): string {
@@ -130,25 +115,20 @@ export async function handleInvestigate(request: Request, deps: InvestigateDeps)
     focus = preset.focusComponent;
     caseIdPrefix = preset.id;
   } else {
-    if (!deps.isCustomVehiclesEnabled()) {
-      return jsonError(400, "BAD_INPUT", "Custom vehicles are switched off. Choose one of the cases.", { field: "presetId" });
-    }
     vehicle = { make: parsed.data.make, model: parsed.data.model, modelYear: parsed.data.modelYear };
     focus = (parsed.data.focusComponent as ComponentGroup | undefined) ?? null;
+    // Any car with bundled NHTSA data can be investigated live. Cars without bundled data would need a
+    // live NHTSA fetch, which stays behind the custom-vehicles flag.
+    if (!deps.hasVehicle(vehicle) && !deps.isCustomVehiclesEnabled()) {
+      return jsonError(400, "BAD_INPUT", "There's no bundled data for that car. Pick one from the list of cars.", { field: "make" });
+    }
   }
   const replayUrl = caseIdPrefix === "custom" ? undefined : replayUrlFor(caseIdPrefix);
 
-  // S1 GATE_LIVE: kill switch, budget, per-IP rate, per-instance concurrency
+  // S1 GATE_LIVE: kill switch, budget, per-instance concurrency. No passcode and no per-IP quota: judges
+  // must be able to run it freely; the per-run caps and the key's own budget bound the spend.
   if (!deps.isLiveEnabled() || deps.isBudgetExhausted()) {
     return jsonError(503, "LIVE_DISABLED", "Live runs are switched off to protect the shared budget. Replays show the same investigation.", { replayUrl });
-  }
-  const expected = deps.livePasscode?.() ?? null;
-  if (expected && !passcodeMatches(request.headers.get(PASSCODE_HEADER), expected)) {
-    return jsonError(401, "PASSCODE_REQUIRED", "Live runs need the passcode from the submission notes. Replays need no passcode.", { replayUrl });
-  }
-  const rate = deps.limiter.check(clientKey(request.headers));
-  if (!rate.ok) {
-    return jsonError(429, "RATE_LIMITED", "Live run limit reached for now. Replay is available.", { retryAfterSec: rate.retryAfterSec, replayUrl });
   }
   // Create the client before streaming, so a missing gateway config is a clean 503, not an empty stream.
   let llm: LlmPort;
@@ -221,6 +201,8 @@ export function handleReplay(request: Request, presetId: string, deps: ReplayDep
 // ---------------------------------------------------------------------------
 export interface EvidenceDeps {
   findPreset: (id: string) => PresetInfo | null;
+  /** A bundled car by its snapshot key (e.g. FORD_ESCAPE_2021), for live runs on any car. */
+  findVehicleByKey?: (key: string) => VehicleRef | null;
   familyVehicles: (v: VehicleRef) => VehicleRef[];
   loadVehicle: (v: VehicleRef) => VehicleData | null;
   limiter: SlidingWindowLimiter;
@@ -228,15 +210,18 @@ export interface EvidenceDeps {
 }
 
 export function handleEvidence(request: Request, presetId: string, deps: EvidenceDeps): Response {
-  if (!/^[a-z0-9-]{1,64}$/.test(presetId)) return jsonError(400, "BAD_INPUT", "Unknown case.", { field: "presetId" });
-  const preset = deps.findPreset(presetId);
-  if (!preset) return jsonError(404, "BAD_INPUT", "Unknown case.", { field: "presetId" });
+  // The path segment is a case id (lowercase) or a bundled car's snapshot key (uppercase).
+  const isCase = /^[a-z0-9-]{1,64}$/.test(presetId);
+  const isCar = /^[A-Z0-9_-]{3,64}$/.test(presetId);
+  if (!isCase && !isCar) return jsonError(400, "BAD_INPUT", "Unknown case.", { field: "presetId" });
+  const base = isCase ? (deps.findPreset(presetId)?.vehicle ?? null) : (deps.findVehicleByKey?.(presetId) ?? null);
+  if (!base) return jsonError(404, "BAD_INPUT", "Unknown case.", { field: "presetId" });
   const rate = deps.limiter.check(clientKey(request.headers));
   if (!rate.ok) return jsonError(429, "RATE_LIMITED", "Too many requests. Try again shortly.", { retryAfterSec: rate.retryAfterSec });
   const q = new URL(request.url).searchParams;
   const odi = q.get("odi");
   const campaign = q.get("campaign");
-  const family = deps.familyVehicles(preset.vehicle).map(deps.loadVehicle).filter((d): d is VehicleData => d !== null);
+  const family = deps.familyVehicles(base).map(deps.loadVehicle).filter((d): d is VehicleData => d !== null);
   if (odi && /^\d{6,9}$/.test(odi)) {
     for (const d of family) {
       const c = d.complaints.find((x) => x.odi === odi);
@@ -289,8 +274,6 @@ export function handleEvidence(request: Request, presetId: string, deps: Evidenc
 export interface HealthDeps {
   isLiveEnabled: () => boolean;
   isBudgetExhausted: () => boolean;
-  /** Whether live runs need a passcode. Never exposes the passcode itself. */
-  livePasscodeRequired?: () => boolean;
   presets: () => (PresetInfo & { control: boolean })[];
   hasValidReplay: (id: string) => boolean;
   snapshotDate: (v: VehicleRef) => string;
@@ -308,7 +291,6 @@ export function handleHealth(deps: HealthDeps): Response {
   return Response.json(
     {
       liveEnabled: deps.isLiveEnabled() && !deps.isBudgetExhausted(),
-      livePasscodeRequired: deps.livePasscodeRequired?.() ?? false,
       presets,
       dataSnapshotDate: presets[0] ? deps.snapshotDate(presets[0].vehicle) : null,
       version: deps.version(),

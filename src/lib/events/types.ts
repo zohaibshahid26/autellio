@@ -17,7 +17,6 @@ export type ToolName = "nhtsa_inspect_vehicle" | "nhtsa_read_complaints" | "case
 export type SamplingStrategy = "post_remedy" | "recall_mentions" | "severity" | "recent";
 export type ErrorCode =
   | "BAD_INPUT"
-  | "PASSCODE_REQUIRED"
   | "LIVE_DISABLED"
   | "RATE_LIMITED"
   | "DATA_UNAVAILABLE"

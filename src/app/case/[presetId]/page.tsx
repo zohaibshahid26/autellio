@@ -6,6 +6,7 @@ import { findPreset, loadPresets, snapshotDate } from "@/lib/data/snapshots";
 import { vehicleLabel } from "@/lib/defectMath/types";
 import { COMPONENT_GROUP_NAMES } from "@/lib/ingest/components";
 import { loadReplay } from "@/lib/replay/store";
+import { storyFor } from "@/lib/data/stories";
 
 // Cache Components: prerender the shipped presets; unknown ids get notFound().
 export function generateStaticParams() {
@@ -31,6 +32,7 @@ export default async function CasePage({ params }: { params: Promise<{ presetId:
         presetId={preset.id}
         vehicle={vehicleLabel(preset.vehicle)}
         group={COMPONENT_GROUP_NAMES[preset.focusComponent]}
+        question={storyFor(preset.story)}
         dataSnapshotDate={date}
         recordedAt={replay.ok ? replay.replay.recordedAt : null}
         recordedCostUsd={replay.ok ? replay.replay.recordedCostUsd : null}

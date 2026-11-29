@@ -1,7 +1,7 @@
 // API handlers (PLAN checks 4.1–4.6 at the unit level): investigate, replay, health,
 // SSE framing, and rate limiting. Real Request/Response objects; no network, no LLM.
 import { describe, expect, it, vi } from "vitest";
-import { PASSCODE_HEADER, handleHealth, handleInvestigate, handleReplay, passcodeMatches, type InvestigateDeps } from "@/lib/api/handlers";
+import { handleHealth, handleInvestigate, handleReplay, type InvestigateDeps } from "@/lib/api/handlers";
 import { HEARTBEAT_FRAME, parseSse, sseFrame, sseStream } from "@/lib/events/sse";
 import type { AutellioEvent } from "@/lib/events/types";
 import { ConcurrencyGate, SlidingWindowLimiter, clientKey } from "@/lib/ratelimit";
@@ -24,7 +24,6 @@ function deps(over: Partial<InvestigateDeps> = {}, llm = new ScriptedLlm()): Inv
     hasVehicle: (v) => data.has(vehicleKey(v)),
     siblings: () => SIBLINGS,
     snapshotDate: () => "2026-11-28",
-    limiter: new SlidingWindowLimiter(3, 3_600_000),
     concurrency: new ConcurrencyGate(2),
     now: () => new Date("2026-11-28T12:00:00Z"),
     ...over,
@@ -72,9 +71,14 @@ describe("POST /api/investigate", () => {
     }
   });
 
-  it("400 for a custom vehicle while custom vehicles are switched off", async () => {
-    const res = await handleInvestigate(post({ make: "FORD", model: "ESCAPE", modelYear: 2022, mode: "live" }), deps());
-    expect(res.status).toBe(400);
+  it("runs live on any car with bundled data, and rejects a car without it while custom vehicles are off", async () => {
+    const ok = await handleInvestigate(post({ make: "FORD", model: "ESCAPE", modelYear: 2022, focusComponent: "FUEL", mode: "live" }), deps());
+    expect(ok.status).toBe(200);
+    expect(ok.headers.get("content-type")).toContain("text/event-stream");
+    await ok.text();
+    const missing = await handleInvestigate(post({ make: "TOYOTA", model: "CAMRY", modelYear: 2020, mode: "live" }), deps());
+    expect(missing.status).toBe(400);
+    expect((await missing.json()).code).toBe("BAD_INPUT");
   });
 
   it("points mode=replay requests to the replay route", async () => {
@@ -91,49 +95,6 @@ describe("POST /api/investigate", () => {
     expect(created).toBe(false);
   });
 
-  describe("live passcode (budget lock, not a login)", () => {
-    const LIVE = { presetId: "test-escape", mode: "live" };
-    const code = "synthetic-passcode-for-tests"; // synthetic
-
-    it("401 PASSCODE_REQUIRED with a replayUrl when the passcode is missing or wrong, without touching the LLM or the rate limit", async () => {
-      for (const header of [{}, { [PASSCODE_HEADER]: "wrong" }] as Record<string, string>[]) {
-        let created = false;
-        const limiter = new SlidingWindowLimiter(3, 3_600_000);
-        const res = await handleInvestigate(post(LIVE, "203.0.113.7", header), deps({ livePasscode: () => code, limiter, getLlm: () => ((created = true), new ScriptedLlm()) }));
-        expect(res.status).toBe(401);
-        expect(await res.json()).toMatchObject({ code: "PASSCODE_REQUIRED", replayUrl: "/case/test-escape?mode=replay" });
-        expect(created).toBe(false);
-        expect(limiter.check("203.0.113.7").ok).toBe(true); // the failed attempt didn't use a live-run slot
-      }
-    });
-
-    it("accepts the right passcode (surrounding spaces ignored) and streams the run", async () => {
-      const res = await handleInvestigate(post(LIVE, "203.0.113.7", { [PASSCODE_HEADER]: `  ${code} ` }), deps({ livePasscode: () => code }));
-      expect(res.status).toBe(200);
-      expect(res.headers.get("content-type")).toContain("text/event-stream");
-      await res.body?.cancel();
-    });
-
-    it("requires nothing when no passcode is configured", async () => {
-      const res = await handleInvestigate(post(LIVE), deps({ livePasscode: () => null }));
-      expect(res.status).toBe(200);
-      await res.body?.cancel();
-    });
-
-    it("the kill switch still wins over a correct passcode", async () => {
-      const res = await handleInvestigate(post(LIVE, "203.0.113.7", { [PASSCODE_HEADER]: code }), deps({ livePasscode: () => code, isLiveEnabled: () => false }));
-      expect(res.status).toBe(503);
-    });
-
-    it("passcodeMatches compares exactly", () => {
-      expect(passcodeMatches(code, code)).toBe(true);
-      expect(passcodeMatches(code.toUpperCase(), code)).toBe(false);
-      expect(passcodeMatches(code.slice(0, -1), code)).toBe(false);
-      expect(passcodeMatches(null, code)).toBe(false);
-      expect(passcodeMatches("", code)).toBe(false);
-    });
-  });
-
   it("503 when the budget is exhausted", async () => {
     const res = await handleInvestigate(post({ presetId: "test-escape", mode: "live" }), deps({ isBudgetExhausted: () => true }));
     expect(res.status).toBe(503);
@@ -144,18 +105,13 @@ describe("POST /api/investigate", () => {
     expect(res.status).toBe(503);
   });
 
-  it("429 RATE_LIMITED with retryAfterSec on the 4th live run from one IP in an hour (check 4.5)", async () => {
+  it("is open to every visitor: no passcode and no per-visitor quota (repeat runs from one address all stream)", async () => {
     const d = deps();
-    for (let i = 0; i < 3; i++) await (await handleInvestigate(post({ presetId: "test-escape", mode: "live" }), d)).text();
-    const res = await handleInvestigate(post({ presetId: "test-escape", mode: "live" }), d);
-    expect(res.status).toBe(429);
-    const body = await res.json();
-    expect(body.code).toBe("RATE_LIMITED");
-    expect(body.retryAfterSec).toBeGreaterThan(0);
-    // A different client is unaffected.
-    const other = await handleInvestigate(post({ presetId: "test-escape", mode: "live" }, "198.51.100.2"), d);
-    expect(other.status).toBe(200);
-    await other.text();
+    for (let i = 0; i < 5; i++) {
+      const res = await handleInvestigate(post({ presetId: "test-escape", mode: "live" }), d);
+      expect(res.status).toBe(200);
+      await res.text();
+    }
   });
 
   it("429 when the instance's live concurrency is full, and releases the slot when a run ends", async () => {
@@ -253,7 +209,6 @@ describe("GET /api/health (check 4.6)", () => {
     const text = await res.text();
     expect(JSON.parse(text)).toEqual({
       liveEnabled: false,
-      livePasscodeRequired: false,
       presets: [{ id: "test-escape", vehicle: BASE, focusComponent: "FUEL", control: false, hasReplay: true }],
       dataSnapshotDate: "2026-11-28",
       version: "abc1234",
@@ -261,15 +216,6 @@ describe("GET /api/health (check 4.6)", () => {
     expect(text).not.toContain(fakeKey);
     vi.unstubAllEnvs();
     expect(text).not.toMatch(/litellm|sk-|api_key|apiKey/i);
-  });
-
-  it("says whether live runs need a passcode, never the passcode itself", async () => {
-    vi.stubEnv("LIVE_PASSCODE", "synthetic-health-passcode"); // synthetic
-    const res = handleHealth({ isLiveEnabled: () => true, isBudgetExhausted: () => false, livePasscodeRequired: () => true, presets: () => [], hasValidReplay: () => false, snapshotDate: () => "x", version: () => "dev" });
-    const text = await res.text();
-    vi.unstubAllEnvs();
-    expect(JSON.parse(text).livePasscodeRequired).toBe(true);
-    expect(text).not.toContain("synthetic-health-passcode");
   });
 
   it("reports live as off when the budget is exhausted even if the flag is on", async () => {

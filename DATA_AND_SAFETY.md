@@ -316,7 +316,7 @@ All patterns are case-insensitive and run on every LLM-authored string. The verd
 |---|---|
 | Per run | `MAX_LLM_CALLS=12`, `MAX_RUN_TOKENS=80000`, `MAX_ROUNDS=2`, `MAX_BRANCHES=3`, `MAX_REVISIONS=1`, `MAX_NARRATIVES_CODED=40`; preflight before every call; shedding order (ARCHITECTURE §3) |
 | Per call | `max_tokens` per agent (AGENTS.md §1); at most 2 transport retries; 30 s timeout |
-| Per IP | 3 live runs/hour; 60 replay requests/min (best-effort, in-memory) |
+| Per IP | 60 replay requests/min (best-effort, in-memory). Live runs have no per-visitor quota or passcode, so judges are never blocked |
 | Per instance | 2 concurrent live runs; at most 3 parallel LLM calls per run (well under 60 RPM) |
 | Global | `AUTELLIO_LIVE_ENABLED` kill switch (default `false`); auto-disable for the instance on a budget-exhausted error; the LiteLLM key's own $25 cap |
 | Development | `npm test` and `npm run build` make zero LLM calls. Every real call logs model, tokens, latency, and gateway-reported cost. `npm run record` refuses to run without `--confirm-spend` and aborts past $1.00 of reported cost. Prefer recorded fixtures |

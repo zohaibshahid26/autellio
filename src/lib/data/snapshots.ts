@@ -104,3 +104,10 @@ export function listSnapshotVehicles(): { key: string; vehicle: VehicleRef }[] {
     })
     .sort((a, b) => a.vehicle.make.localeCompare(b.vehicle.make) || a.vehicle.model.localeCompare(b.vehicle.model) || a.vehicle.modelYear - b.vehicle.modelYear);
 }
+
+/** A bundled car by its snapshot key, or null. Only keys that list as snapshots resolve (no path input). */
+let vehicleIndex: { key: string; vehicle: VehicleRef }[] | null = null;
+export function findVehicleByKey(key: string): VehicleRef | null {
+  vehicleIndex ??= listSnapshotVehicles();
+  return vehicleIndex.find((v) => v.key === key)?.vehicle ?? null;
+}

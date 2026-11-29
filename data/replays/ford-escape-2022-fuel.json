@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
  "presetId": "ford-escape-2022-fuel",
- "recordedAt": "2026-11-28T16:24:54.409Z",
- "promptVersion": "v1",
+ "recordedAt": "2026-11-29T17:17:21.530Z",
+ "promptVersion": "v2",
  "models": {
   "investigator": "claude-sonnet-5-5",
   "reader": "claude-haiku",
@@ -17,7 +17,7 @@
   "MAX_NARRATIVES_CODED": 40
  },
  "dataSnapshotDate": "2026-11-28",
- "recordedCostUsd": 0.15903,
+ "recordedCostUsd": 0.1594,
  "events": [
   {
    "seq": 1,
@@ -25,7 +25,7 @@
    "actor": "code",
    "type": "run.started",
    "payload": {
-    "runId": "rec-20261128162412",
+    "runId": "rec-20261129171641",
     "mode": "live",
     "vehicle": {
      "make": "FORD",
@@ -46,7 +46,7 @@
   },
   {
    "seq": 2,
-   "t": 1,
+   "t": 0,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -56,7 +56,7 @@
   },
   {
    "seq": 3,
-   "t": 1,
+   "t": 0,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -66,7 +66,7 @@
   },
   {
    "seq": 4,
-   "t": 1,
+   "t": 0,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -76,7 +76,7 @@
   },
   {
    "seq": 5,
-   "t": 1,
+   "t": 0,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -86,7 +86,7 @@
   },
   {
    "seq": 6,
-   "t": 1,
+   "t": 0,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -96,7 +96,7 @@
   },
   {
    "seq": 7,
-   "t": 6,
+   "t": 2,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -106,7 +106,7 @@
   },
   {
    "seq": 8,
-   "t": 6,
+   "t": 2,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -116,20 +116,20 @@
   },
   {
    "seq": 9,
-   "t": 4264,
+   "t": 3849,
    "actor": "code",
    "type": "budget.update",
    "payload": {
     "calls": 1,
-    "tokensIn": 2324,
-    "tokensOut": 322,
-    "costEstimateUsd": 0.0087,
+    "tokensIn": 2438,
+    "tokensOut": 333,
+    "costEstimateUsd": 0.009,
     "capsHit": []
    }
   },
   {
    "seq": 10,
-   "t": 4276,
+   "t": 3861,
    "actor": "investigator",
    "type": "plan",
    "payload": {
@@ -138,17 +138,17 @@
      {
       "id": "H1",
       "check": "A",
-      "text": "Fuel system complaints (E-001) may be only partly covered by the existing fuel recalls (E-002); complaints describing symptoms outside recall scope would warrant engineering review."
+      "text": "Fuel system complaints (E-001) describe symptoms that the four fuel system recalls (E-002) do not cover, leaving a gap in recall coverage."
      },
      {
       "id": "H2",
       "check": "B",
-      "text": "If fuel complaints (E-001) continue to be filed after the recall remedy was available (E-002), the remedy may not fully address the reported symptoms; this could disprove adequacy of the fix."
+      "text": "Fuel system complaints continue to be filed after the recall remedy was available (E-001, E-002), which would suggest the fix did not resolve the reported problem."
      },
      {
       "id": "H3",
       "check": "C",
-      "text": "Fuel complaints (E-001) may be clustered in a short period tied to a specific build or event rather than a steady rise; the time shape would help distinguish these patterns."
+      "text": "Fuel system complaints (E-001) cluster in a specific period rather than spreading evenly over time, suggesting a discrete trigger rather than steady background reports."
      }
     ],
     "samplingStrategy": "post_remedy",
@@ -157,7 +157,7 @@
   },
   {
    "seq": 11,
-   "t": 4276,
+   "t": 3861,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -167,7 +167,7 @@
   },
   {
    "seq": 12,
-   "t": 4276,
+   "t": 3861,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -177,33 +177,33 @@
   },
   {
    "seq": 13,
-   "t": 7877,
+   "t": 7551,
    "actor": "code",
    "type": "budget.update",
    "payload": {
     "calls": 3,
-    "tokensIn": 5043,
-    "tokensOut": 1194,
-    "costEstimateUsd": 0.0094,
+    "tokensIn": 5225,
+    "tokensOut": 1199,
+    "costEstimateUsd": 0.0097,
     "capsHit": []
    }
   },
   {
    "seq": 14,
-   "t": 9775,
+   "t": 9386,
    "actor": "code",
    "type": "budget.update",
    "payload": {
     "calls": 3,
-    "tokensIn": 10451,
-    "tokensOut": 2749,
-    "costEstimateUsd": 0.0107,
+    "tokensIn": 10701,
+    "tokensOut": 2754,
+    "costEstimateUsd": 0.0111,
     "capsHit": []
    }
   },
   {
    "seq": 15,
-   "t": 9780,
+   "t": 9391,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -214,7 +214,7 @@
   },
   {
    "seq": 16,
-   "t": 9780,
+   "t": 9391,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -225,7 +225,7 @@
   },
   {
    "seq": 17,
-   "t": 9780,
+   "t": 9391,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -236,7 +236,7 @@
   },
   {
    "seq": 18,
-   "t": 9780,
+   "t": 9391,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -247,7 +247,7 @@
   },
   {
    "seq": 19,
-   "t": 9780,
+   "t": 9391,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -258,7 +258,7 @@
   },
   {
    "seq": 20,
-   "t": 9780,
+   "t": 9391,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -269,7 +269,7 @@
   },
   {
    "seq": 21,
-   "t": 9780,
+   "t": 9391,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -280,7 +280,7 @@
   },
   {
    "seq": 22,
-   "t": 9780,
+   "t": 9391,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -291,7 +291,7 @@
   },
   {
    "seq": 23,
-   "t": 9780,
+   "t": 9391,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -302,7 +302,7 @@
   },
   {
    "seq": 24,
-   "t": 9780,
+   "t": 9391,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -313,7 +313,7 @@
   },
   {
    "seq": 25,
-   "t": 9780,
+   "t": 9392,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -324,7 +324,7 @@
   },
   {
    "seq": 26,
-   "t": 9780,
+   "t": 9392,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -335,7 +335,7 @@
   },
   {
    "seq": 27,
-   "t": 9780,
+   "t": 9392,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -346,7 +346,7 @@
   },
   {
    "seq": 28,
-   "t": 9782,
+   "t": 9392,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -357,7 +357,7 @@
   },
   {
    "seq": 29,
-   "t": 9782,
+   "t": 9392,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -368,7 +368,7 @@
   },
   {
    "seq": 30,
-   "t": 9782,
+   "t": 9392,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -379,7 +379,7 @@
   },
   {
    "seq": 31,
-   "t": 9782,
+   "t": 9392,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -390,7 +390,7 @@
   },
   {
    "seq": 32,
-   "t": 9782,
+   "t": 9392,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -401,7 +401,7 @@
   },
   {
    "seq": 33,
-   "t": 9782,
+   "t": 9392,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -412,7 +412,7 @@
   },
   {
    "seq": 34,
-   "t": 9782,
+   "t": 9392,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -423,7 +423,7 @@
   },
   {
    "seq": 35,
-   "t": 9782,
+   "t": 9392,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -434,7 +434,7 @@
   },
   {
    "seq": 36,
-   "t": 9782,
+   "t": 9392,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -445,7 +445,7 @@
   },
   {
    "seq": 37,
-   "t": 9782,
+   "t": 9392,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -456,7 +456,7 @@
   },
   {
    "seq": 38,
-   "t": 9783,
+   "t": 9392,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -467,7 +467,7 @@
   },
   {
    "seq": 39,
-   "t": 9783,
+   "t": 9392,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -478,7 +478,7 @@
   },
   {
    "seq": 40,
-   "t": 9783,
+   "t": 9392,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -489,7 +489,7 @@
   },
   {
    "seq": 41,
-   "t": 9783,
+   "t": 9392,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -500,7 +500,7 @@
   },
   {
    "seq": 42,
-   "t": 9783,
+   "t": 9393,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -511,7 +511,7 @@
   },
   {
    "seq": 43,
-   "t": 9783,
+   "t": 9393,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -522,7 +522,7 @@
   },
   {
    "seq": 44,
-   "t": 9783,
+   "t": 9393,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -533,7 +533,7 @@
   },
   {
    "seq": 45,
-   "t": 9783,
+   "t": 9393,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -543,7 +543,7 @@
   },
   {
    "seq": 46,
-   "t": 9783,
+   "t": 9393,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -553,7 +553,7 @@
   },
   {
    "seq": 47,
-   "t": 9820,
+   "t": 9429,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -563,7 +563,7 @@
   },
   {
    "seq": 48,
-   "t": 9820,
+   "t": 9429,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -573,24 +573,24 @@
   },
   {
    "seq": 49,
-   "t": 12461,
+   "t": 11990,
    "actor": "code",
    "type": "budget.update",
    "payload": {
     "calls": 4,
-    "tokensIn": 12782,
-    "tokensOut": 3016,
-    "costEstimateUsd": 0.0187,
+    "tokensIn": 13239,
+    "tokensOut": 2987,
+    "costEstimateUsd": 0.0192,
     "capsHit": []
    }
   },
   {
    "seq": 50,
-   "t": 12462,
+   "t": 11992,
    "actor": "investigator",
    "type": "tool.call",
    "payload": {
-    "callId": "tooluse_2jjjyCfFa9ehSBT9ux79zv",
+    "callId": "tooluse_UdX7iCuaot4g4oXHhV4iCX",
     "tool": "nhtsa_inspect_vehicle",
     "args": {
      "optionId": "P2"
@@ -599,11 +599,11 @@
   },
   {
    "seq": 51,
-   "t": 12465,
+   "t": 11996,
    "actor": "code",
    "type": "tool.result",
    "payload": {
-    "callId": "tooluse_2jjjyCfFa9ehSBT9ux79zv",
+    "callId": "tooluse_UdX7iCuaot4g4oXHhV4iCX",
     "tool": "nhtsa_inspect_vehicle",
     "ok": true,
     "summary": "{\"vehicle\":{\"make\":\"FORD\",\"model\":\"ESCAPE\",\"modelYear\":2021},\"why\":\"Recall 22V859000 names the 2021 Ford Escape; not examined yet.\",\"groupComplaints\":77,\"checks\":[{\"checkId\":\"A:FORD_ESCAPE_2021\",\"check\":\"A\",\"flagged\":false,\"label\":\"No coverage gap found\",\"numbers\":{\"vehiclesExamined\":2,\"vehiclesCovered\":2,\"vehiclesWithGap\":0,\"largestGapComplaints\":0},\"ledgerRefs\":[\"E-067\",\"E-068\",\"E-069\",\"E-070\",\"E-071\",\"E-072\"]},{\"checkId\":\"B:FORD_ESCAPE_2021\",\"check\":\"B\",\"flagged\":true,\"label\":\"Complaints continue after remedy (21V625000)\",\"numbers\":{\"recallsInGroup\":4,\"filedAfterRemedy\":76,\"afterRemedyMentioningRepair\":51,\"verifiedRecurrenceQuotes\":0},\"ledgerRefs\":[\"E-073\",\"E-074\",\"E-075\",\"E-076\",\"E-077\",\"E-078\",\"E-079\",\"E-080\"]},{\"checkId\":\"C:FORD_ESCAPE_2021\",\"check\":\"C\",\"flagged\":true,\"label\":\"Sustained\",\"numbers\":{\"complaintsWithDate\":77,\"activeMonths\":27,\"activeQuarters\":15,\"busiestWindowComplaints\":10},\"ledgerRefs\":[\"E-081\",\"E-082\",\"E-083\",\"E-084\",\"E-085\",\"E-086\",\"E-087\",\"E-088\",\"E-089\",\"E-090\",\"E-091\",\"E-092\"]}]}",
@@ -640,11 +640,11 @@
   },
   {
    "seq": 52,
-   "t": 12466,
+   "t": 11996,
    "actor": "investigator",
    "type": "tool.call",
    "payload": {
-    "callId": "tooluse_3KBc2kMmPswfNEmUdv8BYv",
+    "callId": "tooluse_TkucoC9OoHgvvBZr0hurRJ",
     "tool": "nhtsa_inspect_vehicle",
     "args": {
      "optionId": "P3"
@@ -653,11 +653,11 @@
   },
   {
    "seq": 53,
-   "t": 12470,
+   "t": 12000,
    "actor": "code",
    "type": "tool.result",
    "payload": {
-    "callId": "tooluse_3KBc2kMmPswfNEmUdv8BYv",
+    "callId": "tooluse_TkucoC9OoHgvvBZr0hurRJ",
     "tool": "nhtsa_inspect_vehicle",
     "ok": true,
     "summary": "{\"vehicle\":{\"make\":\"FORD\",\"model\":\"BRONCO SPORT\",\"modelYear\":2022},\"why\":\"Recall 22V859000 names the 2022 Ford Bronco Sport; not examined yet.\",\"groupComplaints\":98,\"checks\":[{\"checkId\":\"A:FORD_BRONCO_SPORT_2022\",\"check\":\"A\",\"flagged\":false,\"label\":\"No coverage gap found\",\"numbers\":{\"vehiclesExamined\":2,\"vehiclesCovered\":2,\"vehiclesWithGap\":0,\"largestGapComplaints\":0},\"ledgerRefs\":[\"E-093\",\"E-094\",\"E-095\",\"E-096\",\"E-097\",\"E-098\"]},{\"checkId\":\"B:FORD_BRONCO_SPORT_2022\",\"check\":\"B\",\"flagged\":true,\"label\":\"Complaints continue after remedy (21V625000)\",\"numbers\":{\"recallsInGroup\":6,\"filedAfterRemedy\":98,\"afterRemedyMentioningRepair\":68,\"verifiedRecurrenceQuotes\":0},\"ledgerRefs\":[\"E-099\",\"E-100\",\"E-101\",\"E-102\",\"E-103\",\"E-104\",\"E-105\",\"E-106\"]},{\"checkId\":\"C:FORD_BRONCO_SPORT_2022\",\"check\":\"C\",\"flagged\":true,\"label\":\"Sustained\",\"numbers\":{\"complaintsWithDate\":98,\"activeMonths\":29,\"activeQuarters\":15,\"busiestWindowComplaints\":13},\"ledgerRefs\":[\"E-107\",\"E-108\",\"E-109\",\"E-110\",\"E-111\",\"E-112\",\"E-113\",\"E-114\",\"E-115\",\"E-116\",\"E-117\",\"E-118\"]}]}",
@@ -694,11 +694,11 @@
   },
   {
    "seq": 54,
-   "t": 12470,
+   "t": 12000,
    "actor": "investigator",
    "type": "tool.call",
    "payload": {
-    "callId": "tooluse_2ob0YPWry3AUp2BABWQ87O",
+    "callId": "tooluse_aePrCnP3Up6CmQKWTPOlgR",
     "tool": "nhtsa_inspect_vehicle",
     "args": {
      "optionId": "P6"
@@ -707,11 +707,11 @@
   },
   {
    "seq": 55,
-   "t": 12470,
+   "t": 12001,
    "actor": "code",
    "type": "tool.result",
    "payload": {
-    "callId": "tooluse_2ob0YPWry3AUp2BABWQ87O",
+    "callId": "tooluse_aePrCnP3Up6CmQKWTPOlgR",
     "tool": "nhtsa_inspect_vehicle",
     "ok": true,
     "summary": "{\"vehicle\":{\"make\":\"LINCOLN\",\"model\":\"CORSAIR\",\"modelYear\":2022},\"why\":\"Curated platform sibling (named together in recall summaries).\",\"groupComplaints\":2,\"checks\":[{\"checkId\":\"A:LINCOLN_CORSAIR_2022\",\"check\":\"A\",\"flagged\":false,\"label\":\"No coverage gap found\",\"numbers\":{\"vehiclesExamined\":2,\"vehiclesCovered\":1,\"vehiclesWithGap\":0,\"largestGapComplaints\":0},\"ledgerRefs\":[\"E-119\",\"E-120\",\"E-121\",\"E-122\",\"E-123\",\"E-124\"]},{\"checkId\":\"B:LINCOLN_CORSAIR_2022\",\"check\":\"B\",\"flagged\":false,\"label\":\"No recall for this component\",\"numbers\":{\"recallsInGroup\":0},\"ledgerRefs\":[\"E-125\",\"E-126\",\"E-127\",\"E-128\"]},{\"checkId\":\"C:LINCOLN_CORSAIR_2022\",\"check\":\"C\",\"flagged\":false,\"label\":\"Spike (recall-aligned)\",\"numbers\":{\"complaintsWithDate\":2,\"activeMonths\":2,\"activeQuarters\":2,\"busiestWindowComplaints\":1},\"ledgerRefs\":[\"E-129\",\"E-130\",\"E-131\",\"E-132\",\"E-133\",\"E-134\",\"E-135\",\"E-136\",\"E-137\",\"E-138\",\"E-139\",\"E-140\"]}]}",
@@ -744,20 +744,20 @@
   },
   {
    "seq": 56,
-   "t": 15811,
+   "t": 15450,
    "actor": "code",
    "type": "budget.update",
    "payload": {
     "calls": 5,
-    "tokensIn": 16654,
-    "tokensOut": 3436,
-    "costEstimateUsd": 0.0319,
+    "tokensIn": 17218,
+    "tokensOut": 3454,
+    "costEstimateUsd": 0.0331,
     "capsHit": []
    }
   },
   {
    "seq": 57,
-   "t": 15813,
+   "t": 15452,
    "actor": "investigator",
    "type": "pivot.decision",
    "payload": {
@@ -826,15 +826,15 @@
     "chosen": [
      {
       "optionId": "P2",
-      "rationale": "2021 Ford Escape: no coverage gap (E-067..E-072), but complaints filed after the remedy (E-073..E-080) and a sustained time pattern (E-081..E-092), matching the 2022 Escape. Warrants engineering review of remedy adequacy; no verified recurrence quotes."
+      "rationale": "2021 Ford Escape tested all three hypotheses: no coverage gap (E-067 to E-072), complaints filed after the remedy (E-073 to E-080), and a sustained pattern (E-081 to E-092). Same result as the base vehicle, so it supports H2 and H3 and gives no support for H1."
      },
      {
       "optionId": "P3",
-      "rationale": "2022 Bronco Sport: no coverage gap (E-093..E-098), but complaints continue after the remedy (E-099..E-106) and a sustained pattern (E-107..E-118). Cross-model consistency argues against a one-off build or event, so H3's clustering is not supported. Warrants engineering review."
+      "rationale": "2022 Bronco Sport shares recall 22V859000 and could have disproved the pattern. It showed no coverage gap (E-093 to E-098), complaints after the remedy (E-099 to E-106), and a sustained pattern (E-107 to E-118). That repeats the Escape findings in a different model."
      },
      {
       "optionId": "P6",
-      "rationale": "2022 Lincoln Corsair sibling is a disconfirming test: no recall for this component (E-125..E-128), no coverage gap (E-119..E-124), and a recall-aligned spike (E-129..E-140). The post-remedy pattern is not seen in this sibling."
+      "rationale": "2022 Lincoln Corsair is a platform sibling and served as a negative control. It has only 2 complaints, no recall for this component (E-125 to E-128), and no gap (E-119 to E-124). Its timing was recall-aligned (E-129 to E-140), so the pattern does not extend to it."
      }
     ],
     "declined": [
@@ -842,12 +842,12 @@
      "P4",
      "P5"
     ],
-    "stop": true
+    "stop": false
    }
   },
   {
    "seq": 58,
-   "t": 15813,
+   "t": 15452,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -857,7 +857,7 @@
   },
   {
    "seq": 59,
-   "t": 15813,
+   "t": 15452,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -867,31 +867,32 @@
   },
   {
    "seq": 60,
-   "t": 18881,
+   "t": 18462,
    "actor": "code",
    "type": "budget.update",
    "payload": {
     "calls": 6,
-    "tokensIn": 19843,
-    "tokensOut": 4235,
-    "costEstimateUsd": 0.0326,
+    "tokensIn": 20475,
+    "tokensOut": 4282,
+    "costEstimateUsd": 0.0338,
     "capsHit": []
    }
   },
   {
    "seq": 61,
-   "t": 18881,
+   "t": 18465,
    "actor": "code",
    "type": "gate.result",
    "payload": {
-    "gate": "G3_QUOTE",
-    "subject": "ODI 11777798",
-    "pass": true
+    "gate": "G6_SCHEMA",
+    "subject": "reader.r2 tag 1",
+    "pass": false,
+    "reason": "failureMode: Invalid option: expected one of \"stall_or_power_loss\"|\"leak\"|\"fire_or_smoke\"|\"noise_or_vibration\"|\"warning_light\"|\"no_start\"|\"braking_loss\"|\"steering_loss\"|\"electrical_fault\"|\"other\"|\"unclear\""
    }
   },
   {
    "seq": 62,
-   "t": 18881,
+   "t": 18465,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -902,7 +903,7 @@
   },
   {
    "seq": 63,
-   "t": 18881,
+   "t": 18465,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -913,7 +914,7 @@
   },
   {
    "seq": 64,
-   "t": 18881,
+   "t": 18465,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -924,7 +925,7 @@
   },
   {
    "seq": 65,
-   "t": 18881,
+   "t": 18466,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -935,7 +936,7 @@
   },
   {
    "seq": 66,
-   "t": 18882,
+   "t": 18466,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -946,7 +947,7 @@
   },
   {
    "seq": 67,
-   "t": 18882,
+   "t": 18466,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -957,7 +958,7 @@
   },
   {
    "seq": 68,
-   "t": 18882,
+   "t": 18466,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -968,7 +969,7 @@
   },
   {
    "seq": 69,
-   "t": 18882,
+   "t": 18466,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -979,7 +980,7 @@
   },
   {
    "seq": 70,
-   "t": 18882,
+   "t": 18466,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -990,7 +991,7 @@
   },
   {
    "seq": 71,
-   "t": 18893,
+   "t": 18473,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -1000,7 +1001,7 @@
   },
   {
    "seq": 72,
-   "t": 18893,
+   "t": 18474,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -1010,20 +1011,20 @@
   },
   {
    "seq": 73,
-   "t": 25647,
+   "t": 25795,
    "actor": "code",
    "type": "budget.update",
    "payload": {
     "calls": 7,
-    "tokensIn": 28810,
-    "tokensOut": 5272,
-    "costEstimateUsd": 0.0637,
+    "tokensIn": 29589,
+    "tokensOut": 5407,
+    "costEstimateUsd": 0.0663,
     "capsHit": []
    }
   },
   {
    "seq": 74,
-   "t": 25652,
+   "t": 25798,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -1033,7 +1034,7 @@
   },
   {
    "seq": 75,
-   "t": 25652,
+   "t": 25798,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -1043,7 +1044,7 @@
   },
   {
    "seq": 76,
-   "t": 25665,
+   "t": 25809,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1054,7 +1055,7 @@
   },
   {
    "seq": 77,
-   "t": 25665,
+   "t": 25809,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1065,7 +1066,7 @@
   },
   {
    "seq": 78,
-   "t": 25665,
+   "t": 25809,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1076,7 +1077,7 @@
   },
   {
    "seq": 79,
-   "t": 25665,
+   "t": 25809,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1087,7 +1088,7 @@
   },
   {
    "seq": 80,
-   "t": 25669,
+   "t": 25811,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1098,7 +1099,7 @@
   },
   {
    "seq": 81,
-   "t": 25669,
+   "t": 25811,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1109,7 +1110,7 @@
   },
   {
    "seq": 82,
-   "t": 25669,
+   "t": 25811,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1120,7 +1121,7 @@
   },
   {
    "seq": 83,
-   "t": 25669,
+   "t": 25811,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1131,7 +1132,7 @@
   },
   {
    "seq": 84,
-   "t": 25671,
+   "t": 25812,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1142,7 +1143,7 @@
   },
   {
    "seq": 85,
-   "t": 25671,
+   "t": 25812,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1153,7 +1154,7 @@
   },
   {
    "seq": 86,
-   "t": 25671,
+   "t": 25812,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1164,7 +1165,7 @@
   },
   {
    "seq": 87,
-   "t": 25671,
+   "t": 25812,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1175,7 +1176,7 @@
   },
   {
    "seq": 88,
-   "t": 25671,
+   "t": 25813,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1186,7 +1187,7 @@
   },
   {
    "seq": 89,
-   "t": 25672,
+   "t": 25813,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1197,7 +1198,7 @@
   },
   {
    "seq": 90,
-   "t": 25672,
+   "t": 25813,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1208,7 +1209,7 @@
   },
   {
    "seq": 91,
-   "t": 25672,
+   "t": 25813,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1219,7 +1220,7 @@
   },
   {
    "seq": 92,
-   "t": 25672,
+   "t": 25813,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1230,7 +1231,7 @@
   },
   {
    "seq": 93,
-   "t": 25672,
+   "t": 25813,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1241,7 +1242,7 @@
   },
   {
    "seq": 94,
-   "t": 25672,
+   "t": 25813,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1252,7 +1253,7 @@
   },
   {
    "seq": 95,
-   "t": 25672,
+   "t": 25813,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1263,7 +1264,7 @@
   },
   {
    "seq": 96,
-   "t": 25673,
+   "t": 25814,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1274,7 +1275,7 @@
   },
   {
    "seq": 97,
-   "t": 25673,
+   "t": 25814,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1285,7 +1286,7 @@
   },
   {
    "seq": 98,
-   "t": 25673,
+   "t": 25814,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1296,7 +1297,7 @@
   },
   {
    "seq": 99,
-   "t": 25673,
+   "t": 25814,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1307,7 +1308,7 @@
   },
   {
    "seq": 100,
-   "t": 25673,
+   "t": 25814,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1318,7 +1319,7 @@
   },
   {
    "seq": 101,
-   "t": 25673,
+   "t": 25814,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1329,7 +1330,7 @@
   },
   {
    "seq": 102,
-   "t": 25673,
+   "t": 25814,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1340,7 +1341,7 @@
   },
   {
    "seq": 103,
-   "t": 25673,
+   "t": 25814,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1351,19 +1352,18 @@
   },
   {
    "seq": 104,
-   "t": 25676,
+   "t": 25816,
    "actor": "code",
    "type": "gate.result",
    "payload": {
     "gate": "G1_REFS",
     "subject": "claim C8",
-    "pass": false,
-    "reason": "claims check B but cites no entry produced by that check"
+    "pass": true
    }
   },
   {
    "seq": 105,
-   "t": 25676,
+   "t": 25816,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1374,7 +1374,7 @@
   },
   {
    "seq": 106,
-   "t": 25676,
+   "t": 25816,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1385,7 +1385,7 @@
   },
   {
    "seq": 107,
-   "t": 25676,
+   "t": 25816,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1396,7 +1396,7 @@
   },
   {
    "seq": 108,
-   "t": 25676,
+   "t": 25816,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -1406,7 +1406,7 @@
   },
   {
    "seq": 109,
-   "t": 25676,
+   "t": 25816,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -1416,24 +1416,24 @@
   },
   {
    "seq": 110,
-   "t": 28761,
+   "t": 28750,
    "actor": "code",
    "type": "budget.update",
    "payload": {
     "calls": 8,
-    "tokensIn": 39210,
-    "tokensOut": 5624,
-    "costEstimateUsd": 0.0905,
+    "tokensIn": 40418,
+    "tokensOut": 5752,
+    "costEstimateUsd": 0.0939,
     "capsHit": []
    }
   },
   {
    "seq": 111,
-   "t": 28763,
+   "t": 28751,
    "actor": "skeptic",
    "type": "tool.call",
    "payload": {
-    "callId": "tooluse_GoFetMh6LUvz6MBI52drov",
+    "callId": "tooluse_ZkVZdlQweSmUDhOVSYl0xh",
     "tool": "case_recheck",
     "args": {
      "checkId": "B:FORD_ESCAPE_2022"
@@ -1442,11 +1442,11 @@
   },
   {
    "seq": 112,
-   "t": 28764,
+   "t": 28752,
    "actor": "code",
    "type": "tool.result",
    "payload": {
-    "callId": "tooluse_GoFetMh6LUvz6MBI52drov",
+    "callId": "tooluse_ZkVZdlQweSmUDhOVSYl0xh",
     "tool": "case_recheck",
     "ok": true,
     "summary": "{\"checkId\":\"B:FORD_ESCAPE_2022\",\"flagged\":true,\"label\":\"Complaints continue after remedy (22V859000)\",\"numbers\":{\"recallsInGroup\":4,\"filedAfterRemedy\":89,\"afterRemedyMentioningRepair\":62,\"verifiedRecurrenceQuotes\":0},\"thresholds\":{\"REMEDY_LAG_DAYS\":60,\"POST_REMEDY_MIN\":10,\"RECURRENCE_QUOTES_MIN\":2},\"matchesReported\":true}",
@@ -1465,11 +1465,45 @@
   },
   {
    "seq": 113,
-   "t": 28764,
+   "t": 28752,
    "actor": "skeptic",
    "type": "tool.call",
    "payload": {
-    "callId": "tooluse_pBv1jIaKN5SNEFaGswbTWW",
+    "callId": "tooluse_FYZIpsn8iUE1ZzavaxwIbN",
+    "tool": "case_recheck",
+    "args": {
+     "checkId": "A:FORD_ESCAPE_2022"
+    }
+   }
+  },
+  {
+   "seq": 114,
+   "t": 28753,
+   "actor": "code",
+   "type": "tool.result",
+   "payload": {
+    "callId": "tooluse_FYZIpsn8iUE1ZzavaxwIbN",
+    "tool": "case_recheck",
+    "ok": true,
+    "summary": "{\"checkId\":\"A:FORD_ESCAPE_2022\",\"flagged\":false,\"label\":\"No coverage gap found\",\"numbers\":{\"vehiclesExamined\":4,\"vehiclesCovered\":3,\"vehiclesWithGap\":0,\"largestGapComplaints\":0},\"thresholds\":{\"SCOPE_MIN_COMPLAINTS\":10,\"SCOPE_NO_RECALL_MIN\":50},\"matchesReported\":true}",
+    "ledgerRefs": [
+     "E-216",
+     "E-217",
+     "E-218",
+     "E-219",
+     "E-220",
+     "E-221"
+    ],
+    "truncated": false
+   }
+  },
+  {
+   "seq": 115,
+   "t": 28753,
+   "actor": "skeptic",
+   "type": "tool.call",
+   "payload": {
+    "callId": "tooluse_V9aKwWTWI2tPfWlm45P6wE",
     "tool": "case_recheck",
     "args": {
      "checkId": "C:FORD_ESCAPE_2022"
@@ -1477,12 +1511,12 @@
    }
   },
   {
-   "seq": 114,
-   "t": 28765,
+   "seq": 116,
+   "t": 28753,
    "actor": "code",
    "type": "tool.result",
    "payload": {
-    "callId": "tooluse_pBv1jIaKN5SNEFaGswbTWW",
+    "callId": "tooluse_V9aKwWTWI2tPfWlm45P6wE",
     "tool": "case_recheck",
     "ok": true,
     "summary": "{\"checkId\":\"C:FORD_ESCAPE_2022\",\"flagged\":true,\"label\":\"Sustained\",\"numbers\":{\"complaintsWithDate\":90,\"activeMonths\":28,\"activeQuarters\":13,\"busiestWindowComplaints\":10},\"thresholds\":{\"SPIKE_WINDOW_DAYS\":42,\"SPIKE_SHARE\":0.5,\"SPIKE_MAX_ACTIVE_MONTHS\":4,\"SUSTAINED_MIN_ACTIVE_MONTHS\":6,\"SUSTAINED_MIN_QUARTERS\":3,\"SUSTAINED_MIN_COMPLAINTS\":15,\"RECALL_ALIGNED_DAYS\":45},\"matchesReported\":true}",
@@ -1504,46 +1538,12 @@
    }
   },
   {
-   "seq": 115,
-   "t": 28765,
-   "actor": "skeptic",
-   "type": "tool.call",
-   "payload": {
-    "callId": "tooluse_02utpOa0mqZI8xO3jqU4a4",
-    "tool": "case_recheck",
-    "args": {
-     "checkId": "A:FORD_ESCAPE_2022"
-    }
-   }
-  },
-  {
-   "seq": 116,
-   "t": 28766,
-   "actor": "code",
-   "type": "tool.result",
-   "payload": {
-    "callId": "tooluse_02utpOa0mqZI8xO3jqU4a4",
-    "tool": "case_recheck",
-    "ok": true,
-    "summary": "{\"checkId\":\"A:FORD_ESCAPE_2022\",\"flagged\":false,\"label\":\"No coverage gap found\",\"numbers\":{\"vehiclesExamined\":4,\"vehiclesCovered\":3,\"vehiclesWithGap\":0,\"largestGapComplaints\":0},\"thresholds\":{\"SCOPE_MIN_COMPLAINTS\":10,\"SCOPE_NO_RECALL_MIN\":50},\"matchesReported\":true}",
-    "ledgerRefs": [
-     "E-216",
-     "E-217",
-     "E-218",
-     "E-219",
-     "E-220",
-     "E-221"
-    ],
-    "truncated": false
-   }
-  },
-  {
    "seq": 117,
-   "t": 28766,
+   "t": 28753,
    "actor": "skeptic",
    "type": "tool.call",
    "payload": {
-    "callId": "tooluse_WlGbyXeMsWOSKatcWoUb0Y",
+    "callId": "tooluse_dL92qRWoLQYrPaIju1o2Q6",
     "tool": "case_recheck",
     "args": {
      "checkId": "C:FORD_ESCAPE_2021"
@@ -1552,11 +1552,11 @@
   },
   {
    "seq": 118,
-   "t": 28766,
+   "t": 28756,
    "actor": "code",
    "type": "tool.result",
    "payload": {
-    "callId": "tooluse_WlGbyXeMsWOSKatcWoUb0Y",
+    "callId": "tooluse_dL92qRWoLQYrPaIju1o2Q6",
     "tool": "case_recheck",
     "ok": true,
     "summary": "{\"checkId\":\"C:FORD_ESCAPE_2021\",\"flagged\":true,\"label\":\"Sustained\",\"numbers\":{\"complaintsWithDate\":77,\"activeMonths\":27,\"activeQuarters\":15,\"busiestWindowComplaints\":10},\"thresholds\":{\"SPIKE_WINDOW_DAYS\":42,\"SPIKE_SHARE\":0.5,\"SPIKE_MAX_ACTIVE_MONTHS\":4,\"SUSTAINED_MIN_ACTIVE_MONTHS\":6,\"SUSTAINED_MIN_QUARTERS\":3,\"SUSTAINED_MIN_COMPLAINTS\":15,\"RECALL_ALIGNED_DAYS\":45},\"matchesReported\":true}",
@@ -1579,157 +1579,77 @@
   },
   {
    "seq": 119,
-   "t": 28767,
+   "t": 28756,
    "actor": "skeptic",
    "type": "tool.call",
    "payload": {
-    "callId": "tooluse_LEklVfDNA1HtnQJBZpWSOo",
+    "callId": "tooluse_Ng76KJiCrlwm1FmCKOBcdd",
     "tool": "case_get_ledger",
     "args": {
      "ids": [
-      "E-141",
-      "E-177",
-      "E-102",
       "E-054",
       "E-066",
-      "E-092"
+      "E-092",
+      "E-141",
+      "E-038",
+      "E-049"
      ]
     }
    }
   },
   {
    "seq": 120,
-   "t": 28767,
+   "t": 28756,
    "actor": "code",
    "type": "tool.result",
    "payload": {
-    "callId": "tooluse_LEklVfDNA1HtnQJBZpWSOo",
+    "callId": "tooluse_Ng76KJiCrlwm1FmCKOBcdd",
     "tool": "case_get_ledger",
     "ok": true,
-    "summary": "{\"entries\":[{\"kind\":\"quote\",\"label\":\"Owner's words (verified quote), ODI 11768273\",\"value\":\"The vehicle continues to malfunction identically after their software flash, making it a severe stalling and fire hazard.\",\"sources\":[{\"type\":\"odi\",\"id\":\"11768273\"}],\"producedBy\":\"reader+gate.G3\",\"check\":\"B\",\"vehicle\":{\"make\":\"FORD\",\"model\":\"BRONCO SPORT\",\"modelYear\":2022},\"id\":\"E-141\"},{\"producedBy\":\"defectMath.postRemedy\",\"check\":\"B\",\"vehicle\":{\"make\":\"FORD\",\"model\":\"BRONCO SPORT\",\"modelYear\":2022},\"kind\":\"count\",\"label\":\"Complaints with a verified quote that the problem returned after repair, 2022 Ford Bronco Sport\",\"value\":1,\"sources\":[{\"type\":\"odi\",\"id\":\"11498684\"},{\"type\":\"odi\",\"id\":\"11506359\"},{\"type\":\"odi\",\"id\":\"11510397\"},{\"type\":\"odi\",\"id\":\"11511492\"},{\"type\":\"odi\",\"id\":\"11512013\"},{\"type\":\"odi\",\"id\":\"11514552\"},{\"type\":\"odi\",\"id\":\"11515379\"},{\"type\":\"odi\",\"id\":\"11515464\"},{\"type\":\"odi\",\"id\":\"11516310\"},{\"type\":\"odi\",\"id\":\"11516476\"},{\"type\":\"odi\",\"id\":\"11517061\"},{\"type\":\"odi\",\"id\":\"11517122\"},{\"type\":\"odi\",\"id\":\"11518691\"},{\"type\":\"odi\",\"id\":\"11519504\"},{\"type\":\"odi\",\"id\":\"11520264\"},{\"type\":\"odi\",\"id\":\"11521561\"},{\"type\":\"odi\",\"id\":\"11521974\"},{\"type\":\"odi\",\"id\":\"11522687\"},{\"type\":\"odi\",\"id\":\"11525882\"},{\"type\":\"odi\",\"id\":\"11530694\"},{\"type\":\"odi\",\"id\":\"11533502\"},{\"type\":\"odi\",\"id\":\"11568739\"},{\"type\":\"odi\",\"id\":\"11582599\"},{\"type\":\"odi\",\"id\":\"11627300\"},{\"type\":\"odi\",\"id\":\"11676766\"},{\"type\":\"odi\",\"id\":\"11681593\"},{\"type\":\"odi\",\"id\":\"11690821\"},{\"type\":\"odi\",\"id\":\"11696303\"},{\"type\":\"odi\",\"id\":\"11697604\"},{\"type\":\"odi\",\"id\":\"11700429\"},{\"type\":\"odi\",\"id\":\"11700506\"},{\"type\":\"odi\",\"id\":\"11700760\"},{\"type\":\"odi\",\"id\":\"11710445\"},{\"type\":\"odi\",\"id\":\"11714996\"},{\"type\":\"odi\",\"id\":\"11715766\"},{\"type\":\"odi\",\"id\":\"11716583\"},{\"type\":\"odi\",\"id\":\"11719904\"},{\"type\":\"odi\",\"id\":\"11720107\"},{\"type\":\"odi\",\"id\":\"11720108\"},{\"type\":\"odi\",\"id\":\"11720736\"},{\"type\":\"odi\",\"id\":\"11724042\"},{\"type\":\"odi\",\"id\":\"11726302\"},{\"type\":\"odi\",\"id\":\"11734814\"},{\"type\":\"odi\",\"id\":\"11735286\"},{\"type\":\"odi\",\"id\":\"11736453\"},{\"type\":\"odi\",\"id\":\"11737497\"},{\"type\":\"odi\",\"id\":\"11742015\"},{\"type\":\"odi\",\"id\":\"11742622\"},{\"type\":\"odi\",\"id\":\"11742648\"},{\"type\":\"odi\",\"id\":\"11743680\"}],\"id\":\"E-177\"},{\"producedBy\":\"defectMath.postRemedy\",\"check\":\"B\",\"vehicle\":{\"make\":\"FORD\",\"model\":\"BRONCO SPORT\",\"modelYear\":2022},\"kind\":\"count\",\"label\":\"Complaints with a verified quote that the problem returned after repair, 2022 Ford Bronco Sport\",\"value\":0,\"sources\":[{\"type\":\"odi\",\"id\":\"11498684\"},{\"type\":\"odi\",\"id\":\"11506359\"},{\"type\":\"odi\",\"id\":\"11510397\"},{\"type\":\"odi\",\"id\":\"11511492\"},{\"type\":\"odi\",\"id\":\"11512013\"},{\"type\":\"odi\",\"id\":\"11514552\"},{\"type\":\"odi\",\"id\":\"11515379\"},{\"type\":\"odi\",\"id\":\"11515464\"},{\"type\":\"odi\",\"id\":\"11516310\"},{\"type\":\"odi\",\"id\":\"11516476\"},{\"type\":\"odi\",\"id\":\"11517061\"},{\"type\":\"odi\",\"id\":\"11517122\"},{\"type\":\"odi\",\"id\":\"11518691\"},{\"type\":\"odi\",\"id\":\"11519504\"},{\"type\":\"odi\",\"id\":\"11520264\"},{\"type\":\"odi\",\"id\":\"11521561\"},{\"type\":\"odi\",\"id\":\"11521974\"},{\"type\":\"odi\",\"id\":\"11522687\"},{\"type\":\"odi\",\"id\":\"11525882\"},{\"type\":\"odi\",\"id\":\"11530694\"},{\"type\":\"odi\",\"id\":\"11533502\"},{\"type\":\"odi\",\"id\":\"11568739\"},{\"type\":\"odi\",\"id\":\"11582599\"},{\"type\":\"odi\",\"id\":\"11627300\"},{\"type\":\"odi\",\"id\":\"11676766\"},{\"type\":\"odi\",\"id\":\"11681593\"},{\"type\":\"odi\",\"id\":\"11690821\"},{\"type\":\"odi\",\"id\":\"11696303\"},{\"type\":\"odi\",\"id\":\"11697604\"},{\"type\":\"odi\",\"id\":\"11700429\"},{\"type\":\"odi\",\"id\":\"11700506\"},{\"type\":\"odi\",\"id\":\"11700760\"},{\"type\":\"odi\",\"id\":\"11710445\"},{\"type\":\"odi\",\"id\":\"11714996\"},{\"type\":\"odi\",\"id\":\"11715766\"},{\"type\":\"odi\",\"id\":\"11716583\"},{\"type\":\"odi\",\"id\":\"11719904\"},{\"type\":\"odi\",\"id\":\"11720107\"},{\"type\":\"odi\",\"id\":\"11720108\"},{\"type\":\"odi\",\"id\":\"11720736\"},{\"type\":\"odi\",\"id\":\"11724042\"},{\"type\":\"odi\",\"id\":\"11726302\"},{\"type\":\"odi\",\"id\":\"11734814\"},{\"type\":\"odi\",\"id\":\"11735286\"},{\"type\":\"odi\",\"id\":\"11736453\"},{\"type\":\"odi\",\"id\":\"11737497\"},{\"type\":\"odi\",\"id\":\"11742015\"},{\"type\":\"odi\",\"id\":\"11742622\"},{\"type\":\"odi\",\"id\":\"11742648\"},{\"type\":\"odi\",\"id\":\"11743680\"}],\"id\":\"E-102\"},{\"producedBy\":\"defectMath.postRemedy\",\"check\":\"B\",\"vehicle\":{\"make\":\"FORD\",\"model\":\"ESCAPE\",\"modelYear\":2022},\"kind\":\"date\",\"label\":\"Estimated remedy-available date for 22V859000, 2022 Ford Escape (round 1, base vehicle only)\",\"value\":\"2023-01-18\",\"sources\":[{\"type\":\"campaign\",\"id\":\"22V859000\"}],\"id\":\"E-054\"},{\"producedBy\":\"defectMath.signalShape\",\"check\":\"C\",\"vehicle\":{\"make\":\"FORD\",\"model\":\"ESCAPE\",\"modelYear\":2022},\"kind\":\"date\",\"label\":\"Start of the busiest 6-week window, 2022 Ford Escape (round 1, base vehicle only)\",\"value\":\"2025-09-05\",\"sources\":[],\"id\":\"E-066\"},{\"producedBy\":\"defectMath.signalShape\",\"check\":\"C\",\"vehicle\":{\"make\":\"FORD\",\"model\":\"ESCAPE\",\"modelYear\":2021},\"kind\":\"date\",\"label\":\"Start of the busiest 6-week window, 2021 Ford Escape\",\"value\":\"2026-04-04\",\"sources\":[],\"id\":\"E-092\"}]}",
+    "summary": "{\"entries\":[{\"producedBy\":\"defectMath.postRemedy\",\"check\":\"B\",\"vehicle\":{\"make\":\"FORD\",\"model\":\"ESCAPE\",\"modelYear\":2022},\"kind\":\"date\",\"label\":\"Estimated remedy-available date for 22V859000, 2022 Ford Escape (round 1, base vehicle only)\",\"value\":\"2023-01-18\",\"sources\":[{\"type\":\"campaign\",\"id\":\"22V859000\"}],\"id\":\"E-054\"},{\"producedBy\":\"defectMath.signalShape\",\"check\":\"C\",\"vehicle\":{\"make\":\"FORD\",\"model\":\"ESCAPE\",\"modelYear\":2022},\"kind\":\"date\",\"label\":\"Start of the busiest 6-week window, 2022 Ford Escape (round 1, base vehicle only)\",\"value\":\"2025-09-05\",\"sources\":[],\"id\":\"E-066\"},{\"producedBy\":\"defectMath.signalShape\",\"check\":\"C\",\"vehicle\":{\"make\":\"FORD\",\"model\":\"ESCAPE\",\"modelYear\":2021},\"kind\":\"date\",\"label\":\"Start of the busiest 6-week window, 2021 Ford Escape\",\"value\":\"2026-04-04\",\"sources\":[],\"id\":\"E-092\"},{\"kind\":\"quote\",\"label\":\"Owner's words (verified quote), ODI 11768273\",\"value\":\"The vehicle continues to malfunction identically after their software flash, making it a severe stalling and fire hazard.\",\"sources\":[{\"type\":\"odi\",\"id\":\"11768273\"}],\"producedBy\":\"reader+gate.G3\",\"check\":\"B\",\"vehicle\":{\"make\":\"FORD\",\"model\":\"BRONCO SPORT\",\"modelYear\":2022},\"id\":\"E-141\"},{\"kind\":\"count\",\"label\":\"Fuel system complaints mentioning a fire, 2022 Ford Escape\",\"value\":1,\"sources\":[{\"type\":\"odi\",\"id\":\"11697416\"}],\"producedBy\":\"defectMath.incidents\",\"vehicle\":{\"make\":\"FORD\",\"model\":\"ESCAPE\",\"modelYear\":2022},\"id\":\"E-038\"},{\"producedBy\":\"defectMath.postRemedy\",\"check\":\"B\",\"vehicle\":{\"make\":\"FORD\",\"model\":\"ESCAPE\",\"modelYear\":2022},\"kind\":\"count\",\"label\":\"Complaints after the remedy date that mention a recall repair, 2022 Ford Escape (round 1, base vehicle only)\",\"value\":62,\"sources\":[{\"type\":\"odi\",\"id\":\"11502827\"},{\"type\":\"odi\",\"id\":\"11504676\"},{\"type\":\"odi\",\"id\":\"11506970\"},{\"type\":\"odi\",\"id\":\"11507585\"},{\"type\":\"odi\",\"id\":\"11511526\"},{\"type\":\"odi\",\"id\":\"11511788\"},{\"type\":\"odi\",\"id\":\"11513445\"},{\"type\":\"odi\",\"id\":\"11516644\"},{\"type\":\"odi\",\"id\":\"11518932\"},{\"type\":\"odi\",\"id\":\"11520428\"},{\"type\":\"odi\",\"id\":\"11521126\"},{\"type\":\"odi\",\"id\":\"11521186\"},{\"type\":\"odi\",\"id\":\"11525004\"},{\"type\":\"odi\",\"id\":\"11537766\"},{\"type\":\"odi\",\"id\":\"11629080\"},{\"type\":\"odi\",\"id\":\"11632660\"},{\"type\":\"odi\",\"id\":\"11672086\"},{\"type\":\"odi\",\"id\":\"11674388\"},{\"type\":\"odi\",\"id\":\"11677188\"},{\"type\":\"odi\",\"id\":\"11678162\"},{\"type\":\"odi\",\"id\":\"11685363\"},{\"type\":\"odi\",\"id\":\"11685754\"},{\"type\":\"odi\",\"id\":\"11686238\"},{\"type\":\"odi\",\"id\":\"11686904\"},{\"type\":\"odi\",\"id\":\"11687334\"},{\"type\":\"odi\",\"id\":\"11688360\"},{\"type\":\"odi\",\"id\":\"11692291\"},{\"type\":\"odi\",\"id\":\"11695389\"},{\"type\":\"odi\",\"id\":\"11696315\"},{\"type\":\"odi\",\"id\":\"11697257\"},{\"type\":\"odi\",\"id\":\"11697416\"},{\"type\":\"odi\",\"id\":\"11702432\"},{\"type\":\"odi\",\"id\":\"11706845\"},{\"type\":\"odi\",\"id\":\"11707480\"},{\"type\":\"odi\",\"id\":\"11710351\"},{\"type\":\"odi\",\"id\":\"11710730\"},{\"type\":\"odi\",\"id\":\"11710951\"},{\"type\":\"odi\",\"id\":\"11712961\"},{\"type\":\"odi\",\"id\":\"11715361\"},{\"type\":\"odi\",\"id\":\"11717736\"},{\"type\":\"odi\",\"id\":\"11718463\"},{\"type\":\"odi\",\"id\":\"11718506\"},{\"type\":\"odi\",\"id\":\"11721563\"},{\"type\":\"odi\",\"id\":\"11722260\"},{\"type\":\"odi\",\"id\":\"11723424\"},{\"type\":\"odi\",\"id\":\"11725864\"},{\"type\":\"odi\",\"id\":\"11728461\"},{\"type\":\"odi\",\"id\":\"11729345\"},{\"type\":\"odi\",\"id\":\"11729908\"},{\"type\":\"odi\",\"id\":\"11730255\"}],\"id\":\"E-049\"}]}",
     "ledgerRefs": [
-     "E-141",
-     "E-177",
-     "E-102",
      "E-054",
      "E-066",
-     "E-092"
+     "E-092",
+     "E-141",
+     "E-038",
+     "E-049"
     ],
     "truncated": false
    }
   },
   {
    "seq": 121,
-   "t": 35164,
+   "t": 31196,
    "actor": "code",
    "type": "budget.update",
    "payload": {
     "calls": 9,
-    "tokensIn": 51442,
-    "tokensOut": 6463,
-    "costEstimateUsd": 0.1266,
+    "tokensIn": 52876,
+    "tokensOut": 5916,
+    "costEstimateUsd": 0.1231,
     "capsHit": []
    }
   },
   {
    "seq": 122,
-   "t": 35171,
+   "t": 31199,
    "actor": "skeptic",
    "type": "skeptic.objection",
    "payload": {
     "objectionId": "O1",
-    "severity": "low",
+    "severity": "medium",
     "kind": "missing_denominator",
-    "text": "No sales or fleet-size denominator for any vehicle. Counts of 90, 77 and 98 complaints cannot be turned into rates, so \"sustained\" and \"warrant engineering review\" have no per-vehicle baseline and no cross-model comparison.",
+    "text": "No sales or fleet-size denominator for any vehicle. 90 and 77 complaints on Escape cannot be turned into a rate, so 'warrants engineering review' and cross-model persistence are not benchmarked against units in service or other components.",
     "targets": [
      "C6",
-     "C1",
-     "C3"
-    ]
-   }
-  },
-  {
-   "seq": 123,
-   "t": 35173,
-   "actor": "skeptic",
-   "type": "skeptic.objection",
-   "payload": {
-    "objectionId": "O2",
-    "severity": "medium",
-    "kind": "remedy_date_proxy",
-    "text": "The 89 post-remedy complaints for the 2022 Escape depend on an estimated remedy date (2023-01-18) that is a proxy, not an actual repair date. The 62 \"mention recall repair\" complaints are not verified recurrences, and verified recurrence quotes are 0.",
-    "targets": [
-     "C3"
-    ]
-   }
-  },
-  {
-   "seq": 124,
-   "t": 35175,
-   "actor": "skeptic",
-   "type": "skeptic.objection",
-   "payload": {
-    "objectionId": "O3",
-    "severity": "medium",
-    "kind": "remedy_date_proxy",
-    "text": "The 2021 Escape remedy date (2021-10-09) is the estimated availability date of recall 21V625000. It is the same date used for the Bronco Sport, which suggests a shared-recall proxy. Post-remedy counts of 76 and 51 are sensitive to that date and show 0 verified recurrences.",
-    "targets": [
-     "C4",
-     "C5"
-    ]
-   }
-  },
-  {
-   "seq": 125,
-   "t": 35176,
-   "actor": "skeptic",
-   "type": "skeptic.objection",
-   "payload": {
-    "objectionId": "O4",
-    "severity": "medium",
-    "kind": "scope_ambiguity",
-    "text": "The Bronco Sport and 2021 Escape are sibling platforms, and their remedy date comes from recall 21V625000. C2 treats them as equivalent to the 2022 Escape without showing that the fuel-system recalls and complaints cover the same component and failure mode.",
-    "targets": [
-     "C2",
-     "C5",
-     "C6"
-    ]
-   }
-  },
-  {
-   "seq": 126,
-   "t": 35177,
-   "actor": "skeptic",
-   "type": "skeptic.objection",
-   "payload": {
-    "objectionId": "O5",
-    "severity": "medium",
-    "kind": "symptom_vs_cause",
-    "text": "C6 jumps from sustained complaint timing to \"warrant engineering review\". Complaint volume over months does not show a common cause. The only fire mention is 1, and crashes, injuries and deaths are all 0. The sustained flag also says nothing about a recall-repair failure.",
-    "targets": [
-     "C6"
-    ]
-   }
-  },
-  {
-   "seq": 127,
-   "t": 35178,
-   "actor": "skeptic",
-   "type": "skeptic.objection",
-   "payload": {
-    "objectionId": "O6",
-    "severity": "low",
-    "kind": "small_sample",
-    "text": "The Bronco Sport has 1 verified recurrence quote (ODI 11768273) against a threshold of 2. The quote describes a stalling hazard after a software flash, which may not be a fuel-system defect. C5 should not imply near-confirmation. C7 rests on only 2 Corsair complaints.",
-    "targets": [
-     "C5",
      "C7"
     ]
    }
   },
   {
-   "seq": 128,
-   "t": 35178,
+   "seq": 123,
+   "t": 31199,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -1738,8 +1658,8 @@
    }
   },
   {
-   "seq": 129,
-   "t": 35178,
+   "seq": 124,
+   "t": 31199,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -1748,349 +1668,387 @@
    }
   },
   {
-   "seq": 130,
-   "t": 42280,
+   "seq": 125,
+   "t": 40005,
    "actor": "code",
    "type": "budget.update",
    "payload": {
     "calls": 10,
-    "tokensIn": 60608,
-    "tokensOut": 7575,
-    "costEstimateUsd": 0.159,
+    "tokensIn": 61644,
+    "tokensOut": 7463,
+    "costEstimateUsd": 0.1594,
     "capsHit": []
    }
   },
   {
-   "seq": 131,
-   "t": 42281,
+   "seq": 126,
+   "t": 40006,
    "actor": "code",
    "type": "gate.result",
    "payload": {
     "gate": "G1_REFS",
     "subject": "claim R1",
+    "pass": true
+   }
+  },
+  {
+   "seq": 127,
+   "t": 40006,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G2_NUMBERS",
+    "subject": "claim R1",
+    "pass": true
+   }
+  },
+  {
+   "seq": 128,
+   "t": 40006,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G4_WORDING",
+    "subject": "claim R1",
+    "pass": true
+   }
+  },
+  {
+   "seq": 129,
+   "t": 40006,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G5_PII",
+    "subject": "claim R1",
+    "pass": true
+   }
+  },
+  {
+   "seq": 130,
+   "t": 40007,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G1_REFS",
+    "subject": "claim R2",
+    "pass": true
+   }
+  },
+  {
+   "seq": 131,
+   "t": 40007,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G2_NUMBERS",
+    "subject": "claim R2",
     "pass": true
    }
   },
   {
    "seq": 132,
-   "t": 42281,
+   "t": 40007,
    "actor": "code",
    "type": "gate.result",
    "payload": {
-    "gate": "G2_NUMBERS",
-    "subject": "claim R1",
+    "gate": "G4_WORDING",
+    "subject": "claim R2",
     "pass": true
    }
   },
   {
    "seq": 133,
-   "t": 42281,
+   "t": 40007,
    "actor": "code",
    "type": "gate.result",
    "payload": {
-    "gate": "G4_WORDING",
-    "subject": "claim R1",
+    "gate": "G5_PII",
+    "subject": "claim R2",
     "pass": true
    }
   },
   {
    "seq": 134,
-   "t": 42281,
+   "t": 40008,
    "actor": "code",
    "type": "gate.result",
    "payload": {
-    "gate": "G5_PII",
-    "subject": "claim R1",
+    "gate": "G1_REFS",
+    "subject": "claim R3",
     "pass": true
    }
   },
   {
    "seq": 135,
-   "t": 42282,
+   "t": 40008,
    "actor": "code",
    "type": "gate.result",
    "payload": {
-    "gate": "G1_REFS",
-    "subject": "claim R2",
+    "gate": "G2_NUMBERS",
+    "subject": "claim R3",
     "pass": true
    }
   },
   {
    "seq": 136,
-   "t": 42282,
+   "t": 40008,
    "actor": "code",
    "type": "gate.result",
    "payload": {
-    "gate": "G2_NUMBERS",
-    "subject": "claim R2",
+    "gate": "G4_WORDING",
+    "subject": "claim R3",
     "pass": true
    }
   },
   {
    "seq": 137,
-   "t": 42282,
+   "t": 40008,
    "actor": "code",
    "type": "gate.result",
    "payload": {
-    "gate": "G4_WORDING",
-    "subject": "claim R2",
+    "gate": "G5_PII",
+    "subject": "claim R3",
     "pass": true
    }
   },
   {
    "seq": 138,
-   "t": 42282,
+   "t": 40009,
    "actor": "code",
    "type": "gate.result",
    "payload": {
-    "gate": "G5_PII",
-    "subject": "claim R2",
+    "gate": "G1_REFS",
+    "subject": "claim R4",
     "pass": true
    }
   },
   {
    "seq": 139,
-   "t": 42286,
+   "t": 40009,
    "actor": "code",
    "type": "gate.result",
    "payload": {
-    "gate": "G1_REFS",
-    "subject": "claim R3",
+    "gate": "G2_NUMBERS",
+    "subject": "claim R4",
     "pass": true
    }
   },
   {
    "seq": 140,
-   "t": 42286,
+   "t": 40009,
    "actor": "code",
    "type": "gate.result",
    "payload": {
-    "gate": "G2_NUMBERS",
-    "subject": "claim R3",
+    "gate": "G4_WORDING",
+    "subject": "claim R4",
     "pass": true
    }
   },
   {
    "seq": 141,
-   "t": 42286,
+   "t": 40009,
    "actor": "code",
    "type": "gate.result",
    "payload": {
-    "gate": "G4_WORDING",
-    "subject": "claim R3",
+    "gate": "G5_PII",
+    "subject": "claim R4",
     "pass": true
    }
   },
   {
    "seq": 142,
-   "t": 42286,
+   "t": 40012,
    "actor": "code",
    "type": "gate.result",
    "payload": {
-    "gate": "G5_PII",
-    "subject": "claim R3",
+    "gate": "G1_REFS",
+    "subject": "claim R5",
     "pass": true
    }
   },
   {
    "seq": 143,
-   "t": 42287,
+   "t": 40012,
    "actor": "code",
    "type": "gate.result",
    "payload": {
-    "gate": "G1_REFS",
-    "subject": "claim R4",
+    "gate": "G2_NUMBERS",
+    "subject": "claim R5",
     "pass": true
    }
   },
   {
    "seq": 144,
-   "t": 42287,
+   "t": 40012,
    "actor": "code",
    "type": "gate.result",
    "payload": {
-    "gate": "G2_NUMBERS",
-    "subject": "claim R4",
+    "gate": "G4_WORDING",
+    "subject": "claim R5",
     "pass": true
    }
   },
   {
    "seq": 145,
-   "t": 42287,
+   "t": 40012,
    "actor": "code",
    "type": "gate.result",
    "payload": {
-    "gate": "G4_WORDING",
-    "subject": "claim R4",
+    "gate": "G5_PII",
+    "subject": "claim R5",
     "pass": true
    }
   },
   {
    "seq": 146,
-   "t": 42287,
+   "t": 40013,
    "actor": "code",
    "type": "gate.result",
    "payload": {
-    "gate": "G5_PII",
-    "subject": "claim R4",
+    "gate": "G1_REFS",
+    "subject": "claim R6",
     "pass": true
    }
   },
   {
    "seq": 147,
-   "t": 42287,
+   "t": 40013,
    "actor": "code",
    "type": "gate.result",
    "payload": {
-    "gate": "G1_REFS",
-    "subject": "claim R5",
+    "gate": "G2_NUMBERS",
+    "subject": "claim R6",
     "pass": true
    }
   },
   {
    "seq": 148,
-   "t": 42287,
+   "t": 40013,
    "actor": "code",
    "type": "gate.result",
    "payload": {
-    "gate": "G2_NUMBERS",
-    "subject": "claim R5",
+    "gate": "G4_WORDING",
+    "subject": "claim R6",
     "pass": true
    }
   },
   {
    "seq": 149,
-   "t": 42287,
+   "t": 40013,
    "actor": "code",
    "type": "gate.result",
    "payload": {
-    "gate": "G4_WORDING",
-    "subject": "claim R5",
+    "gate": "G5_PII",
+    "subject": "claim R6",
     "pass": true
    }
   },
   {
    "seq": 150,
-   "t": 42287,
+   "t": 40014,
    "actor": "code",
    "type": "gate.result",
    "payload": {
-    "gate": "G5_PII",
-    "subject": "claim R5",
+    "gate": "G1_REFS",
+    "subject": "claim R7",
     "pass": true
    }
   },
   {
    "seq": 151,
-   "t": 42288,
+   "t": 40014,
    "actor": "code",
    "type": "gate.result",
    "payload": {
-    "gate": "G1_REFS",
-    "subject": "claim R6",
+    "gate": "G2_NUMBERS",
+    "subject": "claim R7",
     "pass": true
    }
   },
   {
    "seq": 152,
-   "t": 42288,
+   "t": 40014,
    "actor": "code",
    "type": "gate.result",
    "payload": {
-    "gate": "G2_NUMBERS",
-    "subject": "claim R6",
+    "gate": "G4_WORDING",
+    "subject": "claim R7",
     "pass": true
    }
   },
   {
    "seq": 153,
-   "t": 42288,
-   "actor": "code",
-   "type": "gate.result",
-   "payload": {
-    "gate": "G4_WORDING",
-    "subject": "claim R6",
-    "pass": false,
-    "reason": "banned wording (causal)"
-   }
-  },
-  {
-   "seq": 154,
-   "t": 42288,
+   "t": 40014,
    "actor": "code",
    "type": "gate.result",
    "payload": {
     "gate": "G5_PII",
-    "subject": "claim R6",
+    "subject": "claim R7",
+    "pass": true
+   }
+  },
+  {
+   "seq": 154,
+   "t": 40015,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G1_REFS",
+    "subject": "claim R8",
     "pass": true
    }
   },
   {
    "seq": 155,
-   "t": 42288,
+   "t": 40015,
    "actor": "code",
    "type": "gate.result",
    "payload": {
-    "gate": "G1_REFS",
-    "subject": "claim R7",
+    "gate": "G2_NUMBERS",
+    "subject": "claim R8",
     "pass": true
    }
   },
   {
    "seq": 156,
-   "t": 42288,
+   "t": 40015,
    "actor": "code",
    "type": "gate.result",
    "payload": {
-    "gate": "G2_NUMBERS",
-    "subject": "claim R7",
+    "gate": "G4_WORDING",
+    "subject": "claim R8",
     "pass": true
    }
   },
   {
    "seq": 157,
-   "t": 42288,
+   "t": 40015,
    "actor": "code",
    "type": "gate.result",
    "payload": {
-    "gate": "G4_WORDING",
-    "subject": "claim R7",
+    "gate": "G5_PII",
+    "subject": "claim R8",
     "pass": true
    }
   },
   {
    "seq": 158,
-   "t": 42288,
-   "actor": "code",
-   "type": "gate.result",
-   "payload": {
-    "gate": "G5_PII",
-    "subject": "claim R7",
-    "pass": true
-   }
-  },
-  {
-   "seq": 159,
-   "t": 42289,
+   "t": 40015,
    "actor": "investigator",
    "type": "revision",
    "payload": {
     "revision": 1,
     "addressed": [
-     "O1",
-     "O2",
-     "O3",
-     "O4",
-     "O5",
-     "O6"
+     "O1"
     ],
-    "claimsBefore": 7,
-    "claimsAfter": 6
+    "claimsBefore": 8,
+    "claimsAfter": 8
    }
   },
   {
-   "seq": 160,
-   "t": 42289,
+   "seq": 159,
+   "t": 40015,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -2099,8 +2057,8 @@
    }
   },
   {
-   "seq": 161,
-   "t": 42289,
+   "seq": 160,
+   "t": 40015,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -2109,34 +2067,34 @@
    }
   },
   {
-   "seq": 162,
-   "t": 42290,
+   "seq": 161,
+   "t": 40016,
    "actor": "code",
    "type": "budget.update",
    "payload": {
     "calls": 10,
-    "tokensIn": 60608,
-    "tokensOut": 7575,
-    "costEstimateUsd": 0.159,
+    "tokensIn": 61644,
+    "tokensOut": 7463,
+    "costEstimateUsd": 0.1594,
     "capsHit": [
      "RUN_TOKENS"
     ]
    }
   },
   {
-   "seq": 163,
-   "t": 42290,
+   "seq": 162,
+   "t": 40016,
    "actor": "code",
    "type": "step",
    "payload": {
     "state": "S13",
     "status": "skipped",
-    "reason": "Skipped: call limit reached"
+    "reason": "Skipped: token limit reached"
    }
   },
   {
-   "seq": 164,
-   "t": 42290,
+   "seq": 163,
+   "t": 40017,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -2145,27 +2103,21 @@
    }
   },
   {
-   "seq": 165,
-   "t": 42291,
+   "seq": 164,
+   "t": 40018,
    "actor": "code",
    "type": "verdict",
    "payload": {
-    "verdict": "WATCH",
+    "verdict": "WARRANTS_ENGINEERING_REVIEW",
     "reasons": [
-     "Flagged: B, C",
-     "More than 2 unresolved medium Skeptic objections"
+     "Flagged: B, C"
     ],
-    "downgradedBy": [
-     "O2",
-     "O3",
-     "O4",
-     "O5"
-    ]
+    "downgradedBy": []
    }
   },
   {
-   "seq": 166,
-   "t": 42291,
+   "seq": 165,
+   "t": 40018,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -2174,8 +2126,8 @@
    }
   },
   {
-   "seq": 167,
-   "t": 42292,
+   "seq": 166,
+   "t": 40019,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -2184,14 +2136,14 @@
    }
   },
   {
-   "seq": 168,
-   "t": 42292,
+   "seq": 167,
+   "t": 40019,
    "actor": "code",
    "type": "run.completed",
    "payload": {
     "caseFile": {
      "schemaVersion": 1,
-     "caseId": "ford-escape-2022-fuel-20261128162412",
+     "caseId": "ford-escape-2022-fuel-20261129171641",
      "vehicle": {
       "make": "FORD",
       "model": "ESCAPE",
@@ -10485,7 +10437,7 @@
       "claims": [
        {
         "id": "R1",
-        "text": "Check A found no coverage gap for the 2022 Ford Escape: 4 vehicles examined, 0 outside recall coverage, largest gap 0 complaints. This does not support a scope-expansion hypothesis.",
+        "text": "Coverage check found no gap for 2022 Ford Escape fuel system complaints: 4 vehicles examined, 3 with a component recall, none outside recall coverage, and 0 complaints outside coverage.",
         "ledgerRefs": [
          "E-216",
          "E-217",
@@ -10496,12 +10448,14 @@
        },
        {
         "id": "R2",
-        "text": "Check A found no coverage gap for the 2021 Ford Escape or the 2022 Ford Bronco Sport: 2 vehicles examined for each, 0 outside recall coverage, largest gap 0 complaints. Negative result.",
+        "text": "No coverage gap for 2021 Ford Escape or 2022 Bronco Sport: every examined vehicle has a fuel system recall (2 of 2 each), and 0 complaints sit outside recall coverage for either.",
         "ledgerRefs": [
          "E-142",
+         "E-143",
          "E-144",
          "E-145",
          "E-168",
+         "E-169",
          "E-170",
          "E-171"
         ],
@@ -10509,130 +10463,94 @@
        },
        {
         "id": "R3",
-        "text": "2022 Ford Escape: 89 complaints were filed after an estimated remedy-available date of 2023-01-18, a proxy and not a repair date. 62 mention a recall repair. Verified recurrence quotes: 0, below the threshold of 2, so recurrence is not verified.",
+        "text": "2022 Ford Escape: 89 fuel system complaints were filed after the estimated remedy date of 2023-01-18 for recall 22V859000, and 62 mention a recall repair. Verified quotes that the problem returned after repair: 0.",
         "ledgerRefs": [
+         "E-047",
          "E-048",
          "E-049",
          "E-050",
-         "E-053",
          "E-054"
         ],
         "check": "B"
        },
        {
         "id": "R4",
-        "text": "2021 Ford Escape: 76 complaints were filed after the estimated remedy date of 2021-10-09 (recall 21V625000, also used for the Bronco Sport); 51 mention a recall repair. Verified recurrence quotes: 0, so recurrence is not verified.",
+        "text": "2021 Ford Escape: 76 complaints were filed after the estimated remedy date of 2021-10-09 for 21V625000, and 51 mention a recall repair. Verified recurrence quotes: 0, so recurrence after repair is not shown by the quotes.",
         "ledgerRefs": [
+         "E-148",
          "E-149",
          "E-150",
          "E-151",
-         "E-154",
          "E-155"
         ],
         "check": "B"
        },
        {
         "id": "R5",
-        "text": "2022 Bronco Sport: 98 complaints were filed after the estimated remedy date of 2021-10-09, a shared-recall proxy; 68 mention a recall repair. Verified recurrence quotes: 1, below the threshold of 2, so recurrence is not established.",
+        "text": "2022 Bronco Sport: 98 complaints were filed after the remedy date for 21V625000, and 68 mention a recall repair. Verified recurrence quotes are 0 or 1 depending on the entry, below the threshold of 2, so recurrence is not verified.",
         "ledgerRefs": [
          "E-175",
          "E-176",
          "E-177",
+         "E-102",
          "E-180",
          "E-181"
         ],
         "check": "B"
        },
        {
-        "id": "R7",
-        "text": "The 2022 Lincoln Corsair is not flagged: 0 recalls for this component and only 2 dated complaints over 2 active months. This negative result rests on too little data to show any pattern.",
+        "id": "R6",
+        "text": "Complaints are spread over time, not a one-time spike. 2022 Escape: 90 dated complaints over 28 active months and 13 quarters. 2021 Escape: 77 over 27 months and 15 quarters. No sales or fleet denominator exists, so these are raw counts only.",
         "ledgerRefs": [
-         "E-200",
-         "E-204",
-         "E-205",
-         "E-211"
+         "E-055",
+         "E-056",
+         "E-057",
+         "E-081",
+         "E-082",
+         "E-083",
+         "E-062",
+         "E-063",
+         "E-064"
+        ],
+        "check": "C"
+       },
+       {
+        "id": "R7",
+        "text": "2022 Bronco Sport: 98 dated complaints over 29 active months and 15 quarters, 13 in the busiest 6-week window starting 2023-04-04. Raw counts with no fleet denominator, so they are not benchmarked against units in service or other components.",
+        "ledgerRefs": [
+         "E-107",
+         "E-108",
+         "E-109",
+         "E-110",
+         "E-118"
+        ],
+        "check": "C"
+       },
+       {
+        "id": "R8",
+        "text": "Negative result: 2022 Lincoln Corsair has no fuel system recall and only 2 dated complaints over 2 months, below the 15-complaint sustained threshold. No signal there.",
+        "ledgerRefs": [
+         "E-125",
+         "E-129",
+         "E-130",
+         "E-132",
+         "E-064"
         ],
         "check": "C"
        }
       ],
-      "droppedClaims": [
-       {
-        "text": "The 2022 Escape fuel system complaints include 0 crashes, 0 injuries and 0 deaths, and 1 mentions a fire. This limits the safety signal in the data reviewed.",
-        "gate": "G1_REFS",
-        "reason": "claims check B but cites no entry produced by that check"
-       },
-       {
-        "text": "Complaint timing is sustained for all three: 2022 Escape 90 dated complaints over 28 active months, 2021 Escape 77 over 27, Bronco Sport 98 over 29. This shows persistence only, with no cause or recall-repair failure shown. No crashes, injuries or deaths.",
-        "gate": "G4_WORDING",
-        "reason": "banned wording (causal)"
-       }
-      ],
+      "droppedClaims": [],
       "revised": true
      },
      "skeptic": {
       "objections": [
        {
         "id": "O1",
-        "severity": "low",
+        "severity": "medium",
         "kind": "missing_denominator",
-        "text": "No sales or fleet-size denominator for any vehicle. Counts of 90, 77 and 98 complaints cannot be turned into rates, so \"sustained\" and \"warrant engineering review\" have no per-vehicle baseline and no cross-model comparison.",
+        "text": "No sales or fleet-size denominator for any vehicle. 90 and 77 complaints on Escape cannot be turned into a rate, so 'warrants engineering review' and cross-model persistence are not benchmarked against units in service or other components.",
         "targets": [
          "C6",
-         "C1",
-         "C3"
-        ],
-        "resolved": false
-       },
-       {
-        "id": "O2",
-        "severity": "medium",
-        "kind": "remedy_date_proxy",
-        "text": "The 89 post-remedy complaints for the 2022 Escape depend on an estimated remedy date (2023-01-18) that is a proxy, not an actual repair date. The 62 \"mention recall repair\" complaints are not verified recurrences, and verified recurrence quotes are 0.",
-        "targets": [
-         "C3"
-        ],
-        "resolved": false
-       },
-       {
-        "id": "O3",
-        "severity": "medium",
-        "kind": "remedy_date_proxy",
-        "text": "The 2021 Escape remedy date (2021-10-09) is the estimated availability date of recall 21V625000. It is the same date used for the Bronco Sport, which suggests a shared-recall proxy. Post-remedy counts of 76 and 51 are sensitive to that date and show 0 verified recurrences.",
-        "targets": [
-         "C4",
-         "C5"
-        ],
-        "resolved": false
-       },
-       {
-        "id": "O4",
-        "severity": "medium",
-        "kind": "scope_ambiguity",
-        "text": "The Bronco Sport and 2021 Escape are sibling platforms, and their remedy date comes from recall 21V625000. C2 treats them as equivalent to the 2022 Escape without showing that the fuel-system recalls and complaints cover the same component and failure mode.",
-        "targets": [
-         "C2",
-         "C5",
-         "C6"
-        ],
-        "resolved": false
-       },
-       {
-        "id": "O5",
-        "severity": "medium",
-        "kind": "symptom_vs_cause",
-        "text": "C6 jumps from sustained complaint timing to \"warrant engineering review\". Complaint volume over months does not show a common cause. The only fire mention is 1, and crashes, injuries and deaths are all 0. The sustained flag also says nothing about a recall-repair failure.",
-        "targets": [
-         "C6"
-        ],
-        "resolved": false
-       },
-       {
-        "id": "O6",
-        "severity": "low",
-        "kind": "small_sample",
-        "text": "The Bronco Sport has 1 verified recurrence quote (ODI 11768273) against a threshold of 2. The quote describes a stalling hazard after a software flash, which may not be a fuel-system defect. C5 should not imply near-confirmation. C7 rests on only 2 Corsair complaints.",
-        "targets": [
-         "C5",
          "C7"
         ],
         "resolved": false
@@ -10641,20 +10559,14 @@
       "reviewed": true
      },
      "verdict": {
-      "level": "WATCH",
+      "level": "WARRANTS_ENGINEERING_REVIEW",
       "ceiling": "WARRANTS_ENGINEERING_REVIEW",
       "reasons": [
-       "Flagged: B, C",
-       "More than 2 unresolved medium Skeptic objections"
+       "Flagged: B, C"
       ],
-      "downgradedBy": [
-       "O2",
-       "O3",
-       "O4",
-       "O5"
-      ]
+      "downgradedBy": []
      },
-     "buyerSummary": "Some public complaints about the fuel system on the 2022 Ford Escape show a pattern that continues after the recall remedy and has been building steadily over time, but the evidence is uncertain.",
+     "buyerSummary": "Public complaints about the fuel system on the 2022 Ford Escape show a pattern that continues after the recall remedy and has been building steadily over time. Check whether this vehicle's recalls were completed before buying.",
      "caps": {
       "ROUNDS": {
        "used": 2,
@@ -10673,7 +10585,7 @@
        "limit": 12
       },
       "RUN_TOKENS": {
-       "used": 68183,
+       "used": 69107,
        "limit": 80000
       },
       "NARRATIVES": {
@@ -10681,7 +10593,7 @@
        "limit": 40
       }
      },
-     "costEstimateUsd": 0.159,
+     "costEstimateUsd": 0.1594,
      "disclaimers": [
       "Source: NHTSA (National Highway Traffic Safety Administration), via api.nhtsa.gov. Data snapshot: 2026-11-28.",
       "Complaints are unverified consumer reports submitted to NHTSA. They have not been confirmed as defects.",
@@ -10696,7 +10608,7 @@
  ],
  "caseFile": {
   "schemaVersion": 1,
-  "caseId": "ford-escape-2022-fuel-20261128162412",
+  "caseId": "ford-escape-2022-fuel-20261129171641",
   "vehicle": {
    "make": "FORD",
    "model": "ESCAPE",
@@ -18990,7 +18902,7 @@
    "claims": [
     {
      "id": "R1",
-     "text": "Check A found no coverage gap for the 2022 Ford Escape: 4 vehicles examined, 0 outside recall coverage, largest gap 0 complaints. This does not support a scope-expansion hypothesis.",
+     "text": "Coverage check found no gap for 2022 Ford Escape fuel system complaints: 4 vehicles examined, 3 with a component recall, none outside recall coverage, and 0 complaints outside coverage.",
      "ledgerRefs": [
       "E-216",
       "E-217",
@@ -19001,12 +18913,14 @@
     },
     {
      "id": "R2",
-     "text": "Check A found no coverage gap for the 2021 Ford Escape or the 2022 Ford Bronco Sport: 2 vehicles examined for each, 0 outside recall coverage, largest gap 0 complaints. Negative result.",
+     "text": "No coverage gap for 2021 Ford Escape or 2022 Bronco Sport: every examined vehicle has a fuel system recall (2 of 2 each), and 0 complaints sit outside recall coverage for either.",
      "ledgerRefs": [
       "E-142",
+      "E-143",
       "E-144",
       "E-145",
       "E-168",
+      "E-169",
       "E-170",
       "E-171"
      ],
@@ -19014,130 +18928,94 @@
     },
     {
      "id": "R3",
-     "text": "2022 Ford Escape: 89 complaints were filed after an estimated remedy-available date of 2023-01-18, a proxy and not a repair date. 62 mention a recall repair. Verified recurrence quotes: 0, below the threshold of 2, so recurrence is not verified.",
+     "text": "2022 Ford Escape: 89 fuel system complaints were filed after the estimated remedy date of 2023-01-18 for recall 22V859000, and 62 mention a recall repair. Verified quotes that the problem returned after repair: 0.",
      "ledgerRefs": [
+      "E-047",
       "E-048",
       "E-049",
       "E-050",
-      "E-053",
       "E-054"
      ],
      "check": "B"
     },
     {
      "id": "R4",
-     "text": "2021 Ford Escape: 76 complaints were filed after the estimated remedy date of 2021-10-09 (recall 21V625000, also used for the Bronco Sport); 51 mention a recall repair. Verified recurrence quotes: 0, so recurrence is not verified.",
+     "text": "2021 Ford Escape: 76 complaints were filed after the estimated remedy date of 2021-10-09 for 21V625000, and 51 mention a recall repair. Verified recurrence quotes: 0, so recurrence after repair is not shown by the quotes.",
      "ledgerRefs": [
+      "E-148",
       "E-149",
       "E-150",
       "E-151",
-      "E-154",
       "E-155"
      ],
      "check": "B"
     },
     {
      "id": "R5",
-     "text": "2022 Bronco Sport: 98 complaints were filed after the estimated remedy date of 2021-10-09, a shared-recall proxy; 68 mention a recall repair. Verified recurrence quotes: 1, below the threshold of 2, so recurrence is not established.",
+     "text": "2022 Bronco Sport: 98 complaints were filed after the remedy date for 21V625000, and 68 mention a recall repair. Verified recurrence quotes are 0 or 1 depending on the entry, below the threshold of 2, so recurrence is not verified.",
      "ledgerRefs": [
       "E-175",
       "E-176",
       "E-177",
+      "E-102",
       "E-180",
       "E-181"
      ],
      "check": "B"
     },
     {
-     "id": "R7",
-     "text": "The 2022 Lincoln Corsair is not flagged: 0 recalls for this component and only 2 dated complaints over 2 active months. This negative result rests on too little data to show any pattern.",
+     "id": "R6",
+     "text": "Complaints are spread over time, not a one-time spike. 2022 Escape: 90 dated complaints over 28 active months and 13 quarters. 2021 Escape: 77 over 27 months and 15 quarters. No sales or fleet denominator exists, so these are raw counts only.",
      "ledgerRefs": [
-      "E-200",
-      "E-204",
-      "E-205",
-      "E-211"
+      "E-055",
+      "E-056",
+      "E-057",
+      "E-081",
+      "E-082",
+      "E-083",
+      "E-062",
+      "E-063",
+      "E-064"
+     ],
+     "check": "C"
+    },
+    {
+     "id": "R7",
+     "text": "2022 Bronco Sport: 98 dated complaints over 29 active months and 15 quarters, 13 in the busiest 6-week window starting 2023-04-04. Raw counts with no fleet denominator, so they are not benchmarked against units in service or other components.",
+     "ledgerRefs": [
+      "E-107",
+      "E-108",
+      "E-109",
+      "E-110",
+      "E-118"
+     ],
+     "check": "C"
+    },
+    {
+     "id": "R8",
+     "text": "Negative result: 2022 Lincoln Corsair has no fuel system recall and only 2 dated complaints over 2 months, below the 15-complaint sustained threshold. No signal there.",
+     "ledgerRefs": [
+      "E-125",
+      "E-129",
+      "E-130",
+      "E-132",
+      "E-064"
      ],
      "check": "C"
     }
    ],
-   "droppedClaims": [
-    {
-     "text": "The 2022 Escape fuel system complaints include 0 crashes, 0 injuries and 0 deaths, and 1 mentions a fire. This limits the safety signal in the data reviewed.",
-     "gate": "G1_REFS",
-     "reason": "claims check B but cites no entry produced by that check"
-    },
-    {
-     "text": "Complaint timing is sustained for all three: 2022 Escape 90 dated complaints over 28 active months, 2021 Escape 77 over 27, Bronco Sport 98 over 29. This shows persistence only, with no cause or recall-repair failure shown. No crashes, injuries or deaths.",
-     "gate": "G4_WORDING",
-     "reason": "banned wording (causal)"
-    }
-   ],
+   "droppedClaims": [],
    "revised": true
   },
   "skeptic": {
    "objections": [
     {
      "id": "O1",
-     "severity": "low",
+     "severity": "medium",
      "kind": "missing_denominator",
-     "text": "No sales or fleet-size denominator for any vehicle. Counts of 90, 77 and 98 complaints cannot be turned into rates, so \"sustained\" and \"warrant engineering review\" have no per-vehicle baseline and no cross-model comparison.",
+     "text": "No sales or fleet-size denominator for any vehicle. 90 and 77 complaints on Escape cannot be turned into a rate, so 'warrants engineering review' and cross-model persistence are not benchmarked against units in service or other components.",
      "targets": [
       "C6",
-      "C1",
-      "C3"
-     ],
-     "resolved": false
-    },
-    {
-     "id": "O2",
-     "severity": "medium",
-     "kind": "remedy_date_proxy",
-     "text": "The 89 post-remedy complaints for the 2022 Escape depend on an estimated remedy date (2023-01-18) that is a proxy, not an actual repair date. The 62 \"mention recall repair\" complaints are not verified recurrences, and verified recurrence quotes are 0.",
-     "targets": [
-      "C3"
-     ],
-     "resolved": false
-    },
-    {
-     "id": "O3",
-     "severity": "medium",
-     "kind": "remedy_date_proxy",
-     "text": "The 2021 Escape remedy date (2021-10-09) is the estimated availability date of recall 21V625000. It is the same date used for the Bronco Sport, which suggests a shared-recall proxy. Post-remedy counts of 76 and 51 are sensitive to that date and show 0 verified recurrences.",
-     "targets": [
-      "C4",
-      "C5"
-     ],
-     "resolved": false
-    },
-    {
-     "id": "O4",
-     "severity": "medium",
-     "kind": "scope_ambiguity",
-     "text": "The Bronco Sport and 2021 Escape are sibling platforms, and their remedy date comes from recall 21V625000. C2 treats them as equivalent to the 2022 Escape without showing that the fuel-system recalls and complaints cover the same component and failure mode.",
-     "targets": [
-      "C2",
-      "C5",
-      "C6"
-     ],
-     "resolved": false
-    },
-    {
-     "id": "O5",
-     "severity": "medium",
-     "kind": "symptom_vs_cause",
-     "text": "C6 jumps from sustained complaint timing to \"warrant engineering review\". Complaint volume over months does not show a common cause. The only fire mention is 1, and crashes, injuries and deaths are all 0. The sustained flag also says nothing about a recall-repair failure.",
-     "targets": [
-      "C6"
-     ],
-     "resolved": false
-    },
-    {
-     "id": "O6",
-     "severity": "low",
-     "kind": "small_sample",
-     "text": "The Bronco Sport has 1 verified recurrence quote (ODI 11768273) against a threshold of 2. The quote describes a stalling hazard after a software flash, which may not be a fuel-system defect. C5 should not imply near-confirmation. C7 rests on only 2 Corsair complaints.",
-     "targets": [
-      "C5",
       "C7"
      ],
      "resolved": false
@@ -19146,20 +19024,14 @@
    "reviewed": true
   },
   "verdict": {
-   "level": "WATCH",
+   "level": "WARRANTS_ENGINEERING_REVIEW",
    "ceiling": "WARRANTS_ENGINEERING_REVIEW",
    "reasons": [
-    "Flagged: B, C",
-    "More than 2 unresolved medium Skeptic objections"
+    "Flagged: B, C"
    ],
-   "downgradedBy": [
-    "O2",
-    "O3",
-    "O4",
-    "O5"
-   ]
+   "downgradedBy": []
   },
-  "buyerSummary": "Some public complaints about the fuel system on the 2022 Ford Escape show a pattern that continues after the recall remedy and has been building steadily over time, but the evidence is uncertain.",
+  "buyerSummary": "Public complaints about the fuel system on the 2022 Ford Escape show a pattern that continues after the recall remedy and has been building steadily over time. Check whether this vehicle's recalls were completed before buying.",
   "caps": {
    "ROUNDS": {
     "used": 2,
@@ -19178,7 +19050,7 @@
     "limit": 12
    },
    "RUN_TOKENS": {
-    "used": 68183,
+    "used": 69107,
     "limit": 80000
    },
    "NARRATIVES": {
@@ -19186,7 +19058,7 @@
     "limit": 40
    }
   },
-  "costEstimateUsd": 0.159,
+  "costEstimateUsd": 0.1594,
   "disclaimers": [
    "Source: NHTSA (National Highway Traffic Safety Administration), via api.nhtsa.gov. Data snapshot: 2026-11-28.",
    "Complaints are unverified consumer reports submitted to NHTSA. They have not been confirmed as defects.",

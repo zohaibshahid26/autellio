@@ -59,8 +59,14 @@ describe("token priority shedding at the real cap", () => {
     expect(kinds.filter((k) => k === "review").length).toBeGreaterThanOrEqual(1);
     expect(cf!.skeptic.reviewed).toBe(true);
     expect(cf!.caps.RUN_TOKENS.used).toBeLessThanOrEqual(80_000);
-    const s13 = events.filter((e) => e.type === "step" && e.payload.state === "S13").at(-1);
-    expect(s13 && s13.type === "step" ? s13.payload.reason : "").toBe("Skipped: token limit reached");
+    // Optional steps go first: the recheck is shed for tokens, or (if the revision was shed for tokens
+    // too) has nothing to recheck. Either way it never runs at the protected steps' expense.
+    const last = (st: string) => events.filter((e) => e.type === "step" && e.payload.state === st).at(-1);
+    const s12 = last("S12");
+    const s13 = last("S13");
+    const r13 = s13 && s13.type === "step" ? s13.payload.reason : "";
+    expect(["Skipped: token limit reached", "No revision to recheck"]).toContain(r13);
+    if (r13 === "No revision to recheck") expect(s12 && s12.type === "step" ? s12.payload.reason : "").toBe("Skipped: token limit reached");
   });
 
   it("concurrent Reader batches can't oversubscribe the token budget (held until they return)", () => {

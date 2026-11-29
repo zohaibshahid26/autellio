@@ -198,7 +198,7 @@ At 1,280 px and wider, a two-column layout:
   - The Live segment is shown disabled: graphite text, `aria-disabled="true"`, not focus-trapped.
   - A permanent line replaces the helper: "Live runs are switched off to protect the shared budget. Replays show the same investigation."
   - There is no tooltip-only explanation.
-- **When rate limited (429):** "You've used 3 live runs this hour. Replay is available now, or try live again in {n} min."
+- **When the live slots are full (429):** "Two live runs are already going. Try again in a moment, or watch the recorded run."
 - **Primary button:**
   - Replay mode: **Play investigation**.
   - Live mode: **Run investigation**.
@@ -421,7 +421,6 @@ The evaluators are upper management, so the landing page answers "what is this, 
 - **How an investigation runs:** the seven steps in execution order, with the actor rule colors of the routing sheet. Numbered because it is a sequence.
 - **Why you can trust the answer:** four short statements: code counts, claims are cited, the Skeptic only lowers, limits are stated.
 - **Anti-slop pass (vectorlab `anti-slop` skill):** no gradients, no blur (the section index's blur was removed), no illustration, no decorative pills, and no template copy ("AI-powered", arrows, middle dots, all caps).
-- **Live passcode field:** appears beside the mode switch only in live mode, when `/api/health` reports `livePasscodeRequired`. A mismatch marks the field and explains where the passcode is.
 
 ### 6.15 Key moments (2026-11-29)
 - **What it is:** a numbered list of the run's agentic story in plain lines, built by `keyMoments()` in `src/lib/client/runView.ts` from the folded events. It uses no model text and no new events, and is unit-tested against all three replays.
@@ -607,6 +606,46 @@ Where this differs from §3, §5 and §6, this section wins. The verdict fills (
   - This replaces the make, model and year picker and the grid of link cards.
 - **404:** the page header plus a panel with "Watch an investigation" and "Check a car", inside the normal header and footer.
 - **Case error boundary and `ErrorCard`:** use `.panel` and `.btn`.
+
+### 6.23 Judge-first simplification (2026-11-29)
+Where this differs from §6.2, §6.13, §6.14 and §6.20, this section wins. Goal: a judge who has never seen the app understands each page in seconds and is never blocked.
+
+- **No passcode, no live quota.** The mode switch has two options, "Recorded run" and "Live run", and one plain line under it. Live runs are open to everyone; the per-run caps bound the spend.
+- **Case header:** the car and part as one heading, the case's question under it (from `src/lib/data/stories.ts`), the status on the right, and one control strip. The case-file id and snapshot fields left the header; the snapshot date stays under the verdict and in the footer.
+- **Before the first run:** "Watch three AI agents investigate this car", one sentence on each agent's job, the four agent stations, the three questions this case answers, and a large "Play the investigation" button. The pending tag and the list of sections are gone.
+- **While running:** the live panel comes first: the current step as the heading, the progress bar, the agent stations, then the conversation. The verdict area appears only when there is a verdict.
+- **Step list:** tool calls show plain names ("Looked at a related car") and plain results ("2021 Ford Escape: Recall coverage ○ …"); raw tool ids and arguments are gone. Doubts use the doubt words.
+- **Every case link starts the recorded run** (`?play=1`), so one click shows the agents working. The docket's button reads "Watch it".
+- **Landing:** cases ("Watch an investigation") come right after the hero. The hero demo names the current step, shows the newest line largest, and ends on the verdict tag plus the three plain answers from the recorded case file, with "Watch the full investigation".
+- **Quick check header:** the same pattern as the case header: the car, "quick check", and one sentence on what it does.
+
+### 6.24 The orchestration map (2026-11-29)
+Supersedes the agent stage of §6.20 (`AgentStage` is removed) and the "Why trust it" section of §6.14.
+
+- **What it is:** `OrchestrationMap`, a hand-built SVG of the code hub with the three agents around it. Each agent has one line, to code, labelled with what travels on it: "plan, picks, findings" (Investigator), "exact quotes" (Reader), "findings only" (Skeptic). So the picture itself shows that every handoff passes through code and the Skeptic never sees the Investigator's reasoning.
+- **Live state, from real events only:** the working actor gets a chassis outline, tint and a pulse dot; the handoff that brought the work there animates (dashes travel along the giver's line into the hub, then out along the receiver's line). Each node says its status in words ("Working", "Done, 3 notes", "Waiting"). `handoffOf()` (runView) and the demo frames' `from` (demo.ts) compute the handoff; both are unit-tested against the Escape replay.
+- **Layouts:** wide with line labels (full-width panels), compact without labels (the landing demo), and tall (below 640 px) so text stays readable on phones.
+- **Where it appears:** the landing demo, the case page before Play, and the live panel while a run plays. (The landing stepper that repeated it was replaced in §6.25.)
+- **Motion:** the dash flow and pulse stop under reduced motion; the outline and the status words still show who is working.
+- **Landing trimmed:** "Why trust it" is gone; its points live in the stepper's caption and the hero sentence.
+
+### 6.25 Landing page, one diagram (2026-11-29)
+Supersedes §6.14, §6.20's stepper and §6.24's stepper use. The map appears once, in the hero demo.
+
+- **Order:** hero with the live demo; "Three ways to use it"; "Inside one real investigation"; "Pick a case to watch"; "Who it's for"; footer.
+- **Three ways to use it:** one panel split into three columns by rules (not three cards): watch a recorded investigation, run the agents yourself, check any car for free. Each has one plain sentence, one computed fact line, and one action. The facts come from the recorded runs (case count, messages between agents, average duration, average recorded cost) and the snapshots (car count). The live action opens a case with `?mode=live`, which selects Live (or falls back to Recorded when live runs are off).
+- **Inside one real investigation:** a numbered trail (a true sequence) of what each actor produced in the first recorded case: the plan; the Reader's verified owner quote with its complaint number; the cars the Investigator picked; the Skeptic's doubt count and the strongest doubt in plain words; the answer with its verdict chip and buyer summary. A sticky intro on the left has "Watch this investigation".
+- **Who it's for:** three short columns, each the reader's own question in quotes, replacing the table.
+- **Words:** no internal terms on the landing page. "Verdict" appears only as the chip; "ledger", "pivot" and "brief" never.
+
+### 6.26 Run the agents on any car (2026-11-29)
+- **Quick check:** "No verdict yet" leads with **Run the agents on the {part}**. It opens `/investigate/{car}/{part}`, one prerendered page per bundled car and part with complaints. When a recorded case exists for that part, **Watch the recorded investigation** sits beside it.
+- **The investigate page:** it is the case workspace, live-only.
+  - The header reads "{car}, {part}" with the question "What do the agents find about the {part}?".
+  - The "Recorded run" option is shown disabled, and one line says what Live does.
+  - The back link returns to the quick check.
+  - The evidence drawer looks records up by the car's key.
+- **When live runs are off:** the page says so in one line ("…this car has no recorded run. Watch one of the recorded cases instead.") and the Run button is disabled. It never shows an error page.
 
 ## 7. Motion
 

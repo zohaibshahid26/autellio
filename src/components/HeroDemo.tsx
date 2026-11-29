@@ -3,18 +3,33 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { DemoTimeline } from "@/lib/client/demo";
+import type { PlainAnswer } from "@/lib/client/plainAnswers";
 import type { ActorLabel, ChatMessage } from "@/lib/client/runView";
-import { AgentStage } from "./AgentStage";
+import { OrchestrationMap } from "./OrchestrationMap";
 import { VerdictTag } from "./VerdictTag";
+import { TONE } from "./case/CaseSummary";
 
 const RULE: Record<ActorLabel, string> = { Investigator: "border-ink", Reader: "border-graphite", Code: "border-rule", Skeptic: "border-redpencil" };
 
 /**
  * The landing-page simulation (DESIGN §6.20): a recorded investigation replayed in miniature from its real
- * events. Lines appear at a steady pace (recorded order, compressed time), the agents light up as they
- * work, and the verdict tag stamps at the end. Starts when visible; pausable; static under reduced motion.
+ * events. The step name and the agent at work are always visible; the newest line is the largest; the run
+ * ends on the verdict tag and the three plain answers from the recorded case file. Everything shown comes
+ * from the replay file. Starts when visible; pausable; shows the finished state under reduced motion.
  */
-export function HeroDemo({ timeline, vehicle, group, presetId }: { timeline: DemoTimeline; vehicle: string; group: string; presetId: string }) {
+export function HeroDemo({
+  timeline,
+  answers,
+  vehicle,
+  group,
+  presetId,
+}: {
+  timeline: DemoTimeline;
+  answers: PlainAnswer[];
+  vehicle: string;
+  group: string;
+  presetId: string;
+}) {
   const total = timeline.frames.length;
   const [i, setI] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -51,7 +66,7 @@ export function HeroDemo({ timeline, vehicle, group, presetId }: { timeline: Dem
       return () => window.clearTimeout(t);
     }
     const frame = timeline.frames[i];
-    const t = window.setTimeout(() => setI((x) => x + 1), frame.message ? 900 : 180);
+    const t = window.setTimeout(() => setI((x) => x + 1), frame.message ? 1100 : 200);
     return () => window.clearTimeout(t);
   }, [playing, i, total, timeline.frames]);
 
@@ -66,62 +81,86 @@ export function HeroDemo({ timeline, vehicle, group, presetId }: { timeline: Dem
       lines.push(f.message);
     }
   }
-  const recent = lines.slice(-3);
+  const newest = lines.at(-1) ?? null;
+  const earlier = lines.slice(-3, -1);
+  const pct = Math.round(((finished ? timeline.totalSteps : (current?.step ?? 0)) / timeline.totalSteps) * 100);
 
   return (
-    <figure ref={box} className="overflow-hidden rounded-[10px] border border-white/15 bg-sheet text-ink shadow-[0_24px_64px_-24px_rgb(0_0_0/0.5)]" aria-label={`Demo: a recorded investigation of the ${vehicle}, ${group.toLowerCase()}`}>
-      <div className="flex items-baseline justify-between gap-3 border-b border-rule px-4 py-3">
+    <figure
+      ref={box}
+      className="overflow-hidden rounded-[12px] border border-white/15 bg-sheet text-ink shadow-[0_24px_64px_-24px_rgb(0_0_0/0.5)]"
+      aria-label={`Demo: a recorded investigation of the ${vehicle}, ${group.toLowerCase()}`}
+    >
+      <div className="flex items-baseline justify-between gap-3 border-b border-rule px-5 py-3">
         <p className="font-medium">
           {vehicle}, {group.toLowerCase()}
         </p>
         <p className="tnum shrink-0 text-small text-graphite" aria-live="off">
-          {finished ? "Investigation complete" : current ? `Step ${current.step} of ${timeline.totalSteps}` : "Ready"}
+          {finished ? "Finished" : current ? `Step ${current.step} of ${timeline.totalSteps}` : "Starting"}
         </p>
       </div>
       <div className="h-1 bg-rule" aria-hidden="true">
-        <div className="h-full bg-chassis transition-[width] duration-300 ease-out" style={{ width: `${Math.round(((current?.step ?? 0) / timeline.totalSteps) * 100)}%` }} />
+        <div className="h-full bg-chassis transition-[width] duration-300 ease-out" style={{ width: `${pct}%` }} />
       </div>
 
-      <div className="px-4 pt-4">
-        <AgentStage working={finished ? null : (current?.working ?? null)} counts={counts} finished={finished} compact />
+      <div className="px-5 pt-4">
+        <p className="text-small text-graphite">{finished ? "The answer" : "Now"}</p>
+        <p className="font-display text-h3 font-semibold">{finished ? "Investigation complete" : (current?.stepName ?? "Getting the data ready")}</p>
+        {!finished ? (
+          <div className="mt-3">
+            <OrchestrationMap working={current?.working ?? null} from={current?.from ?? null} counts={counts} finished={false} compact />
+          </div>
+        ) : null}
       </div>
 
-      <div className="min-h-[13.5rem] px-4 pb-4">
+      <div className="min-h-[15rem] px-5 pb-5 pt-1">
         {finished && timeline.verdict ? (
-          <div className="grid items-center gap-4 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)]">
-            <VerdictTag id="demo" level={timeline.verdict} vehicle={vehicle} group={group} downgradedBy={timeline.downgradedBy} stamp />
-            <div className="text-small">
-              <p className="text-graphite">
-                {lines.length} notes from {Object.values(counts).filter((n) => n > 0).length} agents and the code, in the order they happened.
-              </p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                <Link
-                  href={`/case/${presetId}?play=1`}
-                  className="btn btn-primary btn-sm"
-                >
-                  Open the full case
-                </Link>
-                <button type="button" onClick={play} className="btn btn-quiet btn-sm">
-                  Play again
-                </button>
-              </div>
+          <div className="mt-3 grid gap-4">
+            <div className="grid items-center gap-4 sm:grid-cols-[minmax(0,14rem)_minmax(0,1fr)]">
+              <VerdictTag id="demo" level={timeline.verdict} vehicle={vehicle} group={group} downgradedBy={timeline.downgradedBy} stamp />
+              <ul className="grid gap-2 text-small">
+                {answers.map((a) => (
+                  <li key={a.check}>
+                    <span className="block text-graphite">{a.question}</span>
+                    <span className={`font-medium ${TONE[a.tone].text}`}>
+                      {TONE[a.tone].glyph} {a.answer}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <Link href={`/case/${presetId}?play=1`} className="btn btn-primary btn-sm">
+                Watch the full investigation
+              </Link>
+              <button type="button" onClick={play} className="btn btn-quiet btn-sm">
+                Play the demo again
+              </button>
             </div>
           </div>
         ) : (
           <ol className="grid gap-2" aria-live="polite">
-            {recent.map((m) => (
-              <li key={m.key} className={`anim-value border-l-[3px] pl-3 ${RULE[m.actor]}`}>
-                <p className="text-small font-medium">{m.actor}</p>
-                <p className="line-clamp-2 text-small text-ink">{m.text}</p>
+            {earlier.map((m) => (
+              <li key={m.key} className={`border-l-[3px] pl-3 opacity-60 ${RULE[m.actor]}`}>
+                <p className="line-clamp-1 text-small">
+                  <span className="font-medium">{m.actor}:</span> {m.text}
+                </p>
               </li>
             ))}
-            {recent.length === 0 ? <li className="text-small text-graphite">The investigation starts in a moment.</li> : null}
+            {newest ? (
+              <li key={newest.key} className={`anim-value rounded-[8px] border-l-[3px] bg-vellum px-3 py-2 ${RULE[newest.actor]}`}>
+                <p className="text-small font-medium">{newest.actor}</p>
+                <p className="line-clamp-3">{newest.text}</p>
+              </li>
+            ) : (
+              <li className="text-small text-graphite">The agents start in a moment.</li>
+            )}
           </ol>
         )}
       </div>
 
-      <figcaption className="flex items-center justify-between gap-3 border-t border-rule px-4 py-2 text-small text-graphite">
-        <span>A recorded run, sped up. Every line comes from the real investigation.</span>
+      <figcaption className="flex items-center justify-between gap-3 border-t border-rule px-5 py-2 text-small text-graphite">
+        <span>A real recorded run, sped up.</span>
         {!finished ? (
           <button type="button" onClick={() => (playing ? setPlaying(false) : play())} className="shrink-0 text-chassis underline-offset-2 hover:underline">
             {playing ? "Pause" : "Play"}

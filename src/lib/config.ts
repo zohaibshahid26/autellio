@@ -95,9 +95,10 @@ export const MODEL_CAPABILITIES: Record<string, { forcedToolChoice: boolean; ext
 };
 
 export const AGENT_SETTINGS = {
-  investigator: { temperature: 0.2, maxTokens: 2_500 },
+  // Sonnet roles send no temperature (MODEL_CAPABILITIES.omitTemperature); the field is kept for the port contract.
+  investigator: { temperature: 0, maxTokens: 2_500 },
   reader: { temperature: 0, maxTokens: 3_000 },
-  skeptic: { temperature: 0.2, maxTokens: 2_500 },
+  skeptic: { temperature: 0, maxTokens: 2_500 },
 } as const;
 
 /**
@@ -117,7 +118,6 @@ export const PRICE_TABLE_USD_PER_MTOK: Record<
 // Rate limits (ARCHITECTURE §8). Best-effort, per instance.
 // ---------------------------------------------------------------------------
 export const RATE_LIMITS = {
-  LIVE_RUNS_PER_HOUR_PER_IP: 3,
   REPLAY_REQUESTS_PER_MIN_PER_IP: 60,
   LIVE_CONCURRENCY_PER_INSTANCE: 2,
 } as const;
@@ -145,15 +145,6 @@ function flag(name: string): boolean {
 /** Kill switch for live runs. Replay never depends on it. */
 export function isLiveEnabled(): boolean {
   return flag("AUTELLIO_LIVE_ENABLED");
-}
-
-/**
- * Optional shared passcode for live runs (budget lock, not an account system). Read per request.
- * Unset or blank means no passcode is required. Replays never need it.
- */
-export function livePasscode(): string | null {
-  const v = process.env.LIVE_PASSCODE?.trim();
-  return v ? v : null;
 }
 
 /** Stretch: custom make/model/year in live mode (SPEC §10). */
@@ -211,4 +202,4 @@ export function caseFileDisclaimers(dataSnapshotDate: string): string[] {
 }
 
 /** Prompt version stamped into replays; a mismatch invalidates a replay. */
-export const PROMPT_VERSION = "v1";
+export const PROMPT_VERSION = "v2";

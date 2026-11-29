@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
  "presetId": "honda-crv-2018-engine",
- "recordedAt": "2026-11-28T16:25:47.712Z",
- "promptVersion": "v1",
+ "recordedAt": "2026-11-29T17:18:11.516Z",
+ "promptVersion": "v2",
  "models": {
   "investigator": "claude-sonnet-5-5",
   "reader": "claude-haiku",
@@ -17,15 +17,15 @@
   "MAX_NARRATIVES_CODED": 40
  },
  "dataSnapshotDate": "2026-11-28",
- "recordedCostUsd": 0.15216,
+ "recordedCostUsd": 0.1524,
  "events": [
   {
    "seq": 1,
-   "t": 1,
+   "t": 0,
    "actor": "code",
    "type": "run.started",
    "payload": {
-    "runId": "rec-20261128162501",
+    "runId": "rec-20261129171726",
     "mode": "live",
     "vehicle": {
      "make": "HONDA",
@@ -96,7 +96,7 @@
   },
   {
    "seq": 7,
-   "t": 9,
+   "t": 14,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -106,7 +106,7 @@
   },
   {
    "seq": 8,
-   "t": 9,
+   "t": 14,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -116,20 +116,20 @@
   },
   {
    "seq": 9,
-   "t": 4486,
+   "t": 4247,
    "actor": "code",
    "type": "budget.update",
    "payload": {
     "calls": 1,
-    "tokensIn": 2326,
-    "tokensOut": 462,
-    "costEstimateUsd": 0.0102,
+    "tokensIn": 2440,
+    "tokensOut": 410,
+    "costEstimateUsd": 0.0099,
     "capsHit": []
    }
   },
   {
    "seq": 10,
-   "t": 4496,
+   "t": 4253,
    "actor": "investigator",
    "type": "plan",
    "payload": {
@@ -138,17 +138,17 @@
      {
       "id": "H1",
       "check": "A",
-      "text": "Engine complaints (E-003) exist with no engine recalls on record (E-004); test whether any recall elsewhere (e.g., fuel, E-002) covers the same engine symptoms, which would disprove a coverage gap."
+      "text": "Engine complaints (E-003) exist with no engine recall on record (E-004), so the complaint pattern may not be covered by any recall."
      },
      {
       "id": "H2",
       "check": "C",
-      "text": "Engine complaints (E-003) may be clustered in a specific period rather than spread evenly; signal shape over time would show whether this is a recent or an early-life pattern, or none."
+      "text": "Engine complaints may be concentrated in a specific period rather than spread evenly over time, which would suggest a build-period or model-year-linked pattern."
      },
      {
       "id": "H3",
-      "check": "B",
-      "text": "With no engine recalls (E-004), there is no engine remedy to compare against; test whether post-remedy complaints apply at all, or whether the fuel recalls (E-002) overlap with engine complaints."
+      "check": "C",
+      "text": "If the engine signal is persisting or rising in recent complaints, it is not fading; a declining recent signal would argue against an ongoing issue."
      }
     ],
     "samplingStrategy": "recent",
@@ -157,7 +157,7 @@
   },
   {
    "seq": 11,
-   "t": 4497,
+   "t": 4253,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -167,7 +167,7 @@
   },
   {
    "seq": 12,
-   "t": 4497,
+   "t": 4253,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -177,33 +177,45 @@
   },
   {
    "seq": 13,
-   "t": 8525,
+   "t": 8010,
    "actor": "code",
    "type": "budget.update",
    "payload": {
     "calls": 3,
-    "tokensIn": 6295,
-    "tokensOut": 1399,
-    "costEstimateUsd": 0.0111,
+    "tokensIn": 6477,
+    "tokensOut": 1347,
+    "costEstimateUsd": 0.0108,
     "capsHit": []
    }
   },
   {
    "seq": 14,
-   "t": 10142,
+   "t": 9957,
    "actor": "code",
    "type": "budget.update",
    "payload": {
     "calls": 3,
-    "tokensIn": 12191,
-    "tokensOut": 2945,
-    "costEstimateUsd": 0.0124,
+    "tokensIn": 12441,
+    "tokensOut": 2969,
+    "costEstimateUsd": 0.0122,
     "capsHit": []
    }
   },
   {
    "seq": 15,
-   "t": 10147,
+   "t": 9961,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G6_SCHEMA",
+    "subject": "reader.r1 tag 15",
+    "pass": false,
+    "reason": "failureMode: Invalid option: expected one of \"stall_or_power_loss\"|\"leak\"|\"fire_or_smoke\"|\"noise_or_vibration\"|\"warning_light\"|\"no_start\"|\"braking_loss\"|\"steering_loss\"|\"electrical_fault\"|\"other\"|\"unclear\""
+   }
+  },
+  {
+   "seq": 16,
+   "t": 9961,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -213,8 +225,8 @@
    }
   },
   {
-   "seq": 16,
-   "t": 10147,
+   "seq": 17,
+   "t": 9961,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -224,8 +236,8 @@
    }
   },
   {
-   "seq": 17,
-   "t": 10147,
+   "seq": 18,
+   "t": 9961,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -235,8 +247,8 @@
    }
   },
   {
-   "seq": 18,
-   "t": 10147,
+   "seq": 19,
+   "t": 9961,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -246,8 +258,8 @@
    }
   },
   {
-   "seq": 19,
-   "t": 10148,
+   "seq": 20,
+   "t": 9962,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -257,8 +269,8 @@
    }
   },
   {
-   "seq": 20,
-   "t": 10148,
+   "seq": 21,
+   "t": 9962,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -268,8 +280,8 @@
    }
   },
   {
-   "seq": 21,
-   "t": 10148,
+   "seq": 22,
+   "t": 9962,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -279,8 +291,8 @@
    }
   },
   {
-   "seq": 22,
-   "t": 10148,
+   "seq": 23,
+   "t": 9962,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -290,8 +302,8 @@
    }
   },
   {
-   "seq": 23,
-   "t": 10149,
+   "seq": 24,
+   "t": 9962,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -301,8 +313,8 @@
    }
   },
   {
-   "seq": 24,
-   "t": 10151,
+   "seq": 25,
+   "t": 9962,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -312,8 +324,8 @@
    }
   },
   {
-   "seq": 25,
-   "t": 10151,
+   "seq": 26,
+   "t": 9962,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -323,8 +335,8 @@
    }
   },
   {
-   "seq": 26,
-   "t": 10152,
+   "seq": 27,
+   "t": 9962,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -334,8 +346,8 @@
    }
   },
   {
-   "seq": 27,
-   "t": 10152,
+   "seq": 28,
+   "t": 9962,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -345,8 +357,8 @@
    }
   },
   {
-   "seq": 28,
-   "t": 10152,
+   "seq": 29,
+   "t": 9962,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -356,19 +368,8 @@
    }
   },
   {
-   "seq": 29,
-   "t": 10152,
-   "actor": "code",
-   "type": "gate.result",
-   "payload": {
-    "gate": "G3_QUOTE",
-    "subject": "ODI 11756292",
-    "pass": true
-   }
-  },
-  {
    "seq": 30,
-   "t": 10152,
+   "t": 9962,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -379,7 +380,7 @@
   },
   {
    "seq": 31,
-   "t": 10152,
+   "t": 9962,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -390,7 +391,7 @@
   },
   {
    "seq": 32,
-   "t": 10152,
+   "t": 9962,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -401,7 +402,7 @@
   },
   {
    "seq": 33,
-   "t": 10152,
+   "t": 9962,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -412,7 +413,7 @@
   },
   {
    "seq": 34,
-   "t": 10152,
+   "t": 9962,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -423,7 +424,7 @@
   },
   {
    "seq": 35,
-   "t": 10154,
+   "t": 9963,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -434,7 +435,7 @@
   },
   {
    "seq": 36,
-   "t": 10154,
+   "t": 9963,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -445,7 +446,7 @@
   },
   {
    "seq": 37,
-   "t": 10154,
+   "t": 9963,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -456,7 +457,7 @@
   },
   {
    "seq": 38,
-   "t": 10154,
+   "t": 9963,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -467,7 +468,7 @@
   },
   {
    "seq": 39,
-   "t": 10154,
+   "t": 9963,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -478,7 +479,7 @@
   },
   {
    "seq": 40,
-   "t": 10154,
+   "t": 9963,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -489,7 +490,7 @@
   },
   {
    "seq": 41,
-   "t": 10154,
+   "t": 9963,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -500,7 +501,7 @@
   },
   {
    "seq": 42,
-   "t": 10154,
+   "t": 9963,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -511,7 +512,7 @@
   },
   {
    "seq": 43,
-   "t": 10155,
+   "t": 9963,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -522,7 +523,7 @@
   },
   {
    "seq": 44,
-   "t": 10155,
+   "t": 9963,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -533,7 +534,7 @@
   },
   {
    "seq": 45,
-   "t": 10155,
+   "t": 9963,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -543,7 +544,7 @@
   },
   {
    "seq": 46,
-   "t": 10155,
+   "t": 9963,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -553,7 +554,7 @@
   },
   {
    "seq": 47,
-   "t": 10222,
+   "t": 9997,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -563,7 +564,7 @@
   },
   {
    "seq": 48,
-   "t": 10222,
+   "t": 9997,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -573,24 +574,24 @@
   },
   {
    "seq": 49,
-   "t": 12260,
+   "t": 12343,
    "actor": "code",
    "type": "budget.update",
    "payload": {
     "calls": 4,
-    "tokensIn": 14164,
-    "tokensOut": 3106,
-    "costEstimateUsd": 0.0185,
+    "tokensIn": 14581,
+    "tokensOut": 3111,
+    "costEstimateUsd": 0.0184,
     "capsHit": []
    }
   },
   {
    "seq": 50,
-   "t": 12262,
+   "t": 12344,
    "actor": "investigator",
    "type": "tool.call",
    "payload": {
-    "callId": "tooluse_xwmeyJE6ch4lvBIKEna1zZ",
+    "callId": "tooluse_7DDQ0ZmayMdnhFpGyToy6k",
     "tool": "nhtsa_inspect_vehicle",
     "args": {
      "optionId": "P1"
@@ -599,16 +600,15 @@
   },
   {
    "seq": 51,
-   "t": 12272,
+   "t": 12349,
    "actor": "code",
    "type": "tool.result",
    "payload": {
-    "callId": "tooluse_xwmeyJE6ch4lvBIKEna1zZ",
+    "callId": "tooluse_7DDQ0ZmayMdnhFpGyToy6k",
     "tool": "nhtsa_inspect_vehicle",
     "ok": true,
-    "summary": "{\"vehicle\":{\"make\":\"HONDA\",\"model\":\"CR-V\",\"modelYear\":2017},\"why\":\"Adjacent model year (-1); not examined yet.\",\"groupComplaints\":543,\"checks\":[{\"checkId\":\"A:HONDA_CR_V_2017\",\"check\":\"A\",\"flagged\":true,\"label\":\"No recall covers this component\",\"numbers\":{\"vehiclesExamined\":2,\"vehiclesCovered\":0,\"vehiclesWithGap\":0,\"largestGapComplaints\":543},\"ledgerRefs\":[\"E-067\",\"E-068\",\"E-069\",\"E-070\",\"E-071\",\"E-072\"]},{\"checkId\":\"B:HONDA_CR_V_2017\",\"check\":\"B\",\"flagged\":false,\"label\":\"No recall for this component\",\"numbers\":{\"recallsInGroup\":0},\"ledgerRefs\":[\"E-073\",\"E-074\",\"E-075\",\"E-076\"]},{\"checkId\":\"C:HONDA_CR_V_2017\",\"check\":\"C\",\"flagged\":true,\"label\":\"Sustained\",\"numbers\":{\"complaintsWithDate\":543,\"activeMonths\":100,\"activeQuarters\":39,\"busiestWindowComplaints\":115},\"ledgerRefs\":[\"E-077\",\"E-078\",\"E-079\",\"E-080\",\"E-081\",\"E-082\",\"E-083\",\"E-084\",\"E-085\",\"E-086\",\"E-087\",\"E-088\"]}]}",
+    "summary": "{\"vehicle\":{\"make\":\"HONDA\",\"model\":\"CR-V\",\"modelYear\":2017},\"why\":\"Adjacent model year (-1); not examined yet.\",\"groupComplaints\":543,\"checks\":[{\"checkId\":\"A:HONDA_CR_V_2017\",\"check\":\"A\",\"flagged\":true,\"label\":\"No recall covers this component\",\"numbers\":{\"vehiclesExamined\":2,\"vehiclesCovered\":0,\"vehiclesWithGap\":0,\"largestGapComplaints\":543},\"ledgerRefs\":[\"E-068\",\"E-069\",\"E-070\",\"E-071\",\"E-072\",\"E-073\"]},{\"checkId\":\"B:HONDA_CR_V_2017\",\"check\":\"B\",\"flagged\":false,\"label\":\"No recall for this component\",\"numbers\":{\"recallsInGroup\":0},\"ledgerRefs\":[\"E-074\",\"E-075\",\"E-076\",\"E-077\"]},{\"checkId\":\"C:HONDA_CR_V_2017\",\"check\":\"C\",\"flagged\":true,\"label\":\"Sustained\",\"numbers\":{\"complaintsWithDate\":543,\"activeMonths\":100,\"activeQuarters\":39,\"busiestWindowComplaints\":115},\"ledgerRefs\":[\"E-078\",\"E-079\",\"E-080\",\"E-081\",\"E-082\",\"E-083\",\"E-084\",\"E-085\",\"E-086\",\"E-087\",\"E-088\",\"E-089\"]}]}",
     "ledgerRefs": [
-     "E-067",
      "E-068",
      "E-069",
      "E-070",
@@ -629,18 +629,19 @@
      "E-085",
      "E-086",
      "E-087",
-     "E-088"
+     "E-088",
+     "E-089"
     ],
     "truncated": false
    }
   },
   {
    "seq": 52,
-   "t": 12272,
+   "t": 12349,
    "actor": "investigator",
    "type": "tool.call",
    "payload": {
-    "callId": "tooluse_bPmDw6QgUg3weQrHedKsvm",
+    "callId": "tooluse_JAEoh4QFSknbuEn8O0FDKf",
     "tool": "nhtsa_inspect_vehicle",
     "args": {
      "optionId": "P2"
@@ -649,16 +650,15 @@
   },
   {
    "seq": 53,
-   "t": 12275,
+   "t": 12351,
    "actor": "code",
    "type": "tool.result",
    "payload": {
-    "callId": "tooluse_bPmDw6QgUg3weQrHedKsvm",
+    "callId": "tooluse_JAEoh4QFSknbuEn8O0FDKf",
     "tool": "nhtsa_inspect_vehicle",
     "ok": true,
-    "summary": "{\"vehicle\":{\"make\":\"HONDA\",\"model\":\"CR-V\",\"modelYear\":2019},\"why\":\"Adjacent model year (+1); not examined yet.\",\"groupComplaints\":116,\"checks\":[{\"checkId\":\"A:HONDA_CR_V_2019\",\"check\":\"A\",\"flagged\":true,\"label\":\"No recall covers this component\",\"numbers\":{\"vehiclesExamined\":2,\"vehiclesCovered\":0,\"vehiclesWithGap\":0,\"largestGapComplaints\":116},\"ledgerRefs\":[\"E-089\",\"E-090\",\"E-091\",\"E-092\",\"E-093\",\"E-094\"]},{\"checkId\":\"B:HONDA_CR_V_2019\",\"check\":\"B\",\"flagged\":false,\"label\":\"No recall for this component\",\"numbers\":{\"recallsInGroup\":0},\"ledgerRefs\":[\"E-095\",\"E-096\",\"E-097\",\"E-098\"]},{\"checkId\":\"C:HONDA_CR_V_2019\",\"check\":\"C\",\"flagged\":true,\"label\":\"Sustained\",\"numbers\":{\"complaintsWithDate\":116,\"activeMonths\":62,\"activeQuarters\":28,\"busiestWindowComplaints\":9},\"ledgerRefs\":[\"E-099\",\"E-100\",\"E-101\",\"E-102\",\"E-103\",\"E-104\",\"E-105\",\"E-106\",\"E-107\",\"E-108\",\"E-109\",\"E-110\"]}]}",
+    "summary": "{\"vehicle\":{\"make\":\"HONDA\",\"model\":\"CR-V\",\"modelYear\":2019},\"why\":\"Adjacent model year (+1); not examined yet.\",\"groupComplaints\":116,\"checks\":[{\"checkId\":\"A:HONDA_CR_V_2019\",\"check\":\"A\",\"flagged\":true,\"label\":\"No recall covers this component\",\"numbers\":{\"vehiclesExamined\":2,\"vehiclesCovered\":0,\"vehiclesWithGap\":0,\"largestGapComplaints\":116},\"ledgerRefs\":[\"E-090\",\"E-091\",\"E-092\",\"E-093\",\"E-094\",\"E-095\"]},{\"checkId\":\"B:HONDA_CR_V_2019\",\"check\":\"B\",\"flagged\":false,\"label\":\"No recall for this component\",\"numbers\":{\"recallsInGroup\":0},\"ledgerRefs\":[\"E-096\",\"E-097\",\"E-098\",\"E-099\"]},{\"checkId\":\"C:HONDA_CR_V_2019\",\"check\":\"C\",\"flagged\":true,\"label\":\"Sustained\",\"numbers\":{\"complaintsWithDate\":116,\"activeMonths\":62,\"activeQuarters\":28,\"busiestWindowComplaints\":9},\"ledgerRefs\":[\"E-100\",\"E-101\",\"E-102\",\"E-103\",\"E-104\",\"E-105\",\"E-106\",\"E-107\",\"E-108\",\"E-109\",\"E-110\",\"E-111\"]}]}",
     "ledgerRefs": [
-     "E-089",
      "E-090",
      "E-091",
      "E-092",
@@ -679,27 +679,28 @@
      "E-107",
      "E-108",
      "E-109",
-     "E-110"
+     "E-110",
+     "E-111"
     ],
     "truncated": false
    }
   },
   {
    "seq": 54,
-   "t": 15094,
+   "t": 14753,
    "actor": "code",
    "type": "budget.update",
    "payload": {
     "calls": 5,
-    "tokensIn": 16981,
-    "tokensOut": 3384,
+    "tokensIn": 17465,
+    "tokensOut": 3389,
     "costEstimateUsd": 0.0278,
     "capsHit": []
    }
   },
   {
    "seq": 55,
-   "t": 15097,
+   "t": 14754,
    "actor": "investigator",
    "type": "pivot.decision",
    "payload": {
@@ -728,20 +729,20 @@
     "chosen": [
      {
       "optionId": "P1",
-      "rationale": "2017 CR-V could disprove the gap: it shows the same pattern (E-067, E-073), no engine recall and sustained complaints (E-077). This supports H1 and H3 and suggests a multi-year pattern that warrants engineering review."
+      "rationale": "2017 CR-V shows the same engine pattern: no recall covers the component (E-068 to E-073), complaints sustained over many active months (E-078 to E-089). Supports H1 and H3 and argues against a pattern limited to one model year (H2)."
      },
      {
       "optionId": "P2",
-      "rationale": "2019 CR-V is a test of whether the pattern persists or fades. It also shows no covering recall (E-089), no recall in group (E-095) and sustained complaints (E-099), but a much smaller complaint count (E-089, E-099). Supports H1, H2 and H3."
+      "rationale": "2019 CR-V also has no engine recall (E-090 to E-095) and a sustained pattern (E-100 to E-111), but with far fewer complaints (116 vs 545). This tests H2: the signal is not confined to one model year, though it is smaller in 2019."
      }
     ],
     "declined": [],
-    "stop": true
+    "stop": false
    }
   },
   {
    "seq": 56,
-   "t": 15097,
+   "t": 14754,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -751,7 +752,7 @@
   },
   {
    "seq": 57,
-   "t": 15097,
+   "t": 14754,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -761,20 +762,20 @@
   },
   {
    "seq": 58,
-   "t": 18254,
+   "t": 17865,
    "actor": "code",
    "type": "budget.update",
    "payload": {
     "calls": 6,
-    "tokensIn": 20363,
-    "tokensOut": 4234,
+    "tokensIn": 20915,
+    "tokensOut": 4253,
     "costEstimateUsd": 0.0286,
     "capsHit": []
    }
   },
   {
    "seq": 59,
-   "t": 18255,
+   "t": 17865,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -785,7 +786,7 @@
   },
   {
    "seq": 60,
-   "t": 18255,
+   "t": 17865,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -796,7 +797,7 @@
   },
   {
    "seq": 61,
-   "t": 18255,
+   "t": 17866,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -807,7 +808,7 @@
   },
   {
    "seq": 62,
-   "t": 18255,
+   "t": 17866,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -818,7 +819,7 @@
   },
   {
    "seq": 63,
-   "t": 18255,
+   "t": 17866,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -829,7 +830,7 @@
   },
   {
    "seq": 64,
-   "t": 18255,
+   "t": 17866,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -840,7 +841,7 @@
   },
   {
    "seq": 65,
-   "t": 18255,
+   "t": 17866,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -851,7 +852,7 @@
   },
   {
    "seq": 66,
-   "t": 18255,
+   "t": 17866,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -862,7 +863,7 @@
   },
   {
    "seq": 67,
-   "t": 18255,
+   "t": 17866,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -873,7 +874,7 @@
   },
   {
    "seq": 68,
-   "t": 18255,
+   "t": 17866,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -884,7 +885,7 @@
   },
   {
    "seq": 69,
-   "t": 18263,
+   "t": 17872,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -894,7 +895,7 @@
   },
   {
    "seq": 70,
-   "t": 18263,
+   "t": 17872,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -904,20 +905,20 @@
   },
   {
    "seq": 71,
-   "t": 24279,
+   "t": 23868,
    "actor": "code",
    "type": "budget.update",
    "payload": {
     "calls": 7,
-    "tokensIn": 26736,
-    "tokensOut": 5185,
-    "costEstimateUsd": 0.053,
+    "tokensIn": 27477,
+    "tokensOut": 5184,
+    "costEstimateUsd": 0.0533,
     "capsHit": []
    }
   },
   {
    "seq": 72,
-   "t": 24282,
+   "t": 23870,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -927,7 +928,7 @@
   },
   {
    "seq": 73,
-   "t": 24282,
+   "t": 23870,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -937,7 +938,7 @@
   },
   {
    "seq": 74,
-   "t": 24293,
+   "t": 23880,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -948,7 +949,7 @@
   },
   {
    "seq": 75,
-   "t": 24293,
+   "t": 23880,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -959,7 +960,7 @@
   },
   {
    "seq": 76,
-   "t": 24293,
+   "t": 23880,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -970,7 +971,7 @@
   },
   {
    "seq": 77,
-   "t": 24293,
+   "t": 23880,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -981,7 +982,7 @@
   },
   {
    "seq": 78,
-   "t": 24296,
+   "t": 23882,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -992,7 +993,7 @@
   },
   {
    "seq": 79,
-   "t": 24296,
+   "t": 23882,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1003,7 +1004,7 @@
   },
   {
    "seq": 80,
-   "t": 24296,
+   "t": 23882,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1014,7 +1015,7 @@
   },
   {
    "seq": 81,
-   "t": 24296,
+   "t": 23882,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1025,7 +1026,7 @@
   },
   {
    "seq": 82,
-   "t": 24298,
+   "t": 23882,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1036,7 +1037,7 @@
   },
   {
    "seq": 83,
-   "t": 24298,
+   "t": 23882,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1047,7 +1048,7 @@
   },
   {
    "seq": 84,
-   "t": 24298,
+   "t": 23882,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1058,7 +1059,7 @@
   },
   {
    "seq": 85,
-   "t": 24298,
+   "t": 23882,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1069,7 +1070,7 @@
   },
   {
    "seq": 86,
-   "t": 24299,
+   "t": 23883,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1080,7 +1081,7 @@
   },
   {
    "seq": 87,
-   "t": 24299,
+   "t": 23883,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1091,7 +1092,7 @@
   },
   {
    "seq": 88,
-   "t": 24299,
+   "t": 23883,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1102,7 +1103,7 @@
   },
   {
    "seq": 89,
-   "t": 24299,
+   "t": 23883,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1113,7 +1114,7 @@
   },
   {
    "seq": 90,
-   "t": 24300,
+   "t": 23884,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1124,18 +1125,19 @@
   },
   {
    "seq": 91,
-   "t": 24300,
+   "t": 23884,
    "actor": "code",
    "type": "gate.result",
    "payload": {
     "gate": "G2_NUMBERS",
     "subject": "claim C5",
-    "pass": true
+    "pass": false,
+    "reason": "numbers not in cited evidence: 545"
    }
   },
   {
    "seq": 92,
-   "t": 24300,
+   "t": 23884,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1146,7 +1148,7 @@
   },
   {
    "seq": 93,
-   "t": 24300,
+   "t": 23884,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1157,7 +1159,7 @@
   },
   {
    "seq": 94,
-   "t": 24301,
+   "t": 23884,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1168,7 +1170,7 @@
   },
   {
    "seq": 95,
-   "t": 24301,
+   "t": 23884,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1179,7 +1181,7 @@
   },
   {
    "seq": 96,
-   "t": 24301,
+   "t": 23884,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1190,7 +1192,7 @@
   },
   {
    "seq": 97,
-   "t": 24301,
+   "t": 23884,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1201,29 +1203,31 @@
   },
   {
    "seq": 98,
-   "t": 24302,
+   "t": 23885,
    "actor": "code",
    "type": "gate.result",
    "payload": {
     "gate": "G1_REFS",
     "subject": "claim C7",
-    "pass": true
+    "pass": false,
+    "reason": "claims check A but cites no entry produced by that check"
    }
   },
   {
    "seq": 99,
-   "t": 24302,
+   "t": 23885,
    "actor": "code",
    "type": "gate.result",
    "payload": {
     "gate": "G2_NUMBERS",
     "subject": "claim C7",
-    "pass": true
+    "pass": false,
+    "reason": "numbers not in cited evidence: 545"
    }
   },
   {
    "seq": 100,
-   "t": 24302,
+   "t": 23885,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1234,7 +1238,7 @@
   },
   {
    "seq": 101,
-   "t": 24302,
+   "t": 23885,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1245,7 +1249,7 @@
   },
   {
    "seq": 102,
-   "t": 24302,
+   "t": 23885,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1256,7 +1260,7 @@
   },
   {
    "seq": 103,
-   "t": 24302,
+   "t": 23885,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1267,7 +1271,7 @@
   },
   {
    "seq": 104,
-   "t": 24302,
+   "t": 23885,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1279,7 +1283,7 @@
   },
   {
    "seq": 105,
-   "t": 24302,
+   "t": 23885,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1290,7 +1294,7 @@
   },
   {
    "seq": 106,
-   "t": 24302,
+   "t": 23885,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -1300,7 +1304,7 @@
   },
   {
    "seq": 107,
-   "t": 24302,
+   "t": 23885,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -1310,24 +1314,24 @@
   },
   {
    "seq": 108,
-   "t": 27570,
+   "t": 26520,
    "actor": "code",
    "type": "budget.update",
    "payload": {
     "calls": 8,
-    "tokensIn": 34435,
-    "tokensOut": 5609,
-    "costEstimateUsd": 0.0746,
+    "tokensIn": 35268,
+    "tokensOut": 5475,
+    "costEstimateUsd": 0.0736,
     "capsHit": []
    }
   },
   {
    "seq": 109,
-   "t": 27571,
+   "t": 26521,
    "actor": "skeptic",
    "type": "tool.call",
    "payload": {
-    "callId": "tooluse_jZ7KeQ1qK2dDNIXAAYJL26",
+    "callId": "tooluse_PfLWrWG8aAfqZOYSKWodcx",
     "tool": "case_recheck",
     "args": {
      "checkId": "A:HONDA_CR_V_2018"
@@ -1336,32 +1340,32 @@
   },
   {
    "seq": 110,
-   "t": 27575,
+   "t": 26523,
    "actor": "code",
    "type": "tool.result",
    "payload": {
-    "callId": "tooluse_jZ7KeQ1qK2dDNIXAAYJL26",
+    "callId": "tooluse_PfLWrWG8aAfqZOYSKWodcx",
     "tool": "case_recheck",
     "ok": true,
     "summary": "{\"checkId\":\"A:HONDA_CR_V_2018\",\"flagged\":true,\"label\":\"No recall covers this component\",\"numbers\":{\"vehiclesExamined\":3,\"vehiclesCovered\":0,\"vehiclesWithGap\":0,\"largestGapComplaints\":545},\"thresholds\":{\"SCOPE_MIN_COMPLAINTS\":10,\"SCOPE_NO_RECALL_MIN\":50},\"matchesReported\":true}",
     "ledgerRefs": [
-     "E-158",
      "E-159",
      "E-160",
      "E-161",
      "E-162",
-     "E-163"
+     "E-163",
+     "E-164"
     ],
     "truncated": false
    }
   },
   {
    "seq": 111,
-   "t": 27575,
+   "t": 26523,
    "actor": "skeptic",
    "type": "tool.call",
    "payload": {
-    "callId": "tooluse_zqEjagqMVW8DPoByT7xFtc",
+    "callId": "tooluse_Tq4rAgHqYIXdMH3qpFt9TI",
     "tool": "case_recheck",
     "args": {
      "checkId": "C:HONDA_CR_V_2018"
@@ -1370,16 +1374,15 @@
   },
   {
    "seq": 112,
-   "t": 27580,
+   "t": 26527,
    "actor": "code",
    "type": "tool.result",
    "payload": {
-    "callId": "tooluse_zqEjagqMVW8DPoByT7xFtc",
+    "callId": "tooluse_Tq4rAgHqYIXdMH3qpFt9TI",
     "tool": "case_recheck",
     "ok": true,
     "summary": "{\"checkId\":\"C:HONDA_CR_V_2018\",\"flagged\":true,\"label\":\"Sustained\",\"numbers\":{\"complaintsWithDate\":545,\"activeMonths\":97,\"activeQuarters\":36,\"busiestWindowComplaints\":94},\"thresholds\":{\"SPIKE_WINDOW_DAYS\":42,\"SPIKE_SHARE\":0.5,\"SPIKE_MAX_ACTIVE_MONTHS\":4,\"SUSTAINED_MIN_ACTIVE_MONTHS\":6,\"SUSTAINED_MIN_QUARTERS\":3,\"SUSTAINED_MIN_COMPLAINTS\":15,\"RECALL_ALIGNED_DAYS\":45},\"matchesReported\":true}",
     "ledgerRefs": [
-     "E-055",
      "E-056",
      "E-057",
      "E-058",
@@ -1390,62 +1393,65 @@
      "E-063",
      "E-064",
      "E-065",
-     "E-066"
+     "E-066",
+     "E-067"
     ],
     "truncated": false
    }
   },
   {
    "seq": 113,
-   "t": 27580,
+   "t": 26528,
    "actor": "skeptic",
    "type": "tool.call",
    "payload": {
-    "callId": "tooluse_juhmMBQTFBca878B9bA715",
-    "tool": "case_recheck",
+    "callId": "tooluse_omMMb5ddQytr9ETjHVv0mF",
+    "tool": "case_get_ledger",
     "args": {
-     "checkId": "C:HONDA_CR_V_2017"
+     "ids": [
+      "E-003",
+      "E-159",
+      "E-160",
+      "E-162",
+      "E-115",
+      "E-137"
+     ]
     }
    }
   },
   {
    "seq": 114,
-   "t": 27602,
+   "t": 26528,
    "actor": "code",
    "type": "tool.result",
    "payload": {
-    "callId": "tooluse_juhmMBQTFBca878B9bA715",
-    "tool": "case_recheck",
+    "callId": "tooluse_omMMb5ddQytr9ETjHVv0mF",
+    "tool": "case_get_ledger",
     "ok": true,
-    "summary": "{\"checkId\":\"C:HONDA_CR_V_2017\",\"flagged\":true,\"label\":\"Sustained\",\"numbers\":{\"complaintsWithDate\":543,\"activeMonths\":100,\"activeQuarters\":39,\"busiestWindowComplaints\":115},\"thresholds\":{\"SPIKE_WINDOW_DAYS\":42,\"SPIKE_SHARE\":0.5,\"SPIKE_MAX_ACTIVE_MONTHS\":4,\"SUSTAINED_MIN_ACTIVE_MONTHS\":6,\"SUSTAINED_MIN_QUARTERS\":3,\"SUSTAINED_MIN_COMPLAINTS\":15,\"RECALL_ALIGNED_DAYS\":45},\"matchesReported\":true}",
+    "summary": "{\"entries\":[{\"kind\":\"count\",\"label\":\"Engine complaints, 2018 Honda CR-V\",\"value\":545,\"sources\":[{\"type\":\"odi\",\"id\":\"11078875\"},{\"type\":\"odi\",\"id\":\"11079886\"},{\"type\":\"odi\",\"id\":\"11079890\"},{\"type\":\"odi\",\"id\":\"11089624\"},{\"type\":\"odi\",\"id\":\"11090266\"},{\"type\":\"odi\",\"id\":\"11091024\"},{\"type\":\"odi\",\"id\":\"11092009\"},{\"type\":\"odi\",\"id\":\"11094155\"},{\"type\":\"odi\",\"id\":\"11097136\"},{\"type\":\"odi\",\"id\":\"11097913\"},{\"type\":\"odi\",\"id\":\"11099456\"},{\"type\":\"odi\",\"id\":\"11100073\"},{\"type\":\"odi\",\"id\":\"11100374\"},{\"type\":\"odi\",\"id\":\"11102575\"},{\"type\":\"odi\",\"id\":\"11112866\"},{\"type\":\"odi\",\"id\":\"11113021\"},{\"type\":\"odi\",\"id\":\"11113336\"},{\"type\":\"odi\",\"id\":\"11115036\"},{\"type\":\"odi\",\"id\":\"11115233\"},{\"type\":\"odi\",\"id\":\"11118655\"},{\"type\":\"odi\",\"id\":\"11121250\"},{\"type\":\"odi\",\"id\":\"11121252\"},{\"type\":\"odi\",\"id\":\"11122122\"},{\"type\":\"odi\",\"id\":\"11124664\"},{\"type\":\"odi\",\"id\":\"11129407\"},{\"type\":\"odi\",\"id\":\"11133494\"},{\"type\":\"odi\",\"id\":\"11138773\"},{\"type\":\"odi\",\"id\":\"11138839\"},{\"type\":\"odi\",\"id\":\"11138864\"},{\"type\":\"odi\",\"id\":\"11138878\"},{\"type\":\"odi\",\"id\":\"11138881\"},{\"type\":\"odi\",\"id\":\"11138893\"},{\"type\":\"odi\",\"id\":\"11139115\"},{\"type\":\"odi\",\"id\":\"11139155\"},{\"type\":\"odi\",\"id\":\"11139282\"},{\"type\":\"odi\",\"id\":\"11139308\"},{\"type\":\"odi\",\"id\":\"11139380\"},{\"type\":\"odi\",\"id\":\"11139408\"},{\"type\":\"odi\",\"id\":\"11139426\"},{\"type\":\"odi\",\"id\":\"11139518\"},{\"type\":\"odi\",\"id\":\"11139587\"},{\"type\":\"odi\",\"id\":\"11139615\"},{\"type\":\"odi\",\"id\":\"11139650\"},{\"type\":\"odi\",\"id\":\"11139692\"},{\"type\":\"odi\",\"id\":\"11139716\"},{\"type\":\"odi\",\"id\":\"11139864\"},{\"type\":\"odi\",\"id\":\"11139931\"},{\"type\":\"odi\",\"id\":\"11139971\"},{\"type\":\"odi\",\"id\":\"11140072\"},{\"type\":\"odi\",\"id\":\"11140103\"}],\"producedBy\":\"defectMath.incidents\",\"vehicle\":{\"make\":\"HONDA\",\"model\":\"CR-V\",\"modelYear\":2018},\"group\":\"ENGINE\",\"id\":\"E-003\"},{\"producedBy\":\"defectMath.scope\",\"check\":\"A\",\"vehicle\":{\"make\":\"HONDA\",\"model\":\"CR-V\",\"modelYear\":2018},\"kind\":\"count\",\"label\":\"Vehicles examined for recall coverage, 2018 Honda CR-V\",\"value\":3,\"sources\":[],\"id\":\"E-159\"},{\"producedBy\":\"defectMath.scope\",\"check\":\"A\",\"vehicle\":{\"make\":\"HONDA\",\"model\":\"CR-V\",\"modelYear\":2018},\"kind\":\"count\",\"label\":\"Examined vehicles with a recall for this component, 2018 Honda CR-V\",\"value\":0,\"sources\":[],\"id\":\"E-160\"},{\"producedBy\":\"defectMath.scope\",\"check\":\"A\",\"vehicle\":{\"make\":\"HONDA\",\"model\":\"CR-V\",\"modelYear\":2018},\"kind\":\"count\",\"label\":\"Complaints outside recall coverage (largest gap), 2018 Honda CR-V\",\"value\":545,\"sources\":[{\"type\":\"odi\",\"id\":\"11078875\"},{\"type\":\"odi\",\"id\":\"11079886\"},{\"type\":\"odi\",\"id\":\"11079890\"},{\"type\":\"odi\",\"id\":\"11089624\"},{\"type\":\"odi\",\"id\":\"11090266\"},{\"type\":\"odi\",\"id\":\"11091024\"},{\"type\":\"odi\",\"id\":\"11092009\"},{\"type\":\"odi\",\"id\":\"11094155\"},{\"type\":\"odi\",\"id\":\"11097136\"},{\"type\":\"odi\",\"id\":\"11097913\"},{\"type\":\"odi\",\"id\":\"11099456\"},{\"type\":\"odi\",\"id\":\"11100073\"},{\"type\":\"odi\",\"id\":\"11100374\"},{\"type\":\"odi\",\"id\":\"11102575\"},{\"type\":\"odi\",\"id\":\"11112866\"},{\"type\":\"odi\",\"id\":\"11113021\"},{\"type\":\"odi\",\"id\":\"11113336\"},{\"type\":\"odi\",\"id\":\"11115036\"},{\"type\":\"odi\",\"id\":\"11115233\"},{\"type\":\"odi\",\"id\":\"11118655\"},{\"type\":\"odi\",\"id\":\"11121250\"},{\"type\":\"odi\",\"id\":\"11121252\"},{\"type\":\"odi\",\"id\":\"11122122\"},{\"type\":\"odi\",\"id\":\"11124664\"},{\"type\":\"odi\",\"id\":\"11129407\"},{\"type\":\"odi\",\"id\":\"11133494\"},{\"type\":\"odi\",\"id\":\"11138773\"},{\"type\":\"odi\",\"id\":\"11138839\"},{\"type\":\"odi\",\"id\":\"11138864\"},{\"type\":\"odi\",\"id\":\"11138878\"},{\"type\":\"odi\",\"id\":\"11138881\"},{\"type\":\"odi\",\"id\":\"11138893\"},{\"type\":\"odi\",\"id\":\"11139115\"},{\"type\":\"odi\",\"id\":\"11139155\"},{\"type\":\"odi\",\"id\":\"11139282\"},{\"type\":\"odi\",\"id\":\"11139308\"},{\"type\":\"odi\",\"id\":\"11139380\"},{\"type\":\"odi\",\"id\":\"11139408\"},{\"type\":\"odi\",\"id\":\"11139426\"},{\"type\":\"odi\",\"id\":\"11139518\"},{\"type\":\"odi\",\"id\":\"11139587\"},{\"type\":\"odi\",\"id\":\"11139615\"},{\"type\":\"odi\",\"id\":\"11139650\"},{\"type\":\"odi\",\"id\":\"11139692\"},{\"type\":\"odi\",\"id\":\"11139716\"},{\"type\":\"odi\",\"id\":\"11139864\"},{\"type\":\"odi\",\"id\":\"11139931\"},{\"type\":\"odi\",\"id\":\"11139971\"},{\"type\":\"odi\",\"id\":\"11140072\"},{\"type\":\"odi\",\"id\":\"11140103\"}],\"id\":\"E-162\"},{\"producedBy\":\"defectMath.scope\",\"check\":\"A\",\"vehicle\":{\"make\":\"HONDA\",\"model\":\"CR-V\",\"modelYear\":2017},\"kind\":\"count\",\"label\":\"Vehicles examined for recall coverage, 2017 Honda CR-V\",\"value\":2,\"sources\":[],\"id\":\"E-115\"},{\"producedBy\":\"defectMath.scope\",\"check\":\"A\",\"vehicle\":{\"make\":\"HONDA\",\"model\":\"CR-V\",\"modelYear\":2019},\"kind\":\"count\",\"label\":\"Vehicles examined for recall coverage, 2019 Honda CR-V\",\"value\":2,\"sources\":[],\"id\":\"E-137\"}]}",
     "ledgerRefs": [
-     "E-124",
-     "E-125",
-     "E-126",
-     "E-127",
-     "E-128",
-     "E-129",
-     "E-130",
-     "E-131",
-     "E-132",
-     "E-133",
-     "E-134",
-     "E-135"
+     "E-003",
+     "E-159",
+     "E-160",
+     "E-162",
+     "E-115",
+     "E-137"
     ],
     "truncated": false
    }
   },
   {
    "seq": 115,
-   "t": 27604,
+   "t": 26528,
    "actor": "skeptic",
    "type": "tool.call",
    "payload": {
-    "callId": "tooluse_K3sXQGaVtYNq7xCKExvtYy",
+    "callId": "tooluse_9vYqnNf0OdNHD6gUQlipoE",
     "tool": "nhtsa_read_complaints",
     "args": {
      "odiNumbers": [
       "11766951",
+      "11756620",
       "11753887",
       "11745486",
       "11745231"
@@ -1455,127 +1461,74 @@
   },
   {
    "seq": 116,
-   "t": 27614,
+   "t": 26531,
    "actor": "code",
    "type": "tool.result",
    "payload": {
-    "callId": "tooluse_K3sXQGaVtYNq7xCKExvtYy",
+    "callId": "tooluse_9vYqnNf0OdNHD6gUQlipoE",
     "tool": "nhtsa_read_complaints",
     "ok": true,
-    "summary": "{\"excerpts\":[{\"odi\":\"11766951\",\"filedDate\":\"2026-09-25\",\"groups\":[\"FUEL\",\"ENGINE\"],\"excerpt\":\"Component: Fuel/Propulsion System / Engine Description of Defect: I am reporting a premature, recurring safety defect on my Honda CR-V (currently at 101,000 miles). The original factory fuel injectors failed and were replaced under warranty at 36,000 miles. The replacement genuine OEM Honda injectors have failed a second time. The dealership diagnosed the issue and confirmed the fuel injectors are mechanically STUCK OPEN, meaning they are continuously dumping unmetered, raw gasoline directly into the engine cylinders. This creates a severe fire hazard as raw fuel floods the hot exhaust…\"},{\"odi\":\"11753887\",\"filedDate\":\"2026-07-30\",\"groups\":[\"FUEL\",\"ENGINE\"],\"excerpt\":\"My car started experiencing a loss of power and began to shake a lot when I was parked. When they put the scanner on it, it said that cylinders number 2 and 3 had faults, so they replaced them.But after a few days the same message returned, so they think it's the injectors. In addition to all that, the problem started after the fuel pump was replaced at the Honda dealership in Lancaster, MA.\"},{\"odi\":\"11745486\",\"filedDate\":\"2026-06-21\",\"groups\":[\"ENGINE\",\"ELECTRICAL\",\"DRIVER_ASSIST\"],\"excerpt\":\"power and began running rough. The check engine light illuminated, and the vehicle did not perform normally. I previously had the vehicle diagnosed and repaired at a Honda dealership for this same issue. The repair was completed less than two months ago. After only a few thousand miles since the repair, the exact same symptoms returned, including the check engine light, rough engine operation, and loss of power while driving. The recurrence of this issue raises concerns about the reliability and safety of the vehicle, particularly when operating in traffic or at highway speeds, as sudden…\"},{\"odi\":\"11745231\",\"filedDate\":\"2026-06-19\",\"groups\":[\"FUEL\",\"ENGINE\"],\"excerpt\":\"Honda 2018 CRV VIN [XXX]. Car was brought to Honda dealer due to smoking issue from exhaust directly after fuel pump recall. Work was done at Napleton Honda that was under direction from America Honda to replace the head gasket for no engine codes were found and engine light was not on. CRV head gasket was replaced for $6,000 and still smoke was coming from exhaust. Returned the vehicle to Napleton Honda dealer and America Honda then claims issue is a Turbo issue and that is what is causing the smoking for another $5,500 they can swap that part too. I expect America Honda will recommend next…\"}]}",
+    "summary": "{\"excerpts\":[{\"odi\":\"11766951\",\"filedDate\":\"2026-09-25\",\"groups\":[\"FUEL\",\"ENGINE\"],\"excerpt\":\"Component: Fuel/Propulsion System / Engine Description of Defect: I am reporting a premature, recurring safety defect on my Honda CR-V (currently at 101,000 miles). The original factory fuel injectors failed and were replaced under warranty at 36,000 miles. The replacement genuine OEM Honda injectors have failed a second time. The dealership diagnosed the issue and confirmed the fuel injectors are mechanically STUCK OPEN, meaning they are continuously dumping unmetered, raw gasoline directly into the engine cylinders. This creates a severe fire hazard as raw fuel floods the hot exhaust…\"},{\"odi\":\"11756620\",\"filedDate\":\"2026-08-12\",\"groups\":[\"FUEL\",\"ENGINE\",\"ELECTRICAL\"],\"excerpt\":\"Before the recall repairs, I did not experience any loss of acceleration, hesitation, jerking, or flashing warning lights. These symptoms began only after the recall service was completed. 1. What component or system failed or malfunctioned, and is it available for inspection upon request? The vehicle experienced a loss of acceleration while driving. The vehicle also began to jerk or stumble, and multiple warning lights flashed on the dashboard. The vehicle is currently at the Honda dealership and is available for inspection. 2. How was your safety or the safety of others put at risk? The…\"},{\"odi\":\"11753887\",\"filedDate\":\"2026-07-30\",\"groups\":[\"FUEL\",\"ENGINE\"],\"excerpt\":\"My car started experiencing a loss of power and began to shake a lot when I was parked. When they put the scanner on it, it said that cylinders number 2 and 3 had faults, so they replaced them.But after a few days the same message returned, so they think it's the injectors. In addition to all that, the problem started after the fuel pump was replaced at the Honda dealership in Lancaster, MA.\"},{\"odi\":\"11745486\",\"filedDate\":\"2026-06-21\",\"groups\":[\"ENGINE\",\"ELECTRICAL\",\"DRIVER_ASSIST\"],\"excerpt\":\"power and began running rough. The check engine light illuminated, and the vehicle did not perform normally. I previously had the vehicle diagnosed and repaired at a Honda dealership for this same issue. The repair was completed less than two months ago. After only a few thousand miles since the repair, the exact same symptoms returned, including the check engine light, rough engine operation, and loss of power while driving. The recurrence of this issue raises concerns about the reliability and safety of the vehicle, particularly when operating in traffic or at highway speeds, as sudden…\"},{\"odi\":\"11745231\",\"filedDate\":\"2026-06-19\",\"groups\":[\"FUEL\",\"ENGINE\"],\"excerpt\":\"Honda 2018 CRV VIN [XXX]. Car was brought to Honda dealer due to smoking issue from exhaust directly after fuel pump recall. Work was done at Napleton Honda that was under direction from America Honda to replace the head gasket for no engine codes were found and engine light was not on. CRV head gasket was replaced for $6,000 and still smoke was coming from exhaust. Returned the vehicle to Napleton Honda dealer and America Honda then claims issue is a Turbo issue and that is what is causing the smoking for another $5,500 they can swap that part too. I expect America Honda will recommend next…\"}]}",
     "ledgerRefs": [],
     "truncated": false
    }
   },
   {
    "seq": 117,
-   "t": 27615,
-   "actor": "skeptic",
-   "type": "tool.call",
-   "payload": {
-    "callId": "tooluse_V98kQdIPMIYLSdj0mrtxgV",
-    "tool": "nhtsa_read_complaints",
-    "args": {
-     "odiNumbers": [
-      "11767823",
-      "11764347",
-      "11763130"
-     ]
-    }
-   }
-  },
-  {
-   "seq": 118,
-   "t": 27627,
-   "actor": "code",
-   "type": "tool.result",
-   "payload": {
-    "callId": "tooluse_V98kQdIPMIYLSdj0mrtxgV",
-    "tool": "nhtsa_read_complaints",
-    "ok": true,
-    "summary": "{\"excerpts\":[{\"odi\":\"11767823\",\"filedDate\":\"2026-09-29\",\"groups\":[\"ENGINE\"],\"excerpt\":\"On Aug 10, 2026 every dashboard warning light came on and stayed on Took to the shop and they did some repair work. Then on August 18 while driving, I have been getting stuttering and jerking motion like pauses. Then, a whirling noise would start and every single dashboard warning light would come on. I’ve had my turbocharger assembly replaced twice. This is an ongoing problem I see with this specific SUV and needs to be recalled. As a woman driving this is a horrible feeling. My car is now back in the shop again for the 4th time. My car is very well maintained since I have it and I love it.\"},{\"odi\":\"11764347\",\"filedDate\":\"2026-09-15\",\"groups\":[\"ENGINE\"],\"excerpt\":\"The contact's daughter owns a 2017 Honda CR-V. The contact stated that while his daughter was sitting at a red light and attempting to accelerate, the vehicle bucked and sputtered and failed to accelerate as intended, before losing power. The check engine, air bag, power train, and other unknown warning lights were illuminated. The vehicle was pulled over to the side of the road and restarted. The vehicle was taken to a dealer, where a brake actuator DTC: U0416-68 was retrieved, but the failure could not be duplicated, and the code was cleared. The contact stated that the failure reoccurred…\"},{\"odi\":\"11763130\",\"filedDate\":\"2026-09-09\",\"groups\":[\"ENGINE\",\"ELECTRICAL\",\"DRIVER_ASSIST\"],\"excerpt\":\"Driver assist problems car braking and stopping without just cause actually causing safety issues. Computer issues. Computer replaced several times without resolving issues. Ongoing Engine issues reported to honda before the extended warranty was up. It wasn’t until after the extended warranty was up that American honda would address it. After numerous visits to different dealers for services finally this year I was told it was a head gasket issue. Honda refused to rectify or let in good faith making me come out of pocket more than 50% and purchase parts and honda refused to help I had to…\"}]}",
-    "ledgerRefs": [],
-    "truncated": false
-   }
-  },
-  {
-   "seq": 119,
-   "t": 34299,
+   "t": 34056,
    "actor": "code",
    "type": "budget.update",
    "payload": {
     "calls": 9,
-    "tokensIn": 44221,
-    "tokensOut": 6474,
-    "costEstimateUsd": 0.1057,
+    "tokensIn": 45155,
+    "tokensOut": 6420,
+    "costEstimateUsd": 0.1058,
     "capsHit": []
    }
   },
   {
-   "seq": 120,
-   "t": 34311,
+   "seq": 118,
+   "t": 34062,
    "actor": "skeptic",
    "type": "skeptic.objection",
    "payload": {
     "objectionId": "O1",
-    "severity": "high",
-    "kind": "symptom_vs_cause",
-    "text": "Cited 2018 quotes describe different failure modes: fuel injectors stuck open, fuel pump replacement, head gasket after a fuel pump recall. 'Engine' tag lumps fuel/electrical complaints, so 545 does not show one engine defect. 'Warrants engineering review' is unsupported.",
+    "severity": "low",
+    "kind": "missing_denominator",
+    "text": "No sales or fleet-size denominator for the 2017, 2018 or 2019 CR-V. Counts of 545, 543 and 116 cannot be turned into a complaint rate, and the 2019 vs 2018 gap may just reflect fewer vehicles sold. 'The same gap' across years is only a raw-count comparison.",
     "targets": [
-     "C1"
+     "C1",
+     "C2",
+     "C6"
     ]
    }
   },
   {
-   "seq": 121,
-   "t": 34313,
-   "actor": "code",
-   "type": "gate.result",
+   "seq": 119,
+   "t": 34064,
+   "actor": "skeptic",
+   "type": "skeptic.objection",
    "payload": {
-    "gate": "G2_NUMBERS",
-    "subject": "objection O2",
-    "pass": false,
-    "reason": "numbers not in cited evidence: 117, 136, 137, 139"
+    "objectionId": "O2",
+    "severity": "medium",
+    "kind": "symptom_vs_cause",
+    "text": "The claims say 'engine complaints' without naming a defect. The sampled owner text points to fuel injectors, a fuel pump and post-recall symptoms, and several are tagged FUEL as well as ENGINE. Grouping by the ENGINE tag does not establish one engine component or one cause.",
+    "targets": [
+     "C1",
+     "C4"
+    ]
    }
   },
   {
-   "seq": 122,
-   "t": 34315,
+   "seq": 120,
+   "t": 34066,
    "actor": "skeptic",
    "type": "skeptic.objection",
    "payload": {
     "objectionId": "O3",
-    "severity": "high",
-    "kind": "unsupported_claim",
-    "text": "C6 cites E-066, the 2018 window start, as support for the 2017 claim. The 2017 start is E-088/E-135. 'Close to the 2018 peak start' (10-05 vs 10-10) suggests a shared reporting event, but no cause is tested. The spike-vs-recall check does not address this.",
-    "targets": [
-     "C6",
-     "C5"
-    ]
-   }
-  },
-  {
-   "seq": 123,
-   "t": 34318,
-   "actor": "code",
-   "type": "gate.result",
-   "payload": {
-    "gate": "G2_NUMBERS",
-    "subject": "objection O4",
-    "pass": false,
-    "reason": "percent sign (no rates allowed)"
-   }
-  },
-  {
-   "seq": 124,
-   "t": 34319,
-   "actor": "skeptic",
-   "type": "skeptic.objection",
-   "payload": {
-    "objectionId": "O5",
     "severity": "medium",
-    "kind": "scope_ambiguity",
-    "text": "Check A scope is inconsistent: ledger says 1 vehicle examined (round 1, base only) vs 3 in the claim. 'No recall covers this component' depends on how the engine group is defined. A fuel pump recall is mentioned in a quote, so the component boundary is uncertain.",
+    "kind": "unsupported_claim",
+    "text": "C1 says no recall covers the engine component. One sampled owner (ODI 11756620) says symptoms began after 'recall repairs', and others mention repeat repairs. The checks only count recalls tagged to the ENGINE group, so a recall under another component (fuel, electrical) could be addressing these symptoms. 'No engine recall' is narrower than 'no recall covers this'.",
     "targets": [
      "C1",
      "C3"
@@ -1583,25 +1536,55 @@
    }
   },
   {
-   "seq": 125,
-   "t": 34321,
+   "seq": 121,
+   "t": 34067,
+   "actor": "skeptic",
+   "type": "skeptic.objection",
+   "payload": {
+    "objectionId": "O4",
+    "severity": "medium",
+    "kind": "reporting_spike",
+    "text": "The busiest 6-week window holds 94 of 545 complaints for 2018, starting 2018-10-10, and 115 of 543 for 2017, starting 2018-10-05. Both windows fall at about the same time, which suggests a shared trigger such as publicity, a TSB or a recall on another system. The checks say 'sustained' but do not show what drove the cluster. Those windows were not tested against any recall date.",
+    "targets": [
+     "C4",
+     "C6"
+    ]
+   }
+  },
+  {
+   "seq": 122,
+   "t": 34068,
+   "actor": "skeptic",
+   "type": "skeptic.objection",
+   "payload": {
+    "objectionId": "O5",
+    "severity": "low",
+    "kind": "scope_ambiguity",
+    "text": "C2 and C6 treat the 2017 and 2019 CR-V as comparable to the 2018. The ledger does not show that these years share the same engine or fuel-system parts. The CR-V had different engines (1.5T and 2.4L) across these years. The sibling-year equivalence is assumed.",
+    "targets": [
+     "C2",
+     "C6"
+    ]
+   }
+  },
+  {
+   "seq": 123,
+   "t": 34070,
    "actor": "skeptic",
    "type": "skeptic.objection",
    "payload": {
     "objectionId": "O6",
     "severity": "low",
-    "kind": "missing_denominator",
-    "text": "No sales or fleet-size denominator for any model year. 545, 543 and 116 raw complaints can't be compared as rates; the lower 2019 count may just reflect fewer vehicles or less time. Only 5 crashes, 1 fire, 4 injuries and 0 deaths out of 545.",
+    "kind": "other",
+    "text": "The ledger shows 3 vehicles examined for 2018 (E-159) but 1 in the round-1 entry (E-046). The 2017 and 2019 scope entries are also duplicated (E-068/E-115, E-090/E-137). The check recheck matches, but 'vehicles examined' is not defined, so '3 vehicles' is hard to interpret.",
     "targets": [
-     "C1",
-     "C2",
-     "C7"
+     "C1"
     ]
    }
   },
   {
-   "seq": 126,
-   "t": 34321,
+   "seq": 124,
+   "t": 34070,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -1610,8 +1593,8 @@
    }
   },
   {
-   "seq": 127,
-   "t": 34321,
+   "seq": 125,
+   "t": 34070,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -1620,66 +1603,65 @@
    }
   },
   {
-   "seq": 128,
-   "t": 42107,
+   "seq": 126,
+   "t": 40310,
    "actor": "code",
    "type": "budget.update",
    "payload": {
     "calls": 10,
-    "tokensIn": 50964,
-    "tokensOut": 7595,
-    "costEstimateUsd": 0.1329,
+    "tokensIn": 52228,
+    "tokensOut": 7315,
+    "costEstimateUsd": 0.1312,
     "capsHit": []
    }
   },
   {
-   "seq": 129,
-   "t": 42109,
+   "seq": 127,
+   "t": 40311,
    "actor": "code",
    "type": "gate.result",
    "payload": {
     "gate": "G1_REFS",
     "subject": "claim R1",
-    "pass": false,
-    "reason": "claims check A but cites no entry produced by that check"
+    "pass": true
    }
   },
   {
-   "seq": 130,
-   "t": 42109,
+   "seq": 128,
+   "t": 40311,
    "actor": "code",
    "type": "gate.result",
    "payload": {
     "gate": "G2_NUMBERS",
+    "subject": "claim R1",
+    "pass": true
+   }
+  },
+  {
+   "seq": 129,
+   "t": 40311,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G4_WORDING",
+    "subject": "claim R1",
+    "pass": true
+   }
+  },
+  {
+   "seq": 130,
+   "t": 40311,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G5_PII",
     "subject": "claim R1",
     "pass": true
    }
   },
   {
    "seq": 131,
-   "t": 42109,
-   "actor": "code",
-   "type": "gate.result",
-   "payload": {
-    "gate": "G4_WORDING",
-    "subject": "claim R1",
-    "pass": true
-   }
-  },
-  {
-   "seq": 132,
-   "t": 42109,
-   "actor": "code",
-   "type": "gate.result",
-   "payload": {
-    "gate": "G5_PII",
-    "subject": "claim R1",
-    "pass": true
-   }
-  },
-  {
-   "seq": 133,
-   "t": 42109,
+   "t": 40312,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1689,85 +1671,86 @@
    }
   },
   {
-   "seq": 134,
-   "t": 42109,
+   "seq": 132,
+   "t": 40312,
    "actor": "code",
    "type": "gate.result",
    "payload": {
     "gate": "G2_NUMBERS",
+    "subject": "claim R2",
+    "pass": true
+   }
+  },
+  {
+   "seq": 133,
+   "t": 40312,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G4_WORDING",
+    "subject": "claim R2",
+    "pass": false,
+    "reason": "banned wording (rates)"
+   }
+  },
+  {
+   "seq": 134,
+   "t": 40312,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G5_PII",
     "subject": "claim R2",
     "pass": true
    }
   },
   {
    "seq": 135,
-   "t": 42109,
+   "t": 40313,
    "actor": "code",
    "type": "gate.result",
    "payload": {
-    "gate": "G4_WORDING",
-    "subject": "claim R2",
+    "gate": "G1_REFS",
+    "subject": "claim R3",
     "pass": true
    }
   },
   {
    "seq": 136,
-   "t": 42109,
+   "t": 40313,
    "actor": "code",
    "type": "gate.result",
    "payload": {
-    "gate": "G5_PII",
-    "subject": "claim R2",
+    "gate": "G2_NUMBERS",
+    "subject": "claim R3",
     "pass": true
    }
   },
   {
    "seq": 137,
-   "t": 42110,
+   "t": 40313,
    "actor": "code",
    "type": "gate.result",
    "payload": {
-    "gate": "G1_REFS",
+    "gate": "G4_WORDING",
     "subject": "claim R3",
     "pass": true
    }
   },
   {
    "seq": 138,
-   "t": 42110,
+   "t": 40313,
    "actor": "code",
    "type": "gate.result",
    "payload": {
-    "gate": "G2_NUMBERS",
+    "gate": "G5_PII",
     "subject": "claim R3",
     "pass": true
    }
   },
   {
    "seq": 139,
-   "t": 42110,
-   "actor": "code",
-   "type": "gate.result",
-   "payload": {
-    "gate": "G4_WORDING",
-    "subject": "claim R3",
-    "pass": true
-   }
-  },
-  {
-   "seq": 140,
-   "t": 42110,
-   "actor": "code",
-   "type": "gate.result",
-   "payload": {
-    "gate": "G5_PII",
-    "subject": "claim R3",
-    "pass": true
-   }
-  },
-  {
-   "seq": 141,
-   "t": 42110,
+   "t": 40314,
    "actor": "code",
    "type": "gate.result",
    "payload": {
@@ -1777,236 +1760,149 @@
    }
   },
   {
-   "seq": 142,
-   "t": 42110,
+   "seq": 140,
+   "t": 40314,
    "actor": "code",
    "type": "gate.result",
    "payload": {
     "gate": "G2_NUMBERS",
+    "subject": "claim R4",
+    "pass": true
+   }
+  },
+  {
+   "seq": 141,
+   "t": 40314,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G4_WORDING",
+    "subject": "claim R4",
+    "pass": false,
+    "reason": "banned wording (causal)"
+   }
+  },
+  {
+   "seq": 142,
+   "t": 40314,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G5_PII",
     "subject": "claim R4",
     "pass": true
    }
   },
   {
    "seq": 143,
-   "t": 42110,
+   "t": 40314,
    "actor": "code",
    "type": "gate.result",
    "payload": {
-    "gate": "G4_WORDING",
-    "subject": "claim R4",
+    "gate": "G1_REFS",
+    "subject": "claim R5",
     "pass": true
    }
   },
   {
    "seq": 144,
-   "t": 42110,
+   "t": 40314,
    "actor": "code",
    "type": "gate.result",
    "payload": {
-    "gate": "G5_PII",
-    "subject": "claim R4",
+    "gate": "G2_NUMBERS",
+    "subject": "claim R5",
     "pass": true
    }
   },
   {
    "seq": 145,
-   "t": 42113,
+   "t": 40314,
    "actor": "code",
    "type": "gate.result",
    "payload": {
-    "gate": "G1_REFS",
+    "gate": "G4_WORDING",
     "subject": "claim R5",
     "pass": true
    }
   },
   {
    "seq": 146,
-   "t": 42113,
+   "t": 40314,
    "actor": "code",
    "type": "gate.result",
    "payload": {
-    "gate": "G2_NUMBERS",
+    "gate": "G5_PII",
     "subject": "claim R5",
     "pass": true
    }
   },
   {
    "seq": 147,
-   "t": 42113,
+   "t": 40315,
    "actor": "code",
    "type": "gate.result",
    "payload": {
-    "gate": "G4_WORDING",
-    "subject": "claim R5",
-    "pass": false,
-    "reason": "banned wording (causal)"
+    "gate": "G1_REFS",
+    "subject": "claim R6",
+    "pass": true
    }
   },
   {
    "seq": 148,
-   "t": 42113,
+   "t": 40315,
    "actor": "code",
    "type": "gate.result",
    "payload": {
-    "gate": "G5_PII",
-    "subject": "claim R5",
+    "gate": "G2_NUMBERS",
+    "subject": "claim R6",
     "pass": true
    }
   },
   {
    "seq": 149,
-   "t": 42113,
+   "t": 40315,
    "actor": "code",
    "type": "gate.result",
    "payload": {
-    "gate": "G1_REFS",
+    "gate": "G4_WORDING",
     "subject": "claim R6",
     "pass": true
    }
   },
   {
    "seq": 150,
-   "t": 42113,
+   "t": 40315,
    "actor": "code",
    "type": "gate.result",
    "payload": {
-    "gate": "G2_NUMBERS",
+    "gate": "G5_PII",
     "subject": "claim R6",
     "pass": true
    }
   },
   {
    "seq": 151,
-   "t": 42113,
-   "actor": "code",
-   "type": "gate.result",
-   "payload": {
-    "gate": "G4_WORDING",
-    "subject": "claim R6",
-    "pass": true
-   }
-  },
-  {
-   "seq": 152,
-   "t": 42113,
-   "actor": "code",
-   "type": "gate.result",
-   "payload": {
-    "gate": "G5_PII",
-    "subject": "claim R6",
-    "pass": true
-   }
-  },
-  {
-   "seq": 153,
-   "t": 42114,
-   "actor": "code",
-   "type": "gate.result",
-   "payload": {
-    "gate": "G1_REFS",
-    "subject": "claim R7",
-    "pass": true
-   }
-  },
-  {
-   "seq": 154,
-   "t": 42114,
-   "actor": "code",
-   "type": "gate.result",
-   "payload": {
-    "gate": "G2_NUMBERS",
-    "subject": "claim R7",
-    "pass": true
-   }
-  },
-  {
-   "seq": 155,
-   "t": 42114,
-   "actor": "code",
-   "type": "gate.result",
-   "payload": {
-    "gate": "G4_WORDING",
-    "subject": "claim R7",
-    "pass": true
-   }
-  },
-  {
-   "seq": 156,
-   "t": 42114,
-   "actor": "code",
-   "type": "gate.result",
-   "payload": {
-    "gate": "G5_PII",
-    "subject": "claim R7",
-    "pass": true
-   }
-  },
-  {
-   "seq": 157,
-   "t": 42115,
-   "actor": "code",
-   "type": "gate.result",
-   "payload": {
-    "gate": "G1_REFS",
-    "subject": "claim R8",
-    "pass": false,
-    "reason": "claims check A but cites no entry produced by that check"
-   }
-  },
-  {
-   "seq": 158,
-   "t": 42115,
-   "actor": "code",
-   "type": "gate.result",
-   "payload": {
-    "gate": "G2_NUMBERS",
-    "subject": "claim R8",
-    "pass": true
-   }
-  },
-  {
-   "seq": 159,
-   "t": 42115,
-   "actor": "code",
-   "type": "gate.result",
-   "payload": {
-    "gate": "G4_WORDING",
-    "subject": "claim R8",
-    "pass": true
-   }
-  },
-  {
-   "seq": 160,
-   "t": 42115,
-   "actor": "code",
-   "type": "gate.result",
-   "payload": {
-    "gate": "G5_PII",
-    "subject": "claim R8",
-    "pass": true
-   }
-  },
-  {
-   "seq": 161,
-   "t": 42115,
+   "t": 40315,
    "actor": "investigator",
    "type": "revision",
    "payload": {
     "revision": 1,
     "addressed": [
      "O1",
+     "O2",
      "O3",
+     "O4",
      "O5",
      "O6"
     ],
-    "claimsBefore": 7,
-    "claimsAfter": 5
+    "claimsBefore": 5,
+    "claimsAfter": 4
    }
   },
   {
-   "seq": 162,
-   "t": 42115,
+   "seq": 152,
+   "t": 40315,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -2015,8 +1911,8 @@
    }
   },
   {
-   "seq": 163,
-   "t": 42115,
+   "seq": 153,
+   "t": 40315,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -2025,21 +1921,21 @@
    }
   },
   {
-   "seq": 164,
-   "t": 46640,
+   "seq": 154,
+   "t": 45218,
    "actor": "code",
    "type": "budget.update",
    "payload": {
     "calls": 11,
-    "tokensIn": 57249,
-    "tokensOut": 8093,
-    "costEstimateUsd": 0.1522,
+    "tokensIn": 58840,
+    "tokensOut": 7922,
+    "costEstimateUsd": 0.1524,
     "capsHit": []
    }
   },
   {
-   "seq": 165,
-   "t": 46642,
+   "seq": 155,
+   "t": 45220,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -2048,8 +1944,8 @@
    }
   },
   {
-   "seq": 166,
-   "t": 46643,
+   "seq": 156,
+   "t": 45221,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -2058,25 +1954,21 @@
    }
   },
   {
-   "seq": 167,
-   "t": 46644,
+   "seq": 157,
+   "t": 45222,
    "actor": "code",
    "type": "verdict",
    "payload": {
-    "verdict": "WATCH",
+    "verdict": "WARRANTS_ENGINEERING_REVIEW",
     "reasons": [
-     "Flagged: A, C",
-     "High-severity Skeptic objection raised"
+     "Flagged: A, C"
     ],
-    "downgradedBy": [
-     "O1",
-     "O3"
-    ]
+    "downgradedBy": []
    }
   },
   {
-   "seq": 168,
-   "t": 46644,
+   "seq": 158,
+   "t": 45222,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -2085,8 +1977,8 @@
    }
   },
   {
-   "seq": 169,
-   "t": 46645,
+   "seq": 159,
+   "t": 45223,
    "actor": "code",
    "type": "step",
    "payload": {
@@ -2095,14 +1987,14 @@
    }
   },
   {
-   "seq": 170,
-   "t": 46645,
+   "seq": 160,
+   "t": 45223,
    "actor": "code",
    "type": "run.completed",
    "payload": {
     "caseFile": {
      "schemaVersion": 1,
-     "caseId": "honda-crv-2018-engine-20261128162501",
+     "caseId": "honda-crv-2018-engine-20261129171726",
      "vehicle": {
       "make": "HONDA",
       "model": "CR-V",
@@ -2151,12 +2043,12 @@
         "SCOPE_NO_RECALL_MIN": 50
        },
        "ledgerRefs": [
-        "E-158",
         "E-159",
         "E-160",
         "E-161",
         "E-162",
-        "E-163"
+        "E-163",
+        "E-164"
        ],
        "detail": {
         "rows": [
@@ -2208,10 +2100,10 @@
         "RECURRENCE_QUOTES_MIN": 2
        },
        "ledgerRefs": [
-        "E-051",
         "E-052",
         "E-053",
-        "E-054"
+        "E-054",
+        "E-055"
        ],
        "detail": {
         "rows": [],
@@ -2246,7 +2138,6 @@
         "RECALL_ALIGNED_DAYS": 45
        },
        "ledgerRefs": [
-        "E-055",
         "E-056",
         "E-057",
         "E-058",
@@ -2257,7 +2148,8 @@
         "E-063",
         "E-064",
         "E-065",
-        "E-066"
+        "E-066",
+        "E-067"
        ],
        "detail": {
         "shape": "SUSTAINED",
@@ -2677,10 +2569,10 @@
         "RECURRENCE_QUOTES_MIN": 2
        },
        "ledgerRefs": [
-        "E-120",
         "E-121",
         "E-122",
-        "E-123"
+        "E-123",
+        "E-124"
        ],
        "detail": {
         "rows": [],
@@ -2715,7 +2607,6 @@
         "RECALL_ALIGNED_DAYS": 45
        },
        "ledgerRefs": [
-        "E-124",
         "E-125",
         "E-126",
         "E-127",
@@ -2726,7 +2617,8 @@
         "E-132",
         "E-133",
         "E-134",
-        "E-135"
+        "E-135",
+        "E-136"
        ],
        "detail": {
         "shape": "SUSTAINED",
@@ -3158,10 +3050,10 @@
         "RECURRENCE_QUOTES_MIN": 2
        },
        "ledgerRefs": [
-        "E-142",
         "E-143",
         "E-144",
-        "E-145"
+        "E-145",
+        "E-146"
        ],
        "detail": {
         "rows": [],
@@ -3196,7 +3088,6 @@
         "RECALL_ALIGNED_DAYS": 45
        },
        "ledgerRefs": [
-        "E-146",
         "E-147",
         "E-148",
         "E-149",
@@ -3207,7 +3098,8 @@
         "E-154",
         "E-155",
         "E-156",
-        "E-157"
+        "E-157",
+        "E-158"
        ],
        "detail": {
         "shape": "SUSTAINED",
@@ -6591,8 +6483,27 @@
       },
       {
        "kind": "quote",
+       "label": "Owner's words (verified quote), ODI 11756620",
+       "value": "These symptoms began only after the recall service was completed.",
+       "sources": [
+        {
+         "type": "odi",
+         "id": "11756620"
+        }
+       ],
+       "producedBy": "reader+gate.G3",
+       "check": "B",
+       "vehicle": {
+        "make": "HONDA",
+        "model": "CR-V",
+        "modelYear": 2018
+       },
+       "id": "E-042"
+      },
+      {
+       "kind": "quote",
        "label": "Owner's words (verified quote), ODI 11753887",
-       "value": "after a few days the same message returned, so they think it's the injectors",
+       "value": "But after a few days the same message returned, so they think it's the injectors.",
        "sources": [
         {
          "type": "odi",
@@ -6606,7 +6517,7 @@
         "model": "CR-V",
         "modelYear": 2018
        },
-       "id": "E-042"
+       "id": "E-043"
       },
       {
        "kind": "quote",
@@ -6625,7 +6536,7 @@
         "model": "CR-V",
         "modelYear": 2018
        },
-       "id": "E-043"
+       "id": "E-044"
       },
       {
        "kind": "quote",
@@ -6644,7 +6555,7 @@
         "model": "CR-V",
         "modelYear": 2018
        },
-       "id": "E-044"
+       "id": "E-045"
       },
       {
        "producedBy": "defectMath.scope",
@@ -6658,7 +6569,7 @@
        "label": "Vehicles examined for recall coverage, 2018 Honda CR-V (round 1, base vehicle only)",
        "value": 1,
        "sources": [],
-       "id": "E-045"
+       "id": "E-046"
       },
       {
        "producedBy": "defectMath.scope",
@@ -6672,7 +6583,7 @@
        "label": "Examined vehicles with a recall for this component, 2018 Honda CR-V (round 1, base vehicle only)",
        "value": 0,
        "sources": [],
-       "id": "E-046"
+       "id": "E-047"
       },
       {
        "producedBy": "defectMath.scope",
@@ -6686,7 +6597,7 @@
        "label": "Examined vehicles outside recall coverage, 2018 Honda CR-V (round 1, base vehicle only)",
        "value": 0,
        "sources": [],
-       "id": "E-047"
+       "id": "E-048"
       },
       {
        "producedBy": "defectMath.scope",
@@ -6901,7 +6812,7 @@
          "id": "11140103"
         }
        ],
-       "id": "E-048"
+       "id": "E-049"
       },
       {
        "producedBy": "defectMath.scope",
@@ -6915,7 +6826,7 @@
        "label": "Threshold SCOPE_MIN_COMPLAINTS",
        "value": 10,
        "sources": [],
-       "id": "E-049"
+       "id": "E-050"
       },
       {
        "producedBy": "defectMath.scope",
@@ -6929,7 +6840,7 @@
        "label": "Threshold SCOPE_NO_RECALL_MIN",
        "value": 50,
        "sources": [],
-       "id": "E-050"
+       "id": "E-051"
       },
       {
        "producedBy": "defectMath.postRemedy",
@@ -6943,7 +6854,7 @@
        "label": "Recalls for this component, 2018 Honda CR-V (round 1, base vehicle only)",
        "value": 0,
        "sources": [],
-       "id": "E-051"
+       "id": "E-052"
       },
       {
        "producedBy": "defectMath.postRemedy",
@@ -6957,7 +6868,7 @@
        "label": "Threshold REMEDY_LAG_DAYS",
        "value": 60,
        "sources": [],
-       "id": "E-052"
+       "id": "E-053"
       },
       {
        "producedBy": "defectMath.postRemedy",
@@ -6971,7 +6882,7 @@
        "label": "Threshold POST_REMEDY_MIN",
        "value": 10,
        "sources": [],
-       "id": "E-053"
+       "id": "E-054"
       },
       {
        "producedBy": "defectMath.postRemedy",
@@ -6985,7 +6896,7 @@
        "label": "Threshold RECURRENCE_QUOTES_MIN",
        "value": 2,
        "sources": [],
-       "id": "E-054"
+       "id": "E-055"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -6999,7 +6910,7 @@
        "label": "Complaints with a filing date, 2018 Honda CR-V (round 1, base vehicle only)",
        "value": 545,
        "sources": [],
-       "id": "E-055"
+       "id": "E-056"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -7013,7 +6924,7 @@
        "label": "Months with at least one complaint, 2018 Honda CR-V (round 1, base vehicle only)",
        "value": 97,
        "sources": [],
-       "id": "E-056"
+       "id": "E-057"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -7027,7 +6938,7 @@
        "label": "Calendar quarters with at least one complaint, 2018 Honda CR-V (round 1, base vehicle only)",
        "value": 36,
        "sources": [],
-       "id": "E-057"
+       "id": "E-058"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -7242,7 +7153,7 @@
          "id": "11143081"
         }
        ],
-       "id": "E-058"
+       "id": "E-059"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -7256,7 +7167,7 @@
        "label": "Threshold SPIKE_WINDOW_DAYS",
        "value": 42,
        "sources": [],
-       "id": "E-059"
+       "id": "E-060"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -7270,7 +7181,7 @@
        "label": "Threshold SPIKE_SHARE",
        "value": 0.5,
        "sources": [],
-       "id": "E-060"
+       "id": "E-061"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -7284,7 +7195,7 @@
        "label": "Threshold SPIKE_MAX_ACTIVE_MONTHS",
        "value": 4,
        "sources": [],
-       "id": "E-061"
+       "id": "E-062"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -7298,7 +7209,7 @@
        "label": "Threshold SUSTAINED_MIN_ACTIVE_MONTHS",
        "value": 6,
        "sources": [],
-       "id": "E-062"
+       "id": "E-063"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -7312,7 +7223,7 @@
        "label": "Threshold SUSTAINED_MIN_QUARTERS",
        "value": 3,
        "sources": [],
-       "id": "E-063"
+       "id": "E-064"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -7326,7 +7237,7 @@
        "label": "Threshold SUSTAINED_MIN_COMPLAINTS",
        "value": 15,
        "sources": [],
-       "id": "E-064"
+       "id": "E-065"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -7340,7 +7251,7 @@
        "label": "Threshold RECALL_ALIGNED_DAYS",
        "value": 45,
        "sources": [],
-       "id": "E-065"
+       "id": "E-066"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -7354,7 +7265,7 @@
        "label": "Start of the busiest 6-week window, 2018 Honda CR-V (round 1, base vehicle only)",
        "value": "2018-10-10",
        "sources": [],
-       "id": "E-066"
+       "id": "E-067"
       },
       {
        "producedBy": "defectMath.scope",
@@ -7368,7 +7279,7 @@
        "label": "Vehicles examined for recall coverage, 2017 Honda CR-V",
        "value": 2,
        "sources": [],
-       "id": "E-067"
+       "id": "E-068"
       },
       {
        "producedBy": "defectMath.scope",
@@ -7382,7 +7293,7 @@
        "label": "Examined vehicles with a recall for this component, 2017 Honda CR-V",
        "value": 0,
        "sources": [],
-       "id": "E-068"
+       "id": "E-069"
       },
       {
        "producedBy": "defectMath.scope",
@@ -7396,7 +7307,7 @@
        "label": "Examined vehicles outside recall coverage, 2017 Honda CR-V",
        "value": 0,
        "sources": [],
-       "id": "E-069"
+       "id": "E-070"
       },
       {
        "producedBy": "defectMath.scope",
@@ -7611,7 +7522,7 @@
          "id": "11118884"
         }
        ],
-       "id": "E-070"
+       "id": "E-071"
       },
       {
        "producedBy": "defectMath.scope",
@@ -7625,7 +7536,7 @@
        "label": "Threshold SCOPE_MIN_COMPLAINTS",
        "value": 10,
        "sources": [],
-       "id": "E-071"
+       "id": "E-072"
       },
       {
        "producedBy": "defectMath.scope",
@@ -7639,7 +7550,7 @@
        "label": "Threshold SCOPE_NO_RECALL_MIN",
        "value": 50,
        "sources": [],
-       "id": "E-072"
+       "id": "E-073"
       },
       {
        "producedBy": "defectMath.postRemedy",
@@ -7653,7 +7564,7 @@
        "label": "Recalls for this component, 2017 Honda CR-V",
        "value": 0,
        "sources": [],
-       "id": "E-073"
+       "id": "E-074"
       },
       {
        "producedBy": "defectMath.postRemedy",
@@ -7667,7 +7578,7 @@
        "label": "Threshold REMEDY_LAG_DAYS",
        "value": 60,
        "sources": [],
-       "id": "E-074"
+       "id": "E-075"
       },
       {
        "producedBy": "defectMath.postRemedy",
@@ -7681,7 +7592,7 @@
        "label": "Threshold POST_REMEDY_MIN",
        "value": 10,
        "sources": [],
-       "id": "E-075"
+       "id": "E-076"
       },
       {
        "producedBy": "defectMath.postRemedy",
@@ -7695,7 +7606,7 @@
        "label": "Threshold RECURRENCE_QUOTES_MIN",
        "value": 2,
        "sources": [],
-       "id": "E-076"
+       "id": "E-077"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -7709,7 +7620,7 @@
        "label": "Complaints with a filing date, 2017 Honda CR-V",
        "value": 543,
        "sources": [],
-       "id": "E-077"
+       "id": "E-078"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -7723,7 +7634,7 @@
        "label": "Months with at least one complaint, 2017 Honda CR-V",
        "value": 100,
        "sources": [],
-       "id": "E-078"
+       "id": "E-079"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -7737,7 +7648,7 @@
        "label": "Calendar quarters with at least one complaint, 2017 Honda CR-V",
        "value": 39,
        "sources": [],
-       "id": "E-079"
+       "id": "E-080"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -7952,7 +7863,7 @@
          "id": "11140808"
         }
        ],
-       "id": "E-080"
+       "id": "E-081"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -7966,7 +7877,7 @@
        "label": "Threshold SPIKE_WINDOW_DAYS",
        "value": 42,
        "sources": [],
-       "id": "E-081"
+       "id": "E-082"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -7980,7 +7891,7 @@
        "label": "Threshold SPIKE_SHARE",
        "value": 0.5,
        "sources": [],
-       "id": "E-082"
+       "id": "E-083"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -7994,7 +7905,7 @@
        "label": "Threshold SPIKE_MAX_ACTIVE_MONTHS",
        "value": 4,
        "sources": [],
-       "id": "E-083"
+       "id": "E-084"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -8008,7 +7919,7 @@
        "label": "Threshold SUSTAINED_MIN_ACTIVE_MONTHS",
        "value": 6,
        "sources": [],
-       "id": "E-084"
+       "id": "E-085"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -8022,7 +7933,7 @@
        "label": "Threshold SUSTAINED_MIN_QUARTERS",
        "value": 3,
        "sources": [],
-       "id": "E-085"
+       "id": "E-086"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -8036,7 +7947,7 @@
        "label": "Threshold SUSTAINED_MIN_COMPLAINTS",
        "value": 15,
        "sources": [],
-       "id": "E-086"
+       "id": "E-087"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -8050,7 +7961,7 @@
        "label": "Threshold RECALL_ALIGNED_DAYS",
        "value": 45,
        "sources": [],
-       "id": "E-087"
+       "id": "E-088"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -8064,7 +7975,7 @@
        "label": "Start of the busiest 6-week window, 2017 Honda CR-V",
        "value": "2018-10-05",
        "sources": [],
-       "id": "E-088"
+       "id": "E-089"
       },
       {
        "producedBy": "defectMath.scope",
@@ -8078,7 +7989,7 @@
        "label": "Vehicles examined for recall coverage, 2019 Honda CR-V",
        "value": 2,
        "sources": [],
-       "id": "E-089"
+       "id": "E-090"
       },
       {
        "producedBy": "defectMath.scope",
@@ -8092,7 +8003,7 @@
        "label": "Examined vehicles with a recall for this component, 2019 Honda CR-V",
        "value": 0,
        "sources": [],
-       "id": "E-090"
+       "id": "E-091"
       },
       {
        "producedBy": "defectMath.scope",
@@ -8106,7 +8017,7 @@
        "label": "Examined vehicles outside recall coverage, 2019 Honda CR-V",
        "value": 0,
        "sources": [],
-       "id": "E-091"
+       "id": "E-092"
       },
       {
        "producedBy": "defectMath.scope",
@@ -8321,7 +8232,7 @@
          "id": "11467426"
         }
        ],
-       "id": "E-092"
+       "id": "E-093"
       },
       {
        "producedBy": "defectMath.scope",
@@ -8335,7 +8246,7 @@
        "label": "Threshold SCOPE_MIN_COMPLAINTS",
        "value": 10,
        "sources": [],
-       "id": "E-093"
+       "id": "E-094"
       },
       {
        "producedBy": "defectMath.scope",
@@ -8349,7 +8260,7 @@
        "label": "Threshold SCOPE_NO_RECALL_MIN",
        "value": 50,
        "sources": [],
-       "id": "E-094"
+       "id": "E-095"
       },
       {
        "producedBy": "defectMath.postRemedy",
@@ -8363,7 +8274,7 @@
        "label": "Recalls for this component, 2019 Honda CR-V",
        "value": 0,
        "sources": [],
-       "id": "E-095"
+       "id": "E-096"
       },
       {
        "producedBy": "defectMath.postRemedy",
@@ -8377,7 +8288,7 @@
        "label": "Threshold REMEDY_LAG_DAYS",
        "value": 60,
        "sources": [],
-       "id": "E-096"
+       "id": "E-097"
       },
       {
        "producedBy": "defectMath.postRemedy",
@@ -8391,7 +8302,7 @@
        "label": "Threshold POST_REMEDY_MIN",
        "value": 10,
        "sources": [],
-       "id": "E-097"
+       "id": "E-098"
       },
       {
        "producedBy": "defectMath.postRemedy",
@@ -8405,7 +8316,7 @@
        "label": "Threshold RECURRENCE_QUOTES_MIN",
        "value": 2,
        "sources": [],
-       "id": "E-098"
+       "id": "E-099"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -8419,7 +8330,7 @@
        "label": "Complaints with a filing date, 2019 Honda CR-V",
        "value": 116,
        "sources": [],
-       "id": "E-099"
+       "id": "E-100"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -8433,7 +8344,7 @@
        "label": "Months with at least one complaint, 2019 Honda CR-V",
        "value": 62,
        "sources": [],
-       "id": "E-100"
+       "id": "E-101"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -8447,7 +8358,7 @@
        "label": "Calendar quarters with at least one complaint, 2019 Honda CR-V",
        "value": 28,
        "sources": [],
-       "id": "E-101"
+       "id": "E-102"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -8498,7 +8409,7 @@
          "id": "11312090"
         }
        ],
-       "id": "E-102"
+       "id": "E-103"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -8512,7 +8423,7 @@
        "label": "Threshold SPIKE_WINDOW_DAYS",
        "value": 42,
        "sources": [],
-       "id": "E-103"
+       "id": "E-104"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -8526,7 +8437,7 @@
        "label": "Threshold SPIKE_SHARE",
        "value": 0.5,
        "sources": [],
-       "id": "E-104"
+       "id": "E-105"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -8540,7 +8451,7 @@
        "label": "Threshold SPIKE_MAX_ACTIVE_MONTHS",
        "value": 4,
        "sources": [],
-       "id": "E-105"
+       "id": "E-106"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -8554,7 +8465,7 @@
        "label": "Threshold SUSTAINED_MIN_ACTIVE_MONTHS",
        "value": 6,
        "sources": [],
-       "id": "E-106"
+       "id": "E-107"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -8568,7 +8479,7 @@
        "label": "Threshold SUSTAINED_MIN_QUARTERS",
        "value": 3,
        "sources": [],
-       "id": "E-107"
+       "id": "E-108"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -8582,7 +8493,7 @@
        "label": "Threshold SUSTAINED_MIN_COMPLAINTS",
        "value": 15,
        "sources": [],
-       "id": "E-108"
+       "id": "E-109"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -8596,7 +8507,7 @@
        "label": "Threshold RECALL_ALIGNED_DAYS",
        "value": 45,
        "sources": [],
-       "id": "E-109"
+       "id": "E-110"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -8610,12 +8521,12 @@
        "label": "Start of the busiest 6-week window, 2019 Honda CR-V",
        "value": "2020-01-19",
        "sources": [],
-       "id": "E-110"
+       "id": "E-111"
       },
       {
        "kind": "quote",
        "label": "Owner's words (verified quote), ODI 11767823",
-       "value": "every single dashboard warning light would come on. I’ve had my turbocharger assembly replaced twice.",
+       "value": "Took to the shop and they did some repair work. Then on August 18 while driving, I have been getting stuttering and jerking motion",
        "sources": [
         {
          "type": "odi",
@@ -8629,7 +8540,7 @@
         "model": "CR-V",
         "modelYear": 2017
        },
-       "id": "E-111"
+       "id": "E-112"
       },
       {
        "kind": "quote",
@@ -8648,12 +8559,12 @@
         "model": "CR-V",
         "modelYear": 2017
        },
-       "id": "E-112"
+       "id": "E-113"
       },
       {
        "kind": "quote",
        "label": "Owner's words (verified quote), ODI 11763130",
-       "value": "after receiving the car back over a month and a half later the car had safety issues stopping and",
+       "value": "the car had safety issues stopping and",
        "sources": [
         {
          "type": "odi",
@@ -8667,7 +8578,7 @@
         "model": "CR-V",
         "modelYear": 2017
        },
-       "id": "E-113"
+       "id": "E-114"
       },
       {
        "producedBy": "defectMath.scope",
@@ -8681,7 +8592,7 @@
        "label": "Vehicles examined for recall coverage, 2017 Honda CR-V",
        "value": 2,
        "sources": [],
-       "id": "E-114"
+       "id": "E-115"
       },
       {
        "producedBy": "defectMath.scope",
@@ -8695,7 +8606,7 @@
        "label": "Examined vehicles with a recall for this component, 2017 Honda CR-V",
        "value": 0,
        "sources": [],
-       "id": "E-115"
+       "id": "E-116"
       },
       {
        "producedBy": "defectMath.scope",
@@ -8709,7 +8620,7 @@
        "label": "Examined vehicles outside recall coverage, 2017 Honda CR-V",
        "value": 0,
        "sources": [],
-       "id": "E-116"
+       "id": "E-117"
       },
       {
        "producedBy": "defectMath.scope",
@@ -8924,7 +8835,7 @@
          "id": "11118884"
         }
        ],
-       "id": "E-117"
+       "id": "E-118"
       },
       {
        "producedBy": "defectMath.scope",
@@ -8938,7 +8849,7 @@
        "label": "Threshold SCOPE_MIN_COMPLAINTS",
        "value": 10,
        "sources": [],
-       "id": "E-118"
+       "id": "E-119"
       },
       {
        "producedBy": "defectMath.scope",
@@ -8952,7 +8863,7 @@
        "label": "Threshold SCOPE_NO_RECALL_MIN",
        "value": 50,
        "sources": [],
-       "id": "E-119"
+       "id": "E-120"
       },
       {
        "producedBy": "defectMath.postRemedy",
@@ -8966,7 +8877,7 @@
        "label": "Recalls for this component, 2017 Honda CR-V",
        "value": 0,
        "sources": [],
-       "id": "E-120"
+       "id": "E-121"
       },
       {
        "producedBy": "defectMath.postRemedy",
@@ -8980,7 +8891,7 @@
        "label": "Threshold REMEDY_LAG_DAYS",
        "value": 60,
        "sources": [],
-       "id": "E-121"
+       "id": "E-122"
       },
       {
        "producedBy": "defectMath.postRemedy",
@@ -8994,7 +8905,7 @@
        "label": "Threshold POST_REMEDY_MIN",
        "value": 10,
        "sources": [],
-       "id": "E-122"
+       "id": "E-123"
       },
       {
        "producedBy": "defectMath.postRemedy",
@@ -9008,7 +8919,7 @@
        "label": "Threshold RECURRENCE_QUOTES_MIN",
        "value": 2,
        "sources": [],
-       "id": "E-123"
+       "id": "E-124"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -9022,7 +8933,7 @@
        "label": "Complaints with a filing date, 2017 Honda CR-V",
        "value": 543,
        "sources": [],
-       "id": "E-124"
+       "id": "E-125"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -9036,7 +8947,7 @@
        "label": "Months with at least one complaint, 2017 Honda CR-V",
        "value": 100,
        "sources": [],
-       "id": "E-125"
+       "id": "E-126"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -9050,7 +8961,7 @@
        "label": "Calendar quarters with at least one complaint, 2017 Honda CR-V",
        "value": 39,
        "sources": [],
-       "id": "E-126"
+       "id": "E-127"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -9265,7 +9176,7 @@
          "id": "11140808"
         }
        ],
-       "id": "E-127"
+       "id": "E-128"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -9279,7 +9190,7 @@
        "label": "Threshold SPIKE_WINDOW_DAYS",
        "value": 42,
        "sources": [],
-       "id": "E-128"
+       "id": "E-129"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -9293,7 +9204,7 @@
        "label": "Threshold SPIKE_SHARE",
        "value": 0.5,
        "sources": [],
-       "id": "E-129"
+       "id": "E-130"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -9307,7 +9218,7 @@
        "label": "Threshold SPIKE_MAX_ACTIVE_MONTHS",
        "value": 4,
        "sources": [],
-       "id": "E-130"
+       "id": "E-131"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -9321,7 +9232,7 @@
        "label": "Threshold SUSTAINED_MIN_ACTIVE_MONTHS",
        "value": 6,
        "sources": [],
-       "id": "E-131"
+       "id": "E-132"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -9335,7 +9246,7 @@
        "label": "Threshold SUSTAINED_MIN_QUARTERS",
        "value": 3,
        "sources": [],
-       "id": "E-132"
+       "id": "E-133"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -9349,7 +9260,7 @@
        "label": "Threshold SUSTAINED_MIN_COMPLAINTS",
        "value": 15,
        "sources": [],
-       "id": "E-133"
+       "id": "E-134"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -9363,7 +9274,7 @@
        "label": "Threshold RECALL_ALIGNED_DAYS",
        "value": 45,
        "sources": [],
-       "id": "E-134"
+       "id": "E-135"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -9377,7 +9288,7 @@
        "label": "Start of the busiest 6-week window, 2017 Honda CR-V",
        "value": "2018-10-05",
        "sources": [],
-       "id": "E-135"
+       "id": "E-136"
       },
       {
        "producedBy": "defectMath.scope",
@@ -9391,7 +9302,7 @@
        "label": "Vehicles examined for recall coverage, 2019 Honda CR-V",
        "value": 2,
        "sources": [],
-       "id": "E-136"
+       "id": "E-137"
       },
       {
        "producedBy": "defectMath.scope",
@@ -9405,7 +9316,7 @@
        "label": "Examined vehicles with a recall for this component, 2019 Honda CR-V",
        "value": 0,
        "sources": [],
-       "id": "E-137"
+       "id": "E-138"
       },
       {
        "producedBy": "defectMath.scope",
@@ -9419,7 +9330,7 @@
        "label": "Examined vehicles outside recall coverage, 2019 Honda CR-V",
        "value": 0,
        "sources": [],
-       "id": "E-138"
+       "id": "E-139"
       },
       {
        "producedBy": "defectMath.scope",
@@ -9634,7 +9545,7 @@
          "id": "11467426"
         }
        ],
-       "id": "E-139"
+       "id": "E-140"
       },
       {
        "producedBy": "defectMath.scope",
@@ -9648,7 +9559,7 @@
        "label": "Threshold SCOPE_MIN_COMPLAINTS",
        "value": 10,
        "sources": [],
-       "id": "E-140"
+       "id": "E-141"
       },
       {
        "producedBy": "defectMath.scope",
@@ -9662,7 +9573,7 @@
        "label": "Threshold SCOPE_NO_RECALL_MIN",
        "value": 50,
        "sources": [],
-       "id": "E-141"
+       "id": "E-142"
       },
       {
        "producedBy": "defectMath.postRemedy",
@@ -9676,7 +9587,7 @@
        "label": "Recalls for this component, 2019 Honda CR-V",
        "value": 0,
        "sources": [],
-       "id": "E-142"
+       "id": "E-143"
       },
       {
        "producedBy": "defectMath.postRemedy",
@@ -9690,7 +9601,7 @@
        "label": "Threshold REMEDY_LAG_DAYS",
        "value": 60,
        "sources": [],
-       "id": "E-143"
+       "id": "E-144"
       },
       {
        "producedBy": "defectMath.postRemedy",
@@ -9704,7 +9615,7 @@
        "label": "Threshold POST_REMEDY_MIN",
        "value": 10,
        "sources": [],
-       "id": "E-144"
+       "id": "E-145"
       },
       {
        "producedBy": "defectMath.postRemedy",
@@ -9718,7 +9629,7 @@
        "label": "Threshold RECURRENCE_QUOTES_MIN",
        "value": 2,
        "sources": [],
-       "id": "E-145"
+       "id": "E-146"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -9732,7 +9643,7 @@
        "label": "Complaints with a filing date, 2019 Honda CR-V",
        "value": 116,
        "sources": [],
-       "id": "E-146"
+       "id": "E-147"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -9746,7 +9657,7 @@
        "label": "Months with at least one complaint, 2019 Honda CR-V",
        "value": 62,
        "sources": [],
-       "id": "E-147"
+       "id": "E-148"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -9760,7 +9671,7 @@
        "label": "Calendar quarters with at least one complaint, 2019 Honda CR-V",
        "value": 28,
        "sources": [],
-       "id": "E-148"
+       "id": "E-149"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -9811,7 +9722,7 @@
          "id": "11312090"
         }
        ],
-       "id": "E-149"
+       "id": "E-150"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -9825,7 +9736,7 @@
        "label": "Threshold SPIKE_WINDOW_DAYS",
        "value": 42,
        "sources": [],
-       "id": "E-150"
+       "id": "E-151"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -9839,7 +9750,7 @@
        "label": "Threshold SPIKE_SHARE",
        "value": 0.5,
        "sources": [],
-       "id": "E-151"
+       "id": "E-152"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -9853,7 +9764,7 @@
        "label": "Threshold SPIKE_MAX_ACTIVE_MONTHS",
        "value": 4,
        "sources": [],
-       "id": "E-152"
+       "id": "E-153"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -9867,7 +9778,7 @@
        "label": "Threshold SUSTAINED_MIN_ACTIVE_MONTHS",
        "value": 6,
        "sources": [],
-       "id": "E-153"
+       "id": "E-154"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -9881,7 +9792,7 @@
        "label": "Threshold SUSTAINED_MIN_QUARTERS",
        "value": 3,
        "sources": [],
-       "id": "E-154"
+       "id": "E-155"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -9895,7 +9806,7 @@
        "label": "Threshold SUSTAINED_MIN_COMPLAINTS",
        "value": 15,
        "sources": [],
-       "id": "E-155"
+       "id": "E-156"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -9909,7 +9820,7 @@
        "label": "Threshold RECALL_ALIGNED_DAYS",
        "value": 45,
        "sources": [],
-       "id": "E-156"
+       "id": "E-157"
       },
       {
        "producedBy": "defectMath.signalShape",
@@ -9923,7 +9834,7 @@
        "label": "Start of the busiest 6-week window, 2019 Honda CR-V",
        "value": "2020-01-19",
        "sources": [],
-       "id": "E-157"
+       "id": "E-158"
       },
       {
        "producedBy": "defectMath.scope",
@@ -9937,7 +9848,7 @@
        "label": "Vehicles examined for recall coverage, 2018 Honda CR-V",
        "value": 3,
        "sources": [],
-       "id": "E-158"
+       "id": "E-159"
       },
       {
        "producedBy": "defectMath.scope",
@@ -9951,7 +9862,7 @@
        "label": "Examined vehicles with a recall for this component, 2018 Honda CR-V",
        "value": 0,
        "sources": [],
-       "id": "E-159"
+       "id": "E-160"
       },
       {
        "producedBy": "defectMath.scope",
@@ -9965,7 +9876,7 @@
        "label": "Examined vehicles outside recall coverage, 2018 Honda CR-V",
        "value": 0,
        "sources": [],
-       "id": "E-160"
+       "id": "E-161"
       },
       {
        "producedBy": "defectMath.scope",
@@ -10180,7 +10091,7 @@
          "id": "11140103"
         }
        ],
-       "id": "E-161"
+       "id": "E-162"
       },
       {
        "producedBy": "defectMath.scope",
@@ -10194,7 +10105,7 @@
        "label": "Threshold SCOPE_MIN_COMPLAINTS",
        "value": 10,
        "sources": [],
-       "id": "E-162"
+       "id": "E-163"
       },
       {
        "producedBy": "defectMath.scope",
@@ -10208,89 +10119,84 @@
        "label": "Threshold SCOPE_NO_RECALL_MIN",
        "value": 50,
        "sources": [],
-       "id": "E-163"
+       "id": "E-164"
       }
      ],
      "brief": {
       "claims": [
        {
-        "id": "R2",
-        "text": "Recall-coverage scope differs by round: round 1 examined 1 base 2018 vehicle and a later round examined 3. Both found 0 with a recall for this component, with 545 complaints outside coverage. Component boundaries are uncertain.",
+        "id": "R1",
+        "text": "No recall tagged to the ENGINE component was found for the 2018 CR-V: 0 engine recalls, with 545 engine-tagged complaints outside any engine-recall coverage. Recalls filed under other components (e.g. fuel) were not checked here.",
         "ledgerRefs": [
-         "E-045",
-         "E-046",
-         "E-158",
-         "E-159",
-         "E-161"
+         "E-003",
+         "E-004",
+         "E-162",
+         "E-160"
         ],
         "check": "A"
        },
        {
         "id": "R3",
-        "text": "Adjacent years show the same pattern: 543 engine complaints for 2017 and 116 for 2019, with 0 recalls for this component in each. Raw counts have no sales or fleet denominator, so they cannot be compared across years.",
+        "text": "Negative result: 0 engine-tagged recalls exist for the 2018, 2017 or 2019 CR-V, so there is no engine-recall remedy against which to test recurrence or post-remedy complaints. Recalls under other components were not examined.",
         "ledgerRefs": [
-         "E-117",
-         "E-120",
-         "E-139",
-         "E-142"
-        ],
-        "check": "A"
-       },
-       {
-        "id": "R4",
-        "text": "Check B negative result: 0 recalls for this component for the 2018, 2017 and 2019 CR-V, so there is no remedy to test for post-remedy recurrence. Check B did not flag.",
-        "ledgerRefs": [
-         "E-051",
-         "E-073",
-         "E-095"
+         "E-052",
+         "E-074",
+         "E-096"
         ],
         "check": "B"
        },
        {
-        "id": "R6",
-        "text": "2017 CR-V is also spread over time: 543 dated complaints over 100 active months and 39 quarters. Busiest 6-week window had 115, starting 2018-10-05, near the 2018 model's peak start. Reason for the overlap is untested.",
+        "id": "R5",
+        "text": "The busiest 6-week window holds 94 of the 2018 CR-V's complaints, starting 2018-10-10, and 115 of the 2017 CR-V's, starting 2018-10-05. The two windows nearly coincide; what drove them was not tested against any recall, TSB or publicity date.",
         "ledgerRefs": [
-         "E-124",
-         "E-125",
-         "E-126",
-         "E-127",
-         "E-135"
+         "E-059",
+         "E-067",
+         "E-081",
+         "E-089"
         ],
         "check": "C"
        },
        {
-        "id": "R7",
-        "text": "2019 CR-V: 116 dated complaints over 62 active months and 28 quarters; busiest 6-week window had 9, starting 2020-01-19. Lower counts may reflect fewer vehicles or less time; no denominator is available.",
+        "id": "R6",
+        "text": "2017 CR-V engine-tagged complaints also span time: 543 dated complaints over 100 active months and 39 quarters. The 2019 CR-V shows 116 over 62 months and 28 quarters, with a busiest 6-week window of only 9.",
         "ledgerRefs": [
-         "E-146",
+         "E-125",
+         "E-126",
+         "E-127",
+         "E-128",
          "E-147",
          "E-148",
          "E-149",
-         "E-157"
+         "E-150"
         ],
         "check": "C"
        }
       ],
       "droppedClaims": [
        {
-        "text": "Severity in 2018 CR-V engine complaints: 5 mention a crash, 1 a fire, 4 injuries, 0 deaths. Counts are small, but a sustained no-recall pattern warrants engineering review; no cause is established.",
-        "gate": "G4_WORDING",
-        "reason": "banned wording (causal)"
+        "text": "The 2018 busiest 6-week window, starting 2018-10-10, holds 94 of the 545 complaints. The 2017 model year peaks at 115 in a window starting 2018-10-05, so both years peak at about the same time.",
+        "gate": "G2_NUMBERS",
+        "reason": "numbers not in cited evidence: 545"
        },
        {
-        "text": "2018 Honda CR-V: 545 complaints carry the engine tag, with 0 engine recalls on file. The tag may group different failure modes, so this does not show one defect. Recall coverage was checked at the component level only.",
+        "text": "Among the 545 engine complaints on the 2018 CR-V, 5 mention a crash, 1 a fire and 4 report injuries; 0 deaths are reported. These are unverified owner reports.",
         "gate": "G1_REFS",
         "reason": "claims check A but cites no entry produced by that check"
        },
        {
-        "text": "2018 CR-V complaints are spread over time: 545 dated complaints across 97 active months and 36 quarters. The busiest 6-week window held 94, starting 2018-10-10. This is a timing pattern only; no cause was tested.",
+        "text": "A sustained engine complaint pattern with no recall across three model years warrants engineering review. The reports do not establish a defect or its cause.",
         "gate": "G4_WORDING",
         "reason": "banned wording (causal)"
        },
        {
-        "text": "Severity in 2018 engine-tagged complaints is limited: 5 mention a crash, 1 a fire, 4 injuries and 0 deaths, out of 545.",
-        "gate": "G1_REFS",
-        "reason": "claims check A but cites no entry produced by that check"
+        "text": "Same raw-count pattern on neighbouring years: 543 engine-tagged complaints on the 2017 CR-V and 116 on the 2019 CR-V, 0 engine recalls in either. Counts are not rates (no sales data), and shared engine or fuel parts across years is not shown.",
+        "gate": "G4_WORDING",
+        "reason": "banned wording (rates)"
+       },
+       {
+        "text": "2018 CR-V engine-tagged complaints are spread over time, not a one-off spike: 545 dated complaints across 97 active months and 36 calendar quarters. The tag does not identify a single part or cause.",
+        "gate": "G4_WORDING",
+        "reason": "banned wording (causal)"
        }
       ],
       "revised": true
@@ -10299,30 +10205,32 @@
       "objections": [
        {
         "id": "O1",
-        "severity": "high",
-        "kind": "symptom_vs_cause",
-        "text": "Cited 2018 quotes describe different failure modes: fuel injectors stuck open, fuel pump replacement, head gasket after a fuel pump recall. 'Engine' tag lumps fuel/electrical complaints, so 545 does not show one engine defect. 'Warrants engineering review' is unsupported.",
+        "severity": "low",
+        "kind": "missing_denominator",
+        "text": "No sales or fleet-size denominator for the 2017, 2018 or 2019 CR-V. Counts of 545, 543 and 116 cannot be turned into a complaint rate, and the 2019 vs 2018 gap may just reflect fewer vehicles sold. 'The same gap' across years is only a raw-count comparison.",
         "targets": [
-         "C1"
+         "C1",
+         "C2",
+         "C6"
+        ],
+        "resolved": false
+       },
+       {
+        "id": "O2",
+        "severity": "medium",
+        "kind": "symptom_vs_cause",
+        "text": "The claims say 'engine complaints' without naming a defect. The sampled owner text points to fuel injectors, a fuel pump and post-recall symptoms, and several are tagged FUEL as well as ENGINE. Grouping by the ENGINE tag does not establish one engine component or one cause.",
+        "targets": [
+         "C1",
+         "C4"
         ],
         "resolved": false
        },
        {
         "id": "O3",
-        "severity": "high",
-        "kind": "unsupported_claim",
-        "text": "C6 cites E-066, the 2018 window start, as support for the 2017 claim. The 2017 start is E-088/E-135. 'Close to the 2018 peak start' (10-05 vs 10-10) suggests a shared reporting event, but no cause is tested. The spike-vs-recall check does not address this.",
-        "targets": [
-         "C6",
-         "C5"
-        ],
-        "resolved": true
-       },
-       {
-        "id": "O5",
         "severity": "medium",
-        "kind": "scope_ambiguity",
-        "text": "Check A scope is inconsistent: ledger says 1 vehicle examined (round 1, base only) vs 3 in the claim. 'No recall covers this component' depends on how the engine group is defined. A fuel pump recall is mentioned in a quote, so the component boundary is uncertain.",
+        "kind": "unsupported_claim",
+        "text": "C1 says no recall covers the engine component. One sampled owner (ODI 11756620) says symptoms began after 'recall repairs', and others mention repeat repairs. The checks only count recalls tagged to the ENGINE group, so a recall under another component (fuel, electrical) could be addressing these symptoms. 'No engine recall' is narrower than 'no recall covers this'.",
         "targets": [
          "C1",
          "C3"
@@ -10330,33 +10238,49 @@
         "resolved": true
        },
        {
-        "id": "O6",
-        "severity": "low",
-        "kind": "missing_denominator",
-        "text": "No sales or fleet-size denominator for any model year. 545, 543 and 116 raw complaints can't be compared as rates; the lower 2019 count may just reflect fewer vehicles or less time. Only 5 crashes, 1 fire, 4 injuries and 0 deaths out of 545.",
+        "id": "O4",
+        "severity": "medium",
+        "kind": "reporting_spike",
+        "text": "The busiest 6-week window holds 94 of 545 complaints for 2018, starting 2018-10-10, and 115 of 543 for 2017, starting 2018-10-05. Both windows fall at about the same time, which suggests a shared trigger such as publicity, a TSB or a recall on another system. The checks say 'sustained' but do not show what drove the cluster. Those windows were not tested against any recall date.",
         "targets": [
-         "C1",
-         "C2",
-         "C7"
+         "C4",
+         "C6"
         ],
         "resolved": true
+       },
+       {
+        "id": "O5",
+        "severity": "low",
+        "kind": "scope_ambiguity",
+        "text": "C2 and C6 treat the 2017 and 2019 CR-V as comparable to the 2018. The ledger does not show that these years share the same engine or fuel-system parts. The CR-V had different engines (1.5T and 2.4L) across these years. The sibling-year equivalence is assumed.",
+        "targets": [
+         "C2",
+         "C6"
+        ],
+        "resolved": false
+       },
+       {
+        "id": "O6",
+        "severity": "low",
+        "kind": "other",
+        "text": "The ledger shows 3 vehicles examined for 2018 (E-159) but 1 in the round-1 entry (E-046). The 2017 and 2019 scope entries are also duplicated (E-068/E-115, E-090/E-137). The check recheck matches, but 'vehicles examined' is not defined, so '3 vehicles' is hard to interpret.",
+        "targets": [
+         "C1"
+        ],
+        "resolved": false
        }
       ],
       "reviewed": true
      },
      "verdict": {
-      "level": "WATCH",
+      "level": "WARRANTS_ENGINEERING_REVIEW",
       "ceiling": "WARRANTS_ENGINEERING_REVIEW",
       "reasons": [
-       "Flagged: A, C",
-       "High-severity Skeptic objection raised"
+       "Flagged: A, C"
       ],
-      "downgradedBy": [
-       "O1",
-       "O3"
-      ]
+      "downgradedBy": []
      },
-     "buyerSummary": "Some public complaints about the engine on the 2018 Honda CR-V show a pattern that falls outside existing recall coverage and has been building steadily over time, but the evidence is uncertain.",
+     "buyerSummary": "Public complaints about the engine on the 2018 Honda CR-V show a pattern that falls outside existing recall coverage and has been building steadily over time. Check whether this vehicle's recalls were completed before buying.",
      "caps": {
       "ROUNDS": {
        "used": 2,
@@ -10375,7 +10299,7 @@
        "limit": 12
       },
       "RUN_TOKENS": {
-       "used": 65342,
+       "used": 66762,
        "limit": 80000
       },
       "NARRATIVES": {
@@ -10383,7 +10307,7 @@
        "limit": 40
       }
      },
-     "costEstimateUsd": 0.1522,
+     "costEstimateUsd": 0.1524,
      "disclaimers": [
       "Source: NHTSA (National Highway Traffic Safety Administration), via api.nhtsa.gov. Data snapshot: 2026-11-28.",
       "Complaints are unverified consumer reports submitted to NHTSA. They have not been confirmed as defects.",
@@ -10398,7 +10322,7 @@
  ],
  "caseFile": {
   "schemaVersion": 1,
-  "caseId": "honda-crv-2018-engine-20261128162501",
+  "caseId": "honda-crv-2018-engine-20261129171726",
   "vehicle": {
    "make": "HONDA",
    "model": "CR-V",
@@ -10447,12 +10371,12 @@
      "SCOPE_NO_RECALL_MIN": 50
     },
     "ledgerRefs": [
-     "E-158",
      "E-159",
      "E-160",
      "E-161",
      "E-162",
-     "E-163"
+     "E-163",
+     "E-164"
     ],
     "detail": {
      "rows": [
@@ -10504,10 +10428,10 @@
      "RECURRENCE_QUOTES_MIN": 2
     },
     "ledgerRefs": [
-     "E-051",
      "E-052",
      "E-053",
-     "E-054"
+     "E-054",
+     "E-055"
     ],
     "detail": {
      "rows": [],
@@ -10542,7 +10466,6 @@
      "RECALL_ALIGNED_DAYS": 45
     },
     "ledgerRefs": [
-     "E-055",
      "E-056",
      "E-057",
      "E-058",
@@ -10553,7 +10476,8 @@
      "E-063",
      "E-064",
      "E-065",
-     "E-066"
+     "E-066",
+     "E-067"
     ],
     "detail": {
      "shape": "SUSTAINED",
@@ -10973,10 +10897,10 @@
      "RECURRENCE_QUOTES_MIN": 2
     },
     "ledgerRefs": [
-     "E-120",
      "E-121",
      "E-122",
-     "E-123"
+     "E-123",
+     "E-124"
     ],
     "detail": {
      "rows": [],
@@ -11011,7 +10935,6 @@
      "RECALL_ALIGNED_DAYS": 45
     },
     "ledgerRefs": [
-     "E-124",
      "E-125",
      "E-126",
      "E-127",
@@ -11022,7 +10945,8 @@
      "E-132",
      "E-133",
      "E-134",
-     "E-135"
+     "E-135",
+     "E-136"
     ],
     "detail": {
      "shape": "SUSTAINED",
@@ -11454,10 +11378,10 @@
      "RECURRENCE_QUOTES_MIN": 2
     },
     "ledgerRefs": [
-     "E-142",
      "E-143",
      "E-144",
-     "E-145"
+     "E-145",
+     "E-146"
     ],
     "detail": {
      "rows": [],
@@ -11492,7 +11416,6 @@
      "RECALL_ALIGNED_DAYS": 45
     },
     "ledgerRefs": [
-     "E-146",
      "E-147",
      "E-148",
      "E-149",
@@ -11503,7 +11426,8 @@
      "E-154",
      "E-155",
      "E-156",
-     "E-157"
+     "E-157",
+     "E-158"
     ],
     "detail": {
      "shape": "SUSTAINED",
@@ -14887,8 +14811,27 @@
    },
    {
     "kind": "quote",
+    "label": "Owner's words (verified quote), ODI 11756620",
+    "value": "These symptoms began only after the recall service was completed.",
+    "sources": [
+     {
+      "type": "odi",
+      "id": "11756620"
+     }
+    ],
+    "producedBy": "reader+gate.G3",
+    "check": "B",
+    "vehicle": {
+     "make": "HONDA",
+     "model": "CR-V",
+     "modelYear": 2018
+    },
+    "id": "E-042"
+   },
+   {
+    "kind": "quote",
     "label": "Owner's words (verified quote), ODI 11753887",
-    "value": "after a few days the same message returned, so they think it's the injectors",
+    "value": "But after a few days the same message returned, so they think it's the injectors.",
     "sources": [
      {
       "type": "odi",
@@ -14902,7 +14845,7 @@
      "model": "CR-V",
      "modelYear": 2018
     },
-    "id": "E-042"
+    "id": "E-043"
    },
    {
     "kind": "quote",
@@ -14921,7 +14864,7 @@
      "model": "CR-V",
      "modelYear": 2018
     },
-    "id": "E-043"
+    "id": "E-044"
    },
    {
     "kind": "quote",
@@ -14940,7 +14883,7 @@
      "model": "CR-V",
      "modelYear": 2018
     },
-    "id": "E-044"
+    "id": "E-045"
    },
    {
     "producedBy": "defectMath.scope",
@@ -14954,7 +14897,7 @@
     "label": "Vehicles examined for recall coverage, 2018 Honda CR-V (round 1, base vehicle only)",
     "value": 1,
     "sources": [],
-    "id": "E-045"
+    "id": "E-046"
    },
    {
     "producedBy": "defectMath.scope",
@@ -14968,7 +14911,7 @@
     "label": "Examined vehicles with a recall for this component, 2018 Honda CR-V (round 1, base vehicle only)",
     "value": 0,
     "sources": [],
-    "id": "E-046"
+    "id": "E-047"
    },
    {
     "producedBy": "defectMath.scope",
@@ -14982,7 +14925,7 @@
     "label": "Examined vehicles outside recall coverage, 2018 Honda CR-V (round 1, base vehicle only)",
     "value": 0,
     "sources": [],
-    "id": "E-047"
+    "id": "E-048"
    },
    {
     "producedBy": "defectMath.scope",
@@ -15197,7 +15140,7 @@
       "id": "11140103"
      }
     ],
-    "id": "E-048"
+    "id": "E-049"
    },
    {
     "producedBy": "defectMath.scope",
@@ -15211,7 +15154,7 @@
     "label": "Threshold SCOPE_MIN_COMPLAINTS",
     "value": 10,
     "sources": [],
-    "id": "E-049"
+    "id": "E-050"
    },
    {
     "producedBy": "defectMath.scope",
@@ -15225,7 +15168,7 @@
     "label": "Threshold SCOPE_NO_RECALL_MIN",
     "value": 50,
     "sources": [],
-    "id": "E-050"
+    "id": "E-051"
    },
    {
     "producedBy": "defectMath.postRemedy",
@@ -15239,7 +15182,7 @@
     "label": "Recalls for this component, 2018 Honda CR-V (round 1, base vehicle only)",
     "value": 0,
     "sources": [],
-    "id": "E-051"
+    "id": "E-052"
    },
    {
     "producedBy": "defectMath.postRemedy",
@@ -15253,7 +15196,7 @@
     "label": "Threshold REMEDY_LAG_DAYS",
     "value": 60,
     "sources": [],
-    "id": "E-052"
+    "id": "E-053"
    },
    {
     "producedBy": "defectMath.postRemedy",
@@ -15267,7 +15210,7 @@
     "label": "Threshold POST_REMEDY_MIN",
     "value": 10,
     "sources": [],
-    "id": "E-053"
+    "id": "E-054"
    },
    {
     "producedBy": "defectMath.postRemedy",
@@ -15281,7 +15224,7 @@
     "label": "Threshold RECURRENCE_QUOTES_MIN",
     "value": 2,
     "sources": [],
-    "id": "E-054"
+    "id": "E-055"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -15295,7 +15238,7 @@
     "label": "Complaints with a filing date, 2018 Honda CR-V (round 1, base vehicle only)",
     "value": 545,
     "sources": [],
-    "id": "E-055"
+    "id": "E-056"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -15309,7 +15252,7 @@
     "label": "Months with at least one complaint, 2018 Honda CR-V (round 1, base vehicle only)",
     "value": 97,
     "sources": [],
-    "id": "E-056"
+    "id": "E-057"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -15323,7 +15266,7 @@
     "label": "Calendar quarters with at least one complaint, 2018 Honda CR-V (round 1, base vehicle only)",
     "value": 36,
     "sources": [],
-    "id": "E-057"
+    "id": "E-058"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -15538,7 +15481,7 @@
       "id": "11143081"
      }
     ],
-    "id": "E-058"
+    "id": "E-059"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -15552,7 +15495,7 @@
     "label": "Threshold SPIKE_WINDOW_DAYS",
     "value": 42,
     "sources": [],
-    "id": "E-059"
+    "id": "E-060"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -15566,7 +15509,7 @@
     "label": "Threshold SPIKE_SHARE",
     "value": 0.5,
     "sources": [],
-    "id": "E-060"
+    "id": "E-061"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -15580,7 +15523,7 @@
     "label": "Threshold SPIKE_MAX_ACTIVE_MONTHS",
     "value": 4,
     "sources": [],
-    "id": "E-061"
+    "id": "E-062"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -15594,7 +15537,7 @@
     "label": "Threshold SUSTAINED_MIN_ACTIVE_MONTHS",
     "value": 6,
     "sources": [],
-    "id": "E-062"
+    "id": "E-063"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -15608,7 +15551,7 @@
     "label": "Threshold SUSTAINED_MIN_QUARTERS",
     "value": 3,
     "sources": [],
-    "id": "E-063"
+    "id": "E-064"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -15622,7 +15565,7 @@
     "label": "Threshold SUSTAINED_MIN_COMPLAINTS",
     "value": 15,
     "sources": [],
-    "id": "E-064"
+    "id": "E-065"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -15636,7 +15579,7 @@
     "label": "Threshold RECALL_ALIGNED_DAYS",
     "value": 45,
     "sources": [],
-    "id": "E-065"
+    "id": "E-066"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -15650,7 +15593,7 @@
     "label": "Start of the busiest 6-week window, 2018 Honda CR-V (round 1, base vehicle only)",
     "value": "2018-10-10",
     "sources": [],
-    "id": "E-066"
+    "id": "E-067"
    },
    {
     "producedBy": "defectMath.scope",
@@ -15664,7 +15607,7 @@
     "label": "Vehicles examined for recall coverage, 2017 Honda CR-V",
     "value": 2,
     "sources": [],
-    "id": "E-067"
+    "id": "E-068"
    },
    {
     "producedBy": "defectMath.scope",
@@ -15678,7 +15621,7 @@
     "label": "Examined vehicles with a recall for this component, 2017 Honda CR-V",
     "value": 0,
     "sources": [],
-    "id": "E-068"
+    "id": "E-069"
    },
    {
     "producedBy": "defectMath.scope",
@@ -15692,7 +15635,7 @@
     "label": "Examined vehicles outside recall coverage, 2017 Honda CR-V",
     "value": 0,
     "sources": [],
-    "id": "E-069"
+    "id": "E-070"
    },
    {
     "producedBy": "defectMath.scope",
@@ -15907,7 +15850,7 @@
       "id": "11118884"
      }
     ],
-    "id": "E-070"
+    "id": "E-071"
    },
    {
     "producedBy": "defectMath.scope",
@@ -15921,7 +15864,7 @@
     "label": "Threshold SCOPE_MIN_COMPLAINTS",
     "value": 10,
     "sources": [],
-    "id": "E-071"
+    "id": "E-072"
    },
    {
     "producedBy": "defectMath.scope",
@@ -15935,7 +15878,7 @@
     "label": "Threshold SCOPE_NO_RECALL_MIN",
     "value": 50,
     "sources": [],
-    "id": "E-072"
+    "id": "E-073"
    },
    {
     "producedBy": "defectMath.postRemedy",
@@ -15949,7 +15892,7 @@
     "label": "Recalls for this component, 2017 Honda CR-V",
     "value": 0,
     "sources": [],
-    "id": "E-073"
+    "id": "E-074"
    },
    {
     "producedBy": "defectMath.postRemedy",
@@ -15963,7 +15906,7 @@
     "label": "Threshold REMEDY_LAG_DAYS",
     "value": 60,
     "sources": [],
-    "id": "E-074"
+    "id": "E-075"
    },
    {
     "producedBy": "defectMath.postRemedy",
@@ -15977,7 +15920,7 @@
     "label": "Threshold POST_REMEDY_MIN",
     "value": 10,
     "sources": [],
-    "id": "E-075"
+    "id": "E-076"
    },
    {
     "producedBy": "defectMath.postRemedy",
@@ -15991,7 +15934,7 @@
     "label": "Threshold RECURRENCE_QUOTES_MIN",
     "value": 2,
     "sources": [],
-    "id": "E-076"
+    "id": "E-077"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -16005,7 +15948,7 @@
     "label": "Complaints with a filing date, 2017 Honda CR-V",
     "value": 543,
     "sources": [],
-    "id": "E-077"
+    "id": "E-078"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -16019,7 +15962,7 @@
     "label": "Months with at least one complaint, 2017 Honda CR-V",
     "value": 100,
     "sources": [],
-    "id": "E-078"
+    "id": "E-079"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -16033,7 +15976,7 @@
     "label": "Calendar quarters with at least one complaint, 2017 Honda CR-V",
     "value": 39,
     "sources": [],
-    "id": "E-079"
+    "id": "E-080"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -16248,7 +16191,7 @@
       "id": "11140808"
      }
     ],
-    "id": "E-080"
+    "id": "E-081"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -16262,7 +16205,7 @@
     "label": "Threshold SPIKE_WINDOW_DAYS",
     "value": 42,
     "sources": [],
-    "id": "E-081"
+    "id": "E-082"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -16276,7 +16219,7 @@
     "label": "Threshold SPIKE_SHARE",
     "value": 0.5,
     "sources": [],
-    "id": "E-082"
+    "id": "E-083"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -16290,7 +16233,7 @@
     "label": "Threshold SPIKE_MAX_ACTIVE_MONTHS",
     "value": 4,
     "sources": [],
-    "id": "E-083"
+    "id": "E-084"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -16304,7 +16247,7 @@
     "label": "Threshold SUSTAINED_MIN_ACTIVE_MONTHS",
     "value": 6,
     "sources": [],
-    "id": "E-084"
+    "id": "E-085"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -16318,7 +16261,7 @@
     "label": "Threshold SUSTAINED_MIN_QUARTERS",
     "value": 3,
     "sources": [],
-    "id": "E-085"
+    "id": "E-086"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -16332,7 +16275,7 @@
     "label": "Threshold SUSTAINED_MIN_COMPLAINTS",
     "value": 15,
     "sources": [],
-    "id": "E-086"
+    "id": "E-087"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -16346,7 +16289,7 @@
     "label": "Threshold RECALL_ALIGNED_DAYS",
     "value": 45,
     "sources": [],
-    "id": "E-087"
+    "id": "E-088"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -16360,7 +16303,7 @@
     "label": "Start of the busiest 6-week window, 2017 Honda CR-V",
     "value": "2018-10-05",
     "sources": [],
-    "id": "E-088"
+    "id": "E-089"
    },
    {
     "producedBy": "defectMath.scope",
@@ -16374,7 +16317,7 @@
     "label": "Vehicles examined for recall coverage, 2019 Honda CR-V",
     "value": 2,
     "sources": [],
-    "id": "E-089"
+    "id": "E-090"
    },
    {
     "producedBy": "defectMath.scope",
@@ -16388,7 +16331,7 @@
     "label": "Examined vehicles with a recall for this component, 2019 Honda CR-V",
     "value": 0,
     "sources": [],
-    "id": "E-090"
+    "id": "E-091"
    },
    {
     "producedBy": "defectMath.scope",
@@ -16402,7 +16345,7 @@
     "label": "Examined vehicles outside recall coverage, 2019 Honda CR-V",
     "value": 0,
     "sources": [],
-    "id": "E-091"
+    "id": "E-092"
    },
    {
     "producedBy": "defectMath.scope",
@@ -16617,7 +16560,7 @@
       "id": "11467426"
      }
     ],
-    "id": "E-092"
+    "id": "E-093"
    },
    {
     "producedBy": "defectMath.scope",
@@ -16631,7 +16574,7 @@
     "label": "Threshold SCOPE_MIN_COMPLAINTS",
     "value": 10,
     "sources": [],
-    "id": "E-093"
+    "id": "E-094"
    },
    {
     "producedBy": "defectMath.scope",
@@ -16645,7 +16588,7 @@
     "label": "Threshold SCOPE_NO_RECALL_MIN",
     "value": 50,
     "sources": [],
-    "id": "E-094"
+    "id": "E-095"
    },
    {
     "producedBy": "defectMath.postRemedy",
@@ -16659,7 +16602,7 @@
     "label": "Recalls for this component, 2019 Honda CR-V",
     "value": 0,
     "sources": [],
-    "id": "E-095"
+    "id": "E-096"
    },
    {
     "producedBy": "defectMath.postRemedy",
@@ -16673,7 +16616,7 @@
     "label": "Threshold REMEDY_LAG_DAYS",
     "value": 60,
     "sources": [],
-    "id": "E-096"
+    "id": "E-097"
    },
    {
     "producedBy": "defectMath.postRemedy",
@@ -16687,7 +16630,7 @@
     "label": "Threshold POST_REMEDY_MIN",
     "value": 10,
     "sources": [],
-    "id": "E-097"
+    "id": "E-098"
    },
    {
     "producedBy": "defectMath.postRemedy",
@@ -16701,7 +16644,7 @@
     "label": "Threshold RECURRENCE_QUOTES_MIN",
     "value": 2,
     "sources": [],
-    "id": "E-098"
+    "id": "E-099"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -16715,7 +16658,7 @@
     "label": "Complaints with a filing date, 2019 Honda CR-V",
     "value": 116,
     "sources": [],
-    "id": "E-099"
+    "id": "E-100"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -16729,7 +16672,7 @@
     "label": "Months with at least one complaint, 2019 Honda CR-V",
     "value": 62,
     "sources": [],
-    "id": "E-100"
+    "id": "E-101"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -16743,7 +16686,7 @@
     "label": "Calendar quarters with at least one complaint, 2019 Honda CR-V",
     "value": 28,
     "sources": [],
-    "id": "E-101"
+    "id": "E-102"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -16794,7 +16737,7 @@
       "id": "11312090"
      }
     ],
-    "id": "E-102"
+    "id": "E-103"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -16808,7 +16751,7 @@
     "label": "Threshold SPIKE_WINDOW_DAYS",
     "value": 42,
     "sources": [],
-    "id": "E-103"
+    "id": "E-104"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -16822,7 +16765,7 @@
     "label": "Threshold SPIKE_SHARE",
     "value": 0.5,
     "sources": [],
-    "id": "E-104"
+    "id": "E-105"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -16836,7 +16779,7 @@
     "label": "Threshold SPIKE_MAX_ACTIVE_MONTHS",
     "value": 4,
     "sources": [],
-    "id": "E-105"
+    "id": "E-106"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -16850,7 +16793,7 @@
     "label": "Threshold SUSTAINED_MIN_ACTIVE_MONTHS",
     "value": 6,
     "sources": [],
-    "id": "E-106"
+    "id": "E-107"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -16864,7 +16807,7 @@
     "label": "Threshold SUSTAINED_MIN_QUARTERS",
     "value": 3,
     "sources": [],
-    "id": "E-107"
+    "id": "E-108"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -16878,7 +16821,7 @@
     "label": "Threshold SUSTAINED_MIN_COMPLAINTS",
     "value": 15,
     "sources": [],
-    "id": "E-108"
+    "id": "E-109"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -16892,7 +16835,7 @@
     "label": "Threshold RECALL_ALIGNED_DAYS",
     "value": 45,
     "sources": [],
-    "id": "E-109"
+    "id": "E-110"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -16906,12 +16849,12 @@
     "label": "Start of the busiest 6-week window, 2019 Honda CR-V",
     "value": "2020-01-19",
     "sources": [],
-    "id": "E-110"
+    "id": "E-111"
    },
    {
     "kind": "quote",
     "label": "Owner's words (verified quote), ODI 11767823",
-    "value": "every single dashboard warning light would come on. I’ve had my turbocharger assembly replaced twice.",
+    "value": "Took to the shop and they did some repair work. Then on August 18 while driving, I have been getting stuttering and jerking motion",
     "sources": [
      {
       "type": "odi",
@@ -16925,7 +16868,7 @@
      "model": "CR-V",
      "modelYear": 2017
     },
-    "id": "E-111"
+    "id": "E-112"
    },
    {
     "kind": "quote",
@@ -16944,12 +16887,12 @@
      "model": "CR-V",
      "modelYear": 2017
     },
-    "id": "E-112"
+    "id": "E-113"
    },
    {
     "kind": "quote",
     "label": "Owner's words (verified quote), ODI 11763130",
-    "value": "after receiving the car back over a month and a half later the car had safety issues stopping and",
+    "value": "the car had safety issues stopping and",
     "sources": [
      {
       "type": "odi",
@@ -16963,7 +16906,7 @@
      "model": "CR-V",
      "modelYear": 2017
     },
-    "id": "E-113"
+    "id": "E-114"
    },
    {
     "producedBy": "defectMath.scope",
@@ -16977,7 +16920,7 @@
     "label": "Vehicles examined for recall coverage, 2017 Honda CR-V",
     "value": 2,
     "sources": [],
-    "id": "E-114"
+    "id": "E-115"
    },
    {
     "producedBy": "defectMath.scope",
@@ -16991,7 +16934,7 @@
     "label": "Examined vehicles with a recall for this component, 2017 Honda CR-V",
     "value": 0,
     "sources": [],
-    "id": "E-115"
+    "id": "E-116"
    },
    {
     "producedBy": "defectMath.scope",
@@ -17005,7 +16948,7 @@
     "label": "Examined vehicles outside recall coverage, 2017 Honda CR-V",
     "value": 0,
     "sources": [],
-    "id": "E-116"
+    "id": "E-117"
    },
    {
     "producedBy": "defectMath.scope",
@@ -17220,7 +17163,7 @@
       "id": "11118884"
      }
     ],
-    "id": "E-117"
+    "id": "E-118"
    },
    {
     "producedBy": "defectMath.scope",
@@ -17234,7 +17177,7 @@
     "label": "Threshold SCOPE_MIN_COMPLAINTS",
     "value": 10,
     "sources": [],
-    "id": "E-118"
+    "id": "E-119"
    },
    {
     "producedBy": "defectMath.scope",
@@ -17248,7 +17191,7 @@
     "label": "Threshold SCOPE_NO_RECALL_MIN",
     "value": 50,
     "sources": [],
-    "id": "E-119"
+    "id": "E-120"
    },
    {
     "producedBy": "defectMath.postRemedy",
@@ -17262,7 +17205,7 @@
     "label": "Recalls for this component, 2017 Honda CR-V",
     "value": 0,
     "sources": [],
-    "id": "E-120"
+    "id": "E-121"
    },
    {
     "producedBy": "defectMath.postRemedy",
@@ -17276,7 +17219,7 @@
     "label": "Threshold REMEDY_LAG_DAYS",
     "value": 60,
     "sources": [],
-    "id": "E-121"
+    "id": "E-122"
    },
    {
     "producedBy": "defectMath.postRemedy",
@@ -17290,7 +17233,7 @@
     "label": "Threshold POST_REMEDY_MIN",
     "value": 10,
     "sources": [],
-    "id": "E-122"
+    "id": "E-123"
    },
    {
     "producedBy": "defectMath.postRemedy",
@@ -17304,7 +17247,7 @@
     "label": "Threshold RECURRENCE_QUOTES_MIN",
     "value": 2,
     "sources": [],
-    "id": "E-123"
+    "id": "E-124"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -17318,7 +17261,7 @@
     "label": "Complaints with a filing date, 2017 Honda CR-V",
     "value": 543,
     "sources": [],
-    "id": "E-124"
+    "id": "E-125"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -17332,7 +17275,7 @@
     "label": "Months with at least one complaint, 2017 Honda CR-V",
     "value": 100,
     "sources": [],
-    "id": "E-125"
+    "id": "E-126"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -17346,7 +17289,7 @@
     "label": "Calendar quarters with at least one complaint, 2017 Honda CR-V",
     "value": 39,
     "sources": [],
-    "id": "E-126"
+    "id": "E-127"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -17561,7 +17504,7 @@
       "id": "11140808"
      }
     ],
-    "id": "E-127"
+    "id": "E-128"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -17575,7 +17518,7 @@
     "label": "Threshold SPIKE_WINDOW_DAYS",
     "value": 42,
     "sources": [],
-    "id": "E-128"
+    "id": "E-129"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -17589,7 +17532,7 @@
     "label": "Threshold SPIKE_SHARE",
     "value": 0.5,
     "sources": [],
-    "id": "E-129"
+    "id": "E-130"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -17603,7 +17546,7 @@
     "label": "Threshold SPIKE_MAX_ACTIVE_MONTHS",
     "value": 4,
     "sources": [],
-    "id": "E-130"
+    "id": "E-131"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -17617,7 +17560,7 @@
     "label": "Threshold SUSTAINED_MIN_ACTIVE_MONTHS",
     "value": 6,
     "sources": [],
-    "id": "E-131"
+    "id": "E-132"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -17631,7 +17574,7 @@
     "label": "Threshold SUSTAINED_MIN_QUARTERS",
     "value": 3,
     "sources": [],
-    "id": "E-132"
+    "id": "E-133"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -17645,7 +17588,7 @@
     "label": "Threshold SUSTAINED_MIN_COMPLAINTS",
     "value": 15,
     "sources": [],
-    "id": "E-133"
+    "id": "E-134"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -17659,7 +17602,7 @@
     "label": "Threshold RECALL_ALIGNED_DAYS",
     "value": 45,
     "sources": [],
-    "id": "E-134"
+    "id": "E-135"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -17673,7 +17616,7 @@
     "label": "Start of the busiest 6-week window, 2017 Honda CR-V",
     "value": "2018-10-05",
     "sources": [],
-    "id": "E-135"
+    "id": "E-136"
    },
    {
     "producedBy": "defectMath.scope",
@@ -17687,7 +17630,7 @@
     "label": "Vehicles examined for recall coverage, 2019 Honda CR-V",
     "value": 2,
     "sources": [],
-    "id": "E-136"
+    "id": "E-137"
    },
    {
     "producedBy": "defectMath.scope",
@@ -17701,7 +17644,7 @@
     "label": "Examined vehicles with a recall for this component, 2019 Honda CR-V",
     "value": 0,
     "sources": [],
-    "id": "E-137"
+    "id": "E-138"
    },
    {
     "producedBy": "defectMath.scope",
@@ -17715,7 +17658,7 @@
     "label": "Examined vehicles outside recall coverage, 2019 Honda CR-V",
     "value": 0,
     "sources": [],
-    "id": "E-138"
+    "id": "E-139"
    },
    {
     "producedBy": "defectMath.scope",
@@ -17930,7 +17873,7 @@
       "id": "11467426"
      }
     ],
-    "id": "E-139"
+    "id": "E-140"
    },
    {
     "producedBy": "defectMath.scope",
@@ -17944,7 +17887,7 @@
     "label": "Threshold SCOPE_MIN_COMPLAINTS",
     "value": 10,
     "sources": [],
-    "id": "E-140"
+    "id": "E-141"
    },
    {
     "producedBy": "defectMath.scope",
@@ -17958,7 +17901,7 @@
     "label": "Threshold SCOPE_NO_RECALL_MIN",
     "value": 50,
     "sources": [],
-    "id": "E-141"
+    "id": "E-142"
    },
    {
     "producedBy": "defectMath.postRemedy",
@@ -17972,7 +17915,7 @@
     "label": "Recalls for this component, 2019 Honda CR-V",
     "value": 0,
     "sources": [],
-    "id": "E-142"
+    "id": "E-143"
    },
    {
     "producedBy": "defectMath.postRemedy",
@@ -17986,7 +17929,7 @@
     "label": "Threshold REMEDY_LAG_DAYS",
     "value": 60,
     "sources": [],
-    "id": "E-143"
+    "id": "E-144"
    },
    {
     "producedBy": "defectMath.postRemedy",
@@ -18000,7 +17943,7 @@
     "label": "Threshold POST_REMEDY_MIN",
     "value": 10,
     "sources": [],
-    "id": "E-144"
+    "id": "E-145"
    },
    {
     "producedBy": "defectMath.postRemedy",
@@ -18014,7 +17957,7 @@
     "label": "Threshold RECURRENCE_QUOTES_MIN",
     "value": 2,
     "sources": [],
-    "id": "E-145"
+    "id": "E-146"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -18028,7 +17971,7 @@
     "label": "Complaints with a filing date, 2019 Honda CR-V",
     "value": 116,
     "sources": [],
-    "id": "E-146"
+    "id": "E-147"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -18042,7 +17985,7 @@
     "label": "Months with at least one complaint, 2019 Honda CR-V",
     "value": 62,
     "sources": [],
-    "id": "E-147"
+    "id": "E-148"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -18056,7 +17999,7 @@
     "label": "Calendar quarters with at least one complaint, 2019 Honda CR-V",
     "value": 28,
     "sources": [],
-    "id": "E-148"
+    "id": "E-149"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -18107,7 +18050,7 @@
       "id": "11312090"
      }
     ],
-    "id": "E-149"
+    "id": "E-150"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -18121,7 +18064,7 @@
     "label": "Threshold SPIKE_WINDOW_DAYS",
     "value": 42,
     "sources": [],
-    "id": "E-150"
+    "id": "E-151"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -18135,7 +18078,7 @@
     "label": "Threshold SPIKE_SHARE",
     "value": 0.5,
     "sources": [],
-    "id": "E-151"
+    "id": "E-152"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -18149,7 +18092,7 @@
     "label": "Threshold SPIKE_MAX_ACTIVE_MONTHS",
     "value": 4,
     "sources": [],
-    "id": "E-152"
+    "id": "E-153"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -18163,7 +18106,7 @@
     "label": "Threshold SUSTAINED_MIN_ACTIVE_MONTHS",
     "value": 6,
     "sources": [],
-    "id": "E-153"
+    "id": "E-154"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -18177,7 +18120,7 @@
     "label": "Threshold SUSTAINED_MIN_QUARTERS",
     "value": 3,
     "sources": [],
-    "id": "E-154"
+    "id": "E-155"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -18191,7 +18134,7 @@
     "label": "Threshold SUSTAINED_MIN_COMPLAINTS",
     "value": 15,
     "sources": [],
-    "id": "E-155"
+    "id": "E-156"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -18205,7 +18148,7 @@
     "label": "Threshold RECALL_ALIGNED_DAYS",
     "value": 45,
     "sources": [],
-    "id": "E-156"
+    "id": "E-157"
    },
    {
     "producedBy": "defectMath.signalShape",
@@ -18219,7 +18162,7 @@
     "label": "Start of the busiest 6-week window, 2019 Honda CR-V",
     "value": "2020-01-19",
     "sources": [],
-    "id": "E-157"
+    "id": "E-158"
    },
    {
     "producedBy": "defectMath.scope",
@@ -18233,7 +18176,7 @@
     "label": "Vehicles examined for recall coverage, 2018 Honda CR-V",
     "value": 3,
     "sources": [],
-    "id": "E-158"
+    "id": "E-159"
    },
    {
     "producedBy": "defectMath.scope",
@@ -18247,7 +18190,7 @@
     "label": "Examined vehicles with a recall for this component, 2018 Honda CR-V",
     "value": 0,
     "sources": [],
-    "id": "E-159"
+    "id": "E-160"
    },
    {
     "producedBy": "defectMath.scope",
@@ -18261,7 +18204,7 @@
     "label": "Examined vehicles outside recall coverage, 2018 Honda CR-V",
     "value": 0,
     "sources": [],
-    "id": "E-160"
+    "id": "E-161"
    },
    {
     "producedBy": "defectMath.scope",
@@ -18476,7 +18419,7 @@
       "id": "11140103"
      }
     ],
-    "id": "E-161"
+    "id": "E-162"
    },
    {
     "producedBy": "defectMath.scope",
@@ -18490,7 +18433,7 @@
     "label": "Threshold SCOPE_MIN_COMPLAINTS",
     "value": 10,
     "sources": [],
-    "id": "E-162"
+    "id": "E-163"
    },
    {
     "producedBy": "defectMath.scope",
@@ -18504,89 +18447,84 @@
     "label": "Threshold SCOPE_NO_RECALL_MIN",
     "value": 50,
     "sources": [],
-    "id": "E-163"
+    "id": "E-164"
    }
   ],
   "brief": {
    "claims": [
     {
-     "id": "R2",
-     "text": "Recall-coverage scope differs by round: round 1 examined 1 base 2018 vehicle and a later round examined 3. Both found 0 with a recall for this component, with 545 complaints outside coverage. Component boundaries are uncertain.",
+     "id": "R1",
+     "text": "No recall tagged to the ENGINE component was found for the 2018 CR-V: 0 engine recalls, with 545 engine-tagged complaints outside any engine-recall coverage. Recalls filed under other components (e.g. fuel) were not checked here.",
      "ledgerRefs": [
-      "E-045",
-      "E-046",
-      "E-158",
-      "E-159",
-      "E-161"
+      "E-003",
+      "E-004",
+      "E-162",
+      "E-160"
      ],
      "check": "A"
     },
     {
      "id": "R3",
-     "text": "Adjacent years show the same pattern: 543 engine complaints for 2017 and 116 for 2019, with 0 recalls for this component in each. Raw counts have no sales or fleet denominator, so they cannot be compared across years.",
+     "text": "Negative result: 0 engine-tagged recalls exist for the 2018, 2017 or 2019 CR-V, so there is no engine-recall remedy against which to test recurrence or post-remedy complaints. Recalls under other components were not examined.",
      "ledgerRefs": [
-      "E-117",
-      "E-120",
-      "E-139",
-      "E-142"
-     ],
-     "check": "A"
-    },
-    {
-     "id": "R4",
-     "text": "Check B negative result: 0 recalls for this component for the 2018, 2017 and 2019 CR-V, so there is no remedy to test for post-remedy recurrence. Check B did not flag.",
-     "ledgerRefs": [
-      "E-051",
-      "E-073",
-      "E-095"
+      "E-052",
+      "E-074",
+      "E-096"
      ],
      "check": "B"
     },
     {
-     "id": "R6",
-     "text": "2017 CR-V is also spread over time: 543 dated complaints over 100 active months and 39 quarters. Busiest 6-week window had 115, starting 2018-10-05, near the 2018 model's peak start. Reason for the overlap is untested.",
+     "id": "R5",
+     "text": "The busiest 6-week window holds 94 of the 2018 CR-V's complaints, starting 2018-10-10, and 115 of the 2017 CR-V's, starting 2018-10-05. The two windows nearly coincide; what drove them was not tested against any recall, TSB or publicity date.",
      "ledgerRefs": [
-      "E-124",
-      "E-125",
-      "E-126",
-      "E-127",
-      "E-135"
+      "E-059",
+      "E-067",
+      "E-081",
+      "E-089"
      ],
      "check": "C"
     },
     {
-     "id": "R7",
-     "text": "2019 CR-V: 116 dated complaints over 62 active months and 28 quarters; busiest 6-week window had 9, starting 2020-01-19. Lower counts may reflect fewer vehicles or less time; no denominator is available.",
+     "id": "R6",
+     "text": "2017 CR-V engine-tagged complaints also span time: 543 dated complaints over 100 active months and 39 quarters. The 2019 CR-V shows 116 over 62 months and 28 quarters, with a busiest 6-week window of only 9.",
      "ledgerRefs": [
-      "E-146",
+      "E-125",
+      "E-126",
+      "E-127",
+      "E-128",
       "E-147",
       "E-148",
       "E-149",
-      "E-157"
+      "E-150"
      ],
      "check": "C"
     }
    ],
    "droppedClaims": [
     {
-     "text": "Severity in 2018 CR-V engine complaints: 5 mention a crash, 1 a fire, 4 injuries, 0 deaths. Counts are small, but a sustained no-recall pattern warrants engineering review; no cause is established.",
-     "gate": "G4_WORDING",
-     "reason": "banned wording (causal)"
+     "text": "The 2018 busiest 6-week window, starting 2018-10-10, holds 94 of the 545 complaints. The 2017 model year peaks at 115 in a window starting 2018-10-05, so both years peak at about the same time.",
+     "gate": "G2_NUMBERS",
+     "reason": "numbers not in cited evidence: 545"
     },
     {
-     "text": "2018 Honda CR-V: 545 complaints carry the engine tag, with 0 engine recalls on file. The tag may group different failure modes, so this does not show one defect. Recall coverage was checked at the component level only.",
+     "text": "Among the 545 engine complaints on the 2018 CR-V, 5 mention a crash, 1 a fire and 4 report injuries; 0 deaths are reported. These are unverified owner reports.",
      "gate": "G1_REFS",
      "reason": "claims check A but cites no entry produced by that check"
     },
     {
-     "text": "2018 CR-V complaints are spread over time: 545 dated complaints across 97 active months and 36 quarters. The busiest 6-week window held 94, starting 2018-10-10. This is a timing pattern only; no cause was tested.",
+     "text": "A sustained engine complaint pattern with no recall across three model years warrants engineering review. The reports do not establish a defect or its cause.",
      "gate": "G4_WORDING",
      "reason": "banned wording (causal)"
     },
     {
-     "text": "Severity in 2018 engine-tagged complaints is limited: 5 mention a crash, 1 a fire, 4 injuries and 0 deaths, out of 545.",
-     "gate": "G1_REFS",
-     "reason": "claims check A but cites no entry produced by that check"
+     "text": "Same raw-count pattern on neighbouring years: 543 engine-tagged complaints on the 2017 CR-V and 116 on the 2019 CR-V, 0 engine recalls in either. Counts are not rates (no sales data), and shared engine or fuel parts across years is not shown.",
+     "gate": "G4_WORDING",
+     "reason": "banned wording (rates)"
+    },
+    {
+     "text": "2018 CR-V engine-tagged complaints are spread over time, not a one-off spike: 545 dated complaints across 97 active months and 36 calendar quarters. The tag does not identify a single part or cause.",
+     "gate": "G4_WORDING",
+     "reason": "banned wording (causal)"
     }
    ],
    "revised": true
@@ -18595,30 +18533,32 @@
    "objections": [
     {
      "id": "O1",
-     "severity": "high",
-     "kind": "symptom_vs_cause",
-     "text": "Cited 2018 quotes describe different failure modes: fuel injectors stuck open, fuel pump replacement, head gasket after a fuel pump recall. 'Engine' tag lumps fuel/electrical complaints, so 545 does not show one engine defect. 'Warrants engineering review' is unsupported.",
+     "severity": "low",
+     "kind": "missing_denominator",
+     "text": "No sales or fleet-size denominator for the 2017, 2018 or 2019 CR-V. Counts of 545, 543 and 116 cannot be turned into a complaint rate, and the 2019 vs 2018 gap may just reflect fewer vehicles sold. 'The same gap' across years is only a raw-count comparison.",
      "targets": [
-      "C1"
+      "C1",
+      "C2",
+      "C6"
+     ],
+     "resolved": false
+    },
+    {
+     "id": "O2",
+     "severity": "medium",
+     "kind": "symptom_vs_cause",
+     "text": "The claims say 'engine complaints' without naming a defect. The sampled owner text points to fuel injectors, a fuel pump and post-recall symptoms, and several are tagged FUEL as well as ENGINE. Grouping by the ENGINE tag does not establish one engine component or one cause.",
+     "targets": [
+      "C1",
+      "C4"
      ],
      "resolved": false
     },
     {
      "id": "O3",
-     "severity": "high",
-     "kind": "unsupported_claim",
-     "text": "C6 cites E-066, the 2018 window start, as support for the 2017 claim. The 2017 start is E-088/E-135. 'Close to the 2018 peak start' (10-05 vs 10-10) suggests a shared reporting event, but no cause is tested. The spike-vs-recall check does not address this.",
-     "targets": [
-      "C6",
-      "C5"
-     ],
-     "resolved": true
-    },
-    {
-     "id": "O5",
      "severity": "medium",
-     "kind": "scope_ambiguity",
-     "text": "Check A scope is inconsistent: ledger says 1 vehicle examined (round 1, base only) vs 3 in the claim. 'No recall covers this component' depends on how the engine group is defined. A fuel pump recall is mentioned in a quote, so the component boundary is uncertain.",
+     "kind": "unsupported_claim",
+     "text": "C1 says no recall covers the engine component. One sampled owner (ODI 11756620) says symptoms began after 'recall repairs', and others mention repeat repairs. The checks only count recalls tagged to the ENGINE group, so a recall under another component (fuel, electrical) could be addressing these symptoms. 'No engine recall' is narrower than 'no recall covers this'.",
      "targets": [
       "C1",
       "C3"
@@ -18626,33 +18566,49 @@
      "resolved": true
     },
     {
-     "id": "O6",
-     "severity": "low",
-     "kind": "missing_denominator",
-     "text": "No sales or fleet-size denominator for any model year. 545, 543 and 116 raw complaints can't be compared as rates; the lower 2019 count may just reflect fewer vehicles or less time. Only 5 crashes, 1 fire, 4 injuries and 0 deaths out of 545.",
+     "id": "O4",
+     "severity": "medium",
+     "kind": "reporting_spike",
+     "text": "The busiest 6-week window holds 94 of 545 complaints for 2018, starting 2018-10-10, and 115 of 543 for 2017, starting 2018-10-05. Both windows fall at about the same time, which suggests a shared trigger such as publicity, a TSB or a recall on another system. The checks say 'sustained' but do not show what drove the cluster. Those windows were not tested against any recall date.",
      "targets": [
-      "C1",
-      "C2",
-      "C7"
+      "C4",
+      "C6"
      ],
      "resolved": true
+    },
+    {
+     "id": "O5",
+     "severity": "low",
+     "kind": "scope_ambiguity",
+     "text": "C2 and C6 treat the 2017 and 2019 CR-V as comparable to the 2018. The ledger does not show that these years share the same engine or fuel-system parts. The CR-V had different engines (1.5T and 2.4L) across these years. The sibling-year equivalence is assumed.",
+     "targets": [
+      "C2",
+      "C6"
+     ],
+     "resolved": false
+    },
+    {
+     "id": "O6",
+     "severity": "low",
+     "kind": "other",
+     "text": "The ledger shows 3 vehicles examined for 2018 (E-159) but 1 in the round-1 entry (E-046). The 2017 and 2019 scope entries are also duplicated (E-068/E-115, E-090/E-137). The check recheck matches, but 'vehicles examined' is not defined, so '3 vehicles' is hard to interpret.",
+     "targets": [
+      "C1"
+     ],
+     "resolved": false
     }
    ],
    "reviewed": true
   },
   "verdict": {
-   "level": "WATCH",
+   "level": "WARRANTS_ENGINEERING_REVIEW",
    "ceiling": "WARRANTS_ENGINEERING_REVIEW",
    "reasons": [
-    "Flagged: A, C",
-    "High-severity Skeptic objection raised"
+    "Flagged: A, C"
    ],
-   "downgradedBy": [
-    "O1",
-    "O3"
-   ]
+   "downgradedBy": []
   },
-  "buyerSummary": "Some public complaints about the engine on the 2018 Honda CR-V show a pattern that falls outside existing recall coverage and has been building steadily over time, but the evidence is uncertain.",
+  "buyerSummary": "Public complaints about the engine on the 2018 Honda CR-V show a pattern that falls outside existing recall coverage and has been building steadily over time. Check whether this vehicle's recalls were completed before buying.",
   "caps": {
    "ROUNDS": {
     "used": 2,
@@ -18671,7 +18627,7 @@
     "limit": 12
    },
    "RUN_TOKENS": {
-    "used": 65342,
+    "used": 66762,
     "limit": 80000
    },
    "NARRATIVES": {
@@ -18679,7 +18635,7 @@
     "limit": 40
    }
   },
-  "costEstimateUsd": 0.1522,
+  "costEstimateUsd": 0.1524,
   "disclaimers": [
    "Source: NHTSA (National Highway Traffic Safety Administration), via api.nhtsa.gov. Data snapshot: 2026-11-28.",
    "Complaints are unverified consumer reports submitted to NHTSA. They have not been confirmed as defects.",

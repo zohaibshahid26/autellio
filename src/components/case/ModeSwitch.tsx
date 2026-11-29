@@ -2,7 +2,10 @@
 
 export type Mode = "replay" | "live";
 
-/** Replay ($0) / Live segmented control (DESIGN §6.2). */
+/**
+ * Recorded / Live segmented control (DESIGN §6.2). Both modes are open to every visitor: no passcode and
+ * no per-visitor quota. The one line under it says what the chosen mode does, in plain words.
+ */
 export function ModeSwitch({
   mode,
   onMode,
@@ -10,11 +13,8 @@ export function ModeSwitch({
   speed,
   onSpeed,
   disabled,
-  rateLimitedMin,
-  passcodeRequired = false,
-  passcode = "",
-  onPasscode,
-  passcodeError = false,
+  busy = false,
+  recordedAvailable = true,
 }: {
   mode: Mode;
   onMode: (m: Mode) => void;
@@ -22,11 +22,10 @@ export function ModeSwitch({
   speed: number;
   onSpeed: (s: number) => void;
   disabled: boolean;
-  rateLimitedMin: number | null;
-  passcodeRequired?: boolean;
-  passcode?: string;
-  onPasscode?: (v: string) => void;
-  passcodeError?: boolean;
+  /** The server had no free live slot at the last attempt. */
+  busy?: boolean;
+  /** False for a car with no recorded run: only Live is offered. */
+  recordedAvailable?: boolean;
 }) {
   const liveOff = liveEnabled === false;
   const seg = (m: Mode, label: string, off: boolean) => (
@@ -44,16 +43,18 @@ export function ModeSwitch({
     </button>
   );
   let helper: string;
-  if (rateLimitedMin !== null) helper = `You've used 3 live runs this hour. Replay is available now, or try live again in ${rateLimitedMin} min.`;
-  else if (liveOff) helper = "Live runs are switched off to protect the shared budget. Replays show the same investigation.";
-  else if (mode === "replay") helper = "Plays a recorded investigation. Costs nothing.";
-  else helper = "Runs the agents now. Uses about $0.20 of the shared budget.";
+  if (!recordedAvailable && liveOff) helper = "Live runs are switched off right now, and this car has no recorded run. Watch one of the recorded cases instead.";
+  else if (!recordedAvailable && !(busy && mode === "live")) helper = "Runs the three agents for real on this car, right now. Takes about a minute.";
+  else if (liveOff) helper = "Live runs are switched off right now. The recorded run shows the same investigation.";
+  else if (busy && mode === "live") helper = "Two live runs are already going. Try again in a moment, or watch the recorded run.";
+  else if (mode === "replay") helper = "Plays a real investigation that was recorded earlier. Instant and free.";
+  else helper = "Runs the three agents for real, right now. Takes about a minute.";
 
   return (
     <div className="flex flex-col items-start gap-1.5">
       <div className="flex flex-wrap items-center gap-3">
-        <div role="radiogroup" aria-label="Investigation mode" className="inline-flex overflow-hidden rounded-[8px] border border-rule bg-sheet">
-          {seg("replay", "Recorded (free)", false)}
+        <div role="radiogroup" aria-label="How to run the investigation" className="inline-flex overflow-hidden rounded-[8px] border border-rule bg-sheet">
+          {seg("replay", "Recorded run", !recordedAvailable)}
           {seg("live", "Live run", liveOff)}
         </div>
         {mode === "replay" ? (
@@ -78,29 +79,9 @@ export function ModeSwitch({
               ))}
             </div>
           </div>
-        ) : passcodeRequired && !liveOff ? (
-          <label className="flex items-center gap-2 text-small text-graphite">
-            Passcode
-            <input
-              type="password"
-              autoComplete="off"
-              value={passcode}
-              onChange={(e) => onPasscode?.(e.target.value)}
-              disabled={disabled}
-              aria-invalid={passcodeError}
-              aria-describedby="passcode-help"
-              className={`hit-control w-44 rounded-[8px] border bg-sheet px-2 py-1 text-ink ${passcodeError ? "border-redpencil" : "border-field"}`}
-            />
-          </label>
         ) : null}
       </div>
-      <p id="passcode-help" className="text-small text-graphite">
-        {mode === "live" && passcodeRequired && !liveOff && rateLimitedMin === null
-          ? passcodeError
-            ? "That passcode didn't match. It's in the submission notes. Replays need no passcode."
-            : "Live runs spend the shared budget, so they need the passcode from the submission notes."
-          : helper}
-      </p>
+      <p className="text-small text-graphite">{helper}</p>
     </div>
   );
 }

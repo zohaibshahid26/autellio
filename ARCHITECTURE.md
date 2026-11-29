@@ -45,10 +45,11 @@ src/
     case/[presetId]/page.tsx         Case workspace (trace + case file); ?mode=replay|live
     check/page.tsx                   Check a car: make/model/year picker over the bundled snapshots
     check/[vehicle]/page.tsx         Free code-only quick check for one car (prerendered per snapshot; no LLM, no network)
+    investigate/[vehicle]/[part]/page.tsx  Live agent investigation of any bundled car and part (prerendered per car × part with complaints; the case workspace, live-only)
     api/investigate/route.ts         POST, live run, SSE        (maxDuration = 120)
     api/replay/[presetId]/route.ts   GET, recorded run, SSE     (maxDuration = 90)
     api/health/route.ts              GET, { liveEnabled, presets[], dataSnapshotDate, version }
-    api/evidence/[presetId]/route.ts GET, one redacted excerpt (≤600 chars, ?odi=) or one recall (?campaign=) from the preset's snapshots; read-only, no LLM
+    api/evidence/[presetId]/route.ts GET, one redacted excerpt (≤600 chars, ?odi=) or one recall (?campaign=) from the snapshots of a case (lowercase id) or a bundled car (snapshot key); read-only, no LLM
   components/                        UI only (built via the frontend-design skill; see DESIGN.md)
   lib/
     config.ts                        Caps, thresholds, flags, model ids, price table. Single source.
@@ -90,7 +91,7 @@ src/
     client/runView.ts                Pure event reducer: AutellioEvent stream → routing-sheet and case-file view state; key moments and agent conversation
     client/plainAnswers.ts           Plain-language answers, doubt wording, glossary, owner-chart data (pure, code-only)
     client/quickCheck.ts             Code-only checks for every part of one car, for /check (pure)
-    ratelimit.ts                     Per-IP sliding window + per-instance concurrency
+    ratelimit.ts                     Replay sliding window per IP + live concurrency per instance
 data/
   presets.json                       Shipped preset cases (id, vehicle, focusComponent, menu scope)
   siblings.json                      Curated platform siblings (hand-verified)
@@ -129,7 +130,7 @@ No agent framework, because the loop is small and has to stay fully visible.
 | # | State | Actor | Output | Cap/guard |
 |---|---|---|---|---|
 | S0 | `VALIDATE` | code | Normalized input or 400 | Input rules (SPEC §7.1) |
-| S1 | `GATE_LIVE` | code | Continue, 503 `LIVE_DISABLED`, or 429 `RATE_LIMITED` | `AUTELLIO_LIVE_ENABLED`, `ratelimit.ts` |
+| S1 | `GATE_LIVE` | code | Continue, 503 `LIVE_DISABLED`, or 429 `RATE_LIMITED` (no free live slot) | `AUTELLIO_LIVE_ENABLED`, `ratelimit.ts` |
 | S2 | `LOAD_BASE` | code | CleanComplaint[] / CleanRecall[] for base vehicle | Snapshot first; live fetch timeout 8 s |
 | S3 | `OVERVIEW` | code | Group counts, incidents, recall list → ledger | — |
 | S4 | `PLAN` | Investigator | `submit_plan` (focus group, ≤3 hypotheses, sampling strategy) | LLM call #1 |
@@ -297,7 +298,8 @@ interface Objection {
 
 ### `getVehicleData(vehicle, opts)` resolution order
 1. **Snapshot:** use `data/snapshots/{MAKE}_{MODEL}_{YEAR}.json` if it exists. This is always the path for presets and their menu vehicles.
-2. **Live fetch** (custom vehicles only, stretch flag `AUTELLIO_CUSTOM_VEHICLES`):
+   Any bundled car can be investigated live (`POST /api/investigate` with make, model, year and focus component): its snapshot is the data, exactly as for presets.
+2. **Live fetch** (cars without a snapshot only, stretch flag `AUTELLIO_CUSTOM_VEHICLES`):
    - Fetch the complaints and recalls endpoints with `AbortSignal.timeout(8000)`.
    - Retry at most 2 times with jittered backoff (500 ms, 1500 ms).
    - Results are redacted and normalized in memory, then kept in a per-instance LRU cache (50 entries, 6 h TTL).
@@ -319,8 +321,7 @@ interface Objection {
 |---|---|---|---|
 | Invalid input | S0 | 400 JSON `{code:'BAD_INPUT', field}` | Inline form error |
 | Kill switch on | S1 | 503 JSON `{code:'LIVE_DISABLED', replayUrl}` | Live button disabled (from `/api/health`), replay offered |
-| Live passcode missing or wrong | S1, after the kill switch and before the rate limit | 401 JSON `{code:'PASSCODE_REQUIRED', replayUrl}`; no LLM client is created and no live-run slot is used | Passcode field marked, with a line pointing to the submission notes and to replay |
-| Rate limited | S1 | 429 JSON `{code:'RATE_LIMITED', retryAfterSec, replayUrl}` | "Try replay or retry in N min" |
+| Live slots full | S1 | 429 JSON `{code:'RATE_LIMITED', retryAfterSec, replayUrl}` when 2 live runs are already going on the instance | "Two live runs are already going. Try again in a moment, or watch the recorded run." |
 | NHTSA down or slow | S2 | Snapshot path unaffected; custom path → `DATA_UNAVAILABLE` | Notice and replay link |
 | LiteLLM 429 / 5xx | `llm.ts` | 1 retry after `retry-after` (≤ 5 s), then `UPSTREAM_LLM` | Partial case file if past BRIEF; else error and replay link |
 | LiteLLM budget exhausted (401/400 budget error) | `llm.ts` | Sets in-memory `liveDisabled=true` for the instance, `UPSTREAM_LLM` | Live disabled, replay offered |
@@ -341,8 +342,8 @@ interface Objection {
   - Default when unset is `false`, so it fails closed.
 - **Emergency stop:** set the variable to `false` and redeploy, or promote a prior deployment. Replay keeps working because it never touches `llm.ts`.
 - **Rate limits (`ratelimit.ts`):**
-  - Sliding window per IP (first value of `x-forwarded-for`): 3 live runs/hour and 60 replay requests/min.
-  - Per-instance live concurrency is 2.
+  - Live runs have no per-visitor quota and no passcode (owner decision, 2026-11-29). Per-instance live concurrency is 2.
+  - Replay requests: a sliding window of 60 per minute per IP (first value of `x-forwarded-for`), which a person never reaches.
   - In-memory and best-effort. Fluid Compute reuses instances, so it's useful but not global.
 - **Hard backstops:**
   - The LiteLLM key's own $25 budget.
@@ -385,7 +386,6 @@ interface Objection {
   | `LITELLM_API_KEY` | sensitive |
   | `LITELLM_MODEL` | `claude-haiku` |
   | `AUTELLIO_LIVE_ENABLED` | `true` only while judging is open |
-  | `LIVE_PASSCODE` | sensitive; a long random value, shared only in the submission notes |
   | `AUTELLIO_CUSTOM_VEHICLES` | `false` |
 
   Production only. Preview deployments get `AUTELLIO_LIVE_ENABLED=false`.
