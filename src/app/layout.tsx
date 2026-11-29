@@ -25,7 +25,13 @@ const plexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
+const DESCRIPTION =
+  "Type any car. Three AI agents investigate its public NHTSA complaints and recalls to find out whether the recall fix held, with evidence for every claim.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://autellio.vercel.app"),
+  openGraph: { title: "Autellio.ai: Did the recall fix hold? AI agents find out.", description: DESCRIPTION, siteName: "Autellio.ai", type: "website" },
+  twitter: { card: "summary_large_image", title: "Autellio.ai: Did the recall fix hold? AI agents find out.", description: DESCRIPTION },
   title: "Autellio.ai — AI agents that find out if a car's recall fix held",
   description:
     "Autellio.ai: pick any car, and three AI agents investigate its public NHTSA complaints and recalls to show where a recall missed, whether the fix held, and which signals are real, with evidence for every claim.",

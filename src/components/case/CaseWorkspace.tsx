@@ -479,7 +479,7 @@ export function CaseWorkspace({ presetId, vehicle, group, question, dataSnapshot
                   {running ? <p className="tnum text-small text-graphite">{elapsed} s elapsed</p> : null}
                 </div>
                 <h2 id="live-heading" className="mt-1 font-display text-h2" aria-live="polite">
-                  {running ? (progress.currentName ?? "Starting") : "Investigation stopped"}
+                  {running ? (progress.currentName ?? (recorded ? "Starting" : "Getting this car's public record from NHTSA")) : "Investigation stopped"}
                 </h2>
                 <div
                   role="progressbar"

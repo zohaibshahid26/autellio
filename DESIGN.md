@@ -686,6 +686,13 @@ Supersedes §6.25's middle sections and §6.27's bundled list on `/check`.
 - **Hero proof line:** "AI agents built on Claude. Data live from NHTSA. No sign-in."
 - **Model lists:** NHTSA's models-with-complaints list is incomplete (2017 Honda lacks the CR-V), so it is merged with NHTSA's vPIC catalogue. Browser cache 10 min, CDN 1 day.
 
+### 6.30 Judge review fixes (2026-11-30)
+- **Quick check:** the main action, **Run the AI agents on the {part}**, sits right under the part picker, with one line on what it does. A **Watch the recorded run** button sits beside it when a recorded case exists for that part. The separate "No verdict yet" section is gone.
+- **Live run on a searched car:** while NHTSA data loads, the live panel reads "Getting this car's public record from NHTSA" instead of "Starting".
+- **Site icon:** the hang tag on night navy (`app/icon.svg`), replacing the framework default.
+- **Link preview:** `app/opengraph-image.tsx` renders the wordmark, headline and one line. The Open Graph and Twitter metadata use the same title and description.
+- **Footer on searched-car pages:** "Data snapshot: live, fetched from NHTSA when you search."
+
 ## 7. Motion
 
 **One orchestrated moment:** the investigation itself, driven by real events. There are no decorative entrances, no scroll reveals, and no hover lifts.

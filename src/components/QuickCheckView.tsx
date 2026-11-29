@@ -12,8 +12,8 @@ import { partSlug } from "@/lib/client/partSlug";
 
 /**
  * The free, code-only quick check for one car (DESIGN §6.19). Pick a part; the three questions, the
- * related cars and the recalls follow it. No verdict here: the button runs the live agents on the chosen
- * part (/investigate/{car}/{part}), and a recorded case is linked when one exists for that part.
+ * related cars and the recalls follow it. No verdict here: the button right under the part picker runs the
+ * live AI agents on the chosen part, and a recorded case is linked when one exists for that part.
  */
 export function QuickCheckView({
   report,
@@ -73,6 +73,27 @@ export function QuickCheckView({
             </button>
           ))}
         </div>
+        {part && part.group !== "OTHER" ? (
+          // The main action, next to the part it applies to: the quick check is code only and gives no verdict.
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 rounded-[10px] border border-chassis/30 bg-chassis-tint/50 px-5 py-4">
+            <p className="prose-measure min-w-0 flex-1">
+              <span className="font-medium">Want a verdict on the {partName}?</span>{" "}
+              <span className="text-graphite">
+                Three AI agents investigate it, quote owners word for word, and a <Term term="second opinion">second opinion</Term> checks their work. About a minute.
+              </span>
+            </p>
+            <div className="flex flex-wrap items-center gap-2">
+              <Link href={agentsHref ? agentsHref(part.group) : `/investigate/${carKey}/${partSlug(part.group)}`} className="btn btn-primary btn-lg">
+                Run the AI agents on the {partName}
+              </Link>
+              {preset && preset.group === part.group ? (
+                <Link href={`/case/${preset.id}?play=1`} className="btn btn-secondary btn-lg">
+                  Watch the recorded run
+                </Link>
+              ) : null}
+            </div>
+          </div>
+        ) : null}
       </section>
 
       {part ? (
@@ -105,29 +126,6 @@ export function QuickCheckView({
                 {incidents.map(([n, one, many], i) => `${i > 0 ? (i === incidents.length - 1 ? " and " : ", ") : ""}${n} ${n === 1 ? one : many}`).join("")}.
               </p>
             ) : null}
-          </section>
-
-          <section aria-labelledby="qc-verdict" className="border-t border-rule bg-vellum/50 px-6 py-6">
-            <h2 id="qc-verdict" className="font-display text-h3 font-semibold">
-              No verdict yet
-            </h2>
-            <p className="prose-measure mt-1">
-              This quick check runs only the code. A verdict needs the agents: an investigator who decides what else to check, a reader who
-              quotes owners word for word, and a <Term term="second opinion">second opinion</Term> that can only lower the result.
-            </p>
-            <div className="mt-4 flex flex-wrap items-center gap-3">
-              {part.group !== "OTHER" ? (
-                <Link href={agentsHref ? agentsHref(part.group) : `/investigate/${carKey}/${partSlug(part.group)}`} className="btn btn-primary btn-lg">
-                  Run the AI agents on the {partName}
-                </Link>
-              ) : null}
-              {preset && preset.group === part.group ? (
-                <Link href={`/case/${preset.id}?play=1`} className="btn btn-secondary btn-lg">
-                  Watch the recorded investigation
-                </Link>
-              ) : null}
-              <span className="text-small text-graphite">A live run takes about a minute.{preset && preset.group === part.group ? " The recorded one is free and instant." : ""}</span>
-            </div>
           </section>
 
           <section aria-labelledby="qc-charts" className="border-t border-rule px-6 py-6">
