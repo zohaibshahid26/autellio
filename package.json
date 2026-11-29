@@ -6,12 +6,22 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "vitest run",
+    "scan:pii": "tsx scripts/scan-pii.ts",
+    "scan:secrets": "node scripts/scan-secrets.mjs",
+    "snapshot": "tsx scripts/snapshot.ts",
+    "record": "tsx scripts/record-replay.ts",
+    "screen": "tsx scripts/screen.ts",
+    "probe": "tsx scripts/probe-llm.ts"
   },
   "dependencies": {
     "next": "16.4.6",
+    "openai": "^6.49.0",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
@@ -21,6 +31,8 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "tsx": "^4.23.15",
+    "typescript": "^5",
+    "vitest": "^4.1.12"
   }
 }

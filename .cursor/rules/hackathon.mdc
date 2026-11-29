@@ -1,0 +1,46 @@
+---
+description: Autellio.ai project contract (SSI Agent-A-Thon 2026): keys, budget caps, deterministic checks, privacy, deployment
+alwaysApply: true
+---
+
+# Autellio.ai rules (mirror of CLAUDE.md; CLAUDE.md wins if they differ)
+
+Source of truth: `SPEC.md`, `ARCHITECTURE.md`, `AGENTS.md`, `DATA_AND_SAFETY.md`, `DESIGN.md`, `PLAN.md`.
+Submission is due Mon 30 Nov 2026, 2:00 PM PKT.
+
+## Workflow
+- Plan before coding: for each phase in `PLAN.md`, state files and pass/fail checks first.
+- Verify every phase: run its checks and report PASS/FAIL with evidence. Stop at phase gates for review.
+- All UI work follows `DESIGN.md`. Read `node_modules/next/dist/docs/` before writing Next.js code (Next 16 has breaking changes). Never delete the managed block in `AGENTS.md`.
+- Keep edits scoped to the current phase. No new dependencies without a stated reason.
+- `npm run build`, `npm run lint`, and `npm test` must pass before anything is "done".
+
+## Keys and secrets
+- LLM calls only in server code (`src/app/api/**` and `server-only` modules). Never from client components.
+- `LITELLM_BASE_URL`, `LITELLM_API_KEY`, `LITELLM_MODEL` live in `.env.local` and Vercel env only. Never `NEXT_PUBLIC_`.
+- Never write a real key into a tracked file, commit, log, trace event, or chat. Run `npm run scan:secrets` and check `git status` / `git diff` before every commit. Commit only when the owner asks.
+
+## Budget and caps ($25 total, through mid-December judging)
+- Caps live in `src/lib/config.ts` and are enforced in code: `MAX_ROUNDS=2`, `MAX_BRANCHES=3`, `MAX_REVISIONS=1`, `MAX_LLM_CALLS=12`, `MAX_RUN_TOKENS=80000`, `MAX_NARRATIVES_CODED=40`.
+- Every loop has an explicit max-iteration constant; at most 2 transport retries per call.
+- Kill switch `AUTELLIO_LIVE_ENABLED` defaults to off. Replay ($0) is the default mode and never calls LiteLLM. Tests and builds make zero LLM calls.
+- Under 60 requests/min to LiteLLM; at most 3 parallel calls per run.
+
+## Models
+- `claude-sonnet-5-5`: Lead Investigator and Skeptic. `claude-haiku`: Complaint Reader. Pass the model per call; one client in `src/lib/llm.ts`.
+
+## Deterministic code, not the LLM
+- Every count, date bucket, overlap, threshold, and verdict is computed by tested code. No LLM arithmetic.
+- Gates reject: claims without valid ledger refs, numbers not in the ledger, Reader quotes that are not exact substrings, banned wording.
+- The Skeptic never sees the Investigator's reasoning and can only lower confidence.
+
+## Data and privacy
+- Public NHTSA data plus synthetic fixtures only. No client, customer, or SSI internal data.
+- Drop `vin` at ingest; redact emails, phones, addresses, and personal names before storage, display, or any LLM call.
+- Complaint dates are MM/DD/YYYY; recall `ReportReceivedDate` is DD/MM/YYYY. Split complaint components on commas not followed by a space.
+- Show NHTSA attribution, the unverified-reports notice, and the non-affiliation notice on every case view. No logos.
+- Never output "defect confirmed", causal claims, or rates. Strongest verdict: "Warrants engineering review".
+
+## Deployment
+- Public `*.vercel.app` URL (target `autellio.vercel.app`), no login wall, deployed commit matches the public repo's default branch.
+- Every route degrades to a snapshot or replay with a visible notice instead of an error page.

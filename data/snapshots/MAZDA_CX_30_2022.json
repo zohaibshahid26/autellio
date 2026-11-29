@@ -1,0 +1,622 @@
+{
+ "schemaVersion": 1,
+ "vehicle": {
+  "make": "MAZDA",
+  "model": "CX-30",
+  "modelYear": 2022
+ },
+ "fetchedAt": "2026-11-28T14:29:50.998Z",
+ "sources": [
+  "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=MAZDA&model=CX-30&modelYear=2022",
+  "https://api.nhtsa.gov/recalls/recallsByVehicle?make=MAZDA&model=CX-30&modelYear=2022"
+ ],
+ "rawCounts": {
+  "complaints": 33,
+  "recalls": 1
+ },
+ "complaints": [
+  {
+   "odi": "11474653",
+   "groups": [
+    "ENGINE"
+   ],
+   "labels": [
+    "ENGINE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2022-05-03",
+   "filedDate": "2022-07-19",
+   "narrative": "Low oil light came on twice in first 6,000K. Had to use a quart of oil (total) to refill. Oil dipstick showed low oil both times. Engine is consuming oil with no obvious leaks noticeable on exterior components."
+  },
+  {
+   "odi": "11478222",
+   "groups": [
+    "BRAKES",
+    "STEERING",
+    "OTHER"
+   ],
+   "labels": [
+    "STEERING",
+    "UNKNOWN OR OTHER",
+    "SERVICE BRAKES"
+   ],
+   "crash": true,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2022-08-06",
+   "filedDate": "2022-08-08",
+   "narrative": "car was put on rear and it leaped forward and crashed and caused property damage and driver was shocked. faulty system, Collison system failure, reverse gear failure. on two different occasions car initiated warning like misuse of pedals when car was rolling down which was errored warning. false lane assist warnings."
+  },
+  {
+   "odi": "11479293",
+   "groups": [
+    "ENGINE"
+   ],
+   "labels": [
+    "ENGINE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2022-08-14",
+   "filedDate": "2022-08-15",
+   "narrative": "I purchased a new 2022 Mazda CX-30 in early 2022. While driving home from out of state recently, a low oil warning light popped up on the dash. I immediately pulled over and checked the level to find only 2-3mm of coverage on the dipstick, well below the safe range. I topped the engine off with a full quart of oil. The vehicle only had 68xx miles on it when this happened."
+  },
+  {
+   "odi": "11484169",
+   "groups": [
+    "VISIBILITY"
+   ],
+   "labels": [
+    "VISIBILITY/WIPER"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2022-09-06",
+   "filedDate": "2022-09-13",
+   "narrative": "I took delivery of a 2022 Mazda CX-30 recently, and noticed that the windshield was very distorted. Moving my head caused the image to shift in unexpected ways. The windshield was noticeably wavy and caused double vision. The dealer replaced the windshield, but the replacement is also noticeably wavy, with an almost orange peel look through the new windshield. The new windshield also distorts the active driving display as well, which was not apparent on the original. When I complained about the replacement, the dealer's service manager said that what I am experiencing is \"normal\", and that \"all CX-30s are this way\", even though he previously admitted that he had never seen it before, and that the CX-50 he was driving did not have this issue at all. I see that Mazda has a technical service bulletin for this problem for older model CX-30s. [URL] It seems that Mazda has not fixed this issue, as it is very noticeable on my 2022 model CX-30. I can understand that glass will be refractive under extreme angles, but this is when I'm looking directly ahead. If I move my head at all, the image bends and distorts. Unfortunately, the issue does not lend itself well to photos, as it is most noticeable when you have both eyes open (two eyes see through the glass at slightly different angles and points on the glass). If I close one eye, I no longer get double vision, but I doubt that's the safest way to drive."
+  },
+  {
+   "odi": "11485714",
+   "groups": [
+    "VISIBILITY",
+    "OTHER"
+   ],
+   "labels": [
+    "UNKNOWN OR OTHER",
+    "VISIBILITY/WIPER"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2022-09-21",
+   "filedDate": "2022-09-21",
+   "narrative": "The windshield is wavy. I don't know if it is the shape of the window, but very hard to see it of. Several owners have the same problem in online forums. Can't drive my vehicle long distances because I get extreme headaches, and visibility is decreased."
+  },
+  {
+   "odi": "11503902",
+   "groups": [
+    "AIRBAGS",
+    "SEAT_BELTS"
+   ],
+   "labels": [
+    "AIR BAGS",
+    "SEAT BELTS"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2023-01-19",
+   "filedDate": "2023-01-26",
+   "narrative": "Suddenly, for no known reason, the dash displayed a warning that the seat belts and air bags are not properly operational and to get the vehicle inspected. Note there is less than 3000 miles on the vehicle. The vehicle has not been involved in any collisions and has not been damaged. I have scheduled an inspection with the dealer, and an internet search revealed this is a problem with new CX-30s."
+  },
+  {
+   "odi": "11505472",
+   "groups": [
+    "ENGINE",
+    "POWERTRAIN",
+    "OTHER"
+   ],
+   "labels": [
+    "POWER TRAIN",
+    "UNKNOWN OR OTHER",
+    "ENGINE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2022-12-26",
+   "filedDate": "2023-02-03",
+   "narrative": "On December 26, 2022, after running errands for an hour or so and parking outside in parking lots, I restarted the car and pulled out of a parking lot. 3 dashboard warning lights flashed, one after the other: Engine malfunction, have vehicle inspected; Dynamic stability control malfunction, have the vehicle inspected; Safety and driver support systems partially disabled, drive safely. Vehicle was stuck in high gear and would not shift to lower gear as I pulled into the driveway (fortunately I was close to home), forcing me to have to floor the gas pedal to go up the very slight driveway incline. Dealership thought they fixed the problem, exact same thing happened on 12/28/22 (same dashboard warnings, stuck in high gear) when we were on the highway. Car was barely able to make it up the exit ramp in heavy traffic, could easily have been rear-ended. We were able to get the vehicle home by driving in Manual. It would still not downshift, even in manual, but we managed to get home (about 20 miles) in high gear with slow acceleration. Once again dealership thought they fixed the problem. Exact same thing happened (same dashboard warnings, stuck in high gear) for the third time on 1/31/23. Fortunately I was close to home and was able to pull up the driveway by flooring the gas pedal once again. Car is currently at the dealership service center again. Vehicle has 8,156 miles."
+  },
+  {
+   "odi": "11510165",
+   "groups": [
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "FORWARD COLLISION AVOIDANCE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2023-03-03",
+   "filedDate": "2023-03-04",
+   "narrative": "While exiting the freeway there were no cars in front of my vehicle. The vehicles “smart braking system” triggered seemingly at random and brought the vehicle to an immediate stop. This is incredibly dangerous."
+  },
+  {
+   "odi": "11517788",
+   "groups": [
+    "ENGINE"
+   ],
+   "labels": [
+    "ENGINE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2023-04-15",
+   "filedDate": "2023-04-19",
+   "narrative": "\"low oil\" indicator came on after less than 5000 miles after oil change. Found oil to be 1 quart low. Scheduled oil changes are 10,000 miles apart, which suggests engine has defect which allows oil to be consumed within the engine. No signs of oil leakage."
+  },
+  {
+   "odi": "11518430",
+   "groups": [
+    "ENGINE",
+    "SEAT_BELTS"
+   ],
+   "labels": [
+    "SEAT BELTS",
+    "ENGINE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2023-03-01",
+   "filedDate": "2023-04-22",
+   "narrative": "Passenger seat belt was stuck retracted and had to be replaced. Coolant temperature control valve failed and car ran cold. They have many cars with this issue but no recall was issued"
+  },
+  {
+   "odi": "11520927",
+   "groups": [
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "FORWARD COLLISION AVOIDANCE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2023-05-08",
+   "filedDate": "2023-05-08",
+   "narrative": "I've used cruise control for decades and use it even on city streets, so I can concentrate on the road rather than my speed. The concept of adaptive cruise control is great, but the execution is very flawed on my Mazda CX30. The system fails to recognize lane separation and turn lanes where lines do not exist. The result is the Mazda CX30 adaptive cruise frequently brakes to slow the car for vehicles not in the lane it is in. At some point this is going to result in a rear end accident, because of other vehicles not allowing proper distance and my Mazda CX30 slowing for no valid reason. I shared this issue multiple times with dealership service, with Mazda via their website and with Mazda via emailed surveys. Dealership service says everything is working correctly. Mazda has not responded. If I could turn this functionality off, and have it stay off, I would do so and not report it here, but it turns back on every time the car is started. I was puzzled by this being an issue for me, on my Mazda CX30, but not for friends with other vehicles. What I learned talking to friends is that they rarely use cruise on city streets, which is the primary location for the issue. I discovered a Cheverolet Traverse, I rented, only beeped at me when it detected issues at locations where the Mazda CX30 slowed."
+  },
+  {
+   "odi": "11526142",
+   "groups": [
+    "WHEELS_TIRES"
+   ],
+   "labels": [
+    "TIRES"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2023-06-08",
+   "filedDate": "2023-06-09",
+   "narrative": "On June 07, 2023, I was driving on the highway when I noticed a rumbling noise from the front driver-side tire (215/65R18). I got out and inspected the tires and observed nothing wrong with the tires. The next day (06/08) my wife was driving the vehicle on the highway (60 mph) and the vehicle started to shake. She pull the vehicle over and got out to check the vehicle. She observed the front driver-side tire sidewall was completely torn open. My wife never hit anything or ran over anything. The tire shop (Kost) could explain what happened to the tire. The shop person stated that it looked like a complete failure of the sidewall. The tire had approx. 9000 miles on it. In all my years of driving I never had a tire fail this bad."
+  },
+  {
+   "odi": "11526712",
+   "groups": [
+    "ENGINE",
+    "ELECTRICAL",
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "ELECTRICAL SYSTEM",
+    "ENGINE",
+    "FORWARD COLLISION AVOIDANCE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2023-06-05",
+   "filedDate": "2023-06-12",
+   "narrative": "There have been 3 different ongoing issues. The car was ordered and delivered brand new in April 2022. At 4,000 miles and again at 12,000 mile is would display low oil and require 1 quart of oil. The dealership acknowledged that it has an oil consumption issue, unresolved. I have to bring it in every time it is low prior to its required oil change time/miles. At 19,742 miles the cars battery died. They replaced it an have no reason why it died. Every time I'm driving in the mountain pass the transmission will not advance above 3rd gear. The engine will whine and I have to put it into manual and move it to 4th and or 5th gear. When I coming down the other side of the mountain, I have the same issue with it only advancing to 3rd and not proceeding to 4th or 5th. Then when I reach the bottom and on flat road the message- safety system and deactivated. This last for apx 10 minutes. The dealership has no idea why it does it."
+  },
+  {
+   "odi": "11573722",
+   "groups": [
+    "ENGINE"
+   ],
+   "labels": [
+    "ENGINE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-02-15",
+   "filedDate": "2024-02-23",
+   "narrative": "The vehicle show \"low engine oil\" warning every 3k-4k miles although I change engine oil and filter regularly."
+  },
+  {
+   "odi": "11581293",
+   "groups": [
+    "ENGINE"
+   ],
+   "labels": [
+    "ENGINE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-04-05",
+   "filedDate": "2024-04-05",
+   "narrative": "It has an oil consumption issue. Every 3,000-3,500 miles is will give the oil low light. It will be 1 quart low. The car takes 6 quarts of 5w30 synthetic oil and requires oil changes every 7,500-8,000 miles. I have had to put a quart in every time. I have taken it into the dealership and a third party oil service as well. The dealership has no idea why it keeps running through the oil. They state that it's a known issue but no recall."
+  },
+  {
+   "odi": "11585504",
+   "groups": [
+    "ELECTRICAL"
+   ],
+   "labels": [
+    "ELECTRICAL SYSTEM"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-04-01",
+   "filedDate": "2024-04-26",
+   "narrative": "CMU glitching. Navigation systems not working. Back up camera not working. Common issue with all mazdas"
+  },
+  {
+   "odi": "11612450",
+   "groups": [
+    "STEERING",
+    "STRUCTURE"
+   ],
+   "labels": [
+    "STEERING",
+    "STRUCTURE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-08-20",
+   "filedDate": "2024-09-03",
+   "narrative": "The steering wheel seems to prematurely wear on newer Mazda vehicles including my Mazda CX-30 from 2022. Mazda claims hand sanitizer to be the main culprit but I suspect quality issues and materials to play a factor. Many can be found with wear on the steering wheel even starting with less than 50 thousand miles. Some have received warranty claims while others are denied."
+  },
+  {
+   "odi": "11613506",
+   "groups": [
+    "OTHER"
+   ],
+   "labels": [
+    "UNKNOWN OR OTHER"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-08-16",
+   "filedDate": "2024-09-09",
+   "narrative": "I travelled to Phoenix for a concert and after the concert I was driving back to my hotel room. I was traveling on the freeway and I heard a popping sound like a gunshot was hitting my window. I slowed down and ducked, thankfully no traffic surrounding me, only behind me. No vehicles were in front of me, as it was late at night, only two vehicles behind me and no overpasses. I pulled off the road, and found that my sunroof had exploded. It seems like the glass had blown from the inside shooting outward. It was very scary and thankfully no vehicles or heavy traffic as it would have caused an accident if there was. I’m not sure how anything could have hit the window because there was no traffic and no one in front of me to kick up debris. I did google and see that pressure changes have been causing this to happen to other vehicles and the only thing I can think of is the pressure changes of traveling to a new city which is very hot and driving with my ac on for long period of time possibly caused the sunroof to explode. It is currently awaiting repair at my local Mazda dealership now. The vehicle is just under 2 years old and has no damage. I don’t currently have any invoices because it’s still waiting at my local dealership."
+  },
+  {
+   "odi": "11616239",
+   "groups": [
+    "OTHER"
+   ],
+   "labels": [
+    "UNKNOWN OR OTHER"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-09-24",
+   "filedDate": "2024-09-24",
+   "narrative": "Low oil level message on cluster 1000 mile away from my oil change mileage indicated by the dealer."
+  },
+  {
+   "odi": "11625113",
+   "groups": [
+    "STEERING",
+    "SPEED_CONTROL"
+   ],
+   "labels": [
+    "STEERING",
+    "VEHICLE SPEED CONTROL"
+   ],
+   "crash": true,
+   "fire": false,
+   "injuries": 1,
+   "deaths": 0,
+   "incidentDate": "2024-10-14",
+   "filedDate": "2024-11-14",
+   "narrative": "I am writing to report a serious safety issue with my vehicle, which resulted in a crash. While driving, I suddenly heard a loud sound, followed by an unexpected and uncontrollable shift of the steering wheel to the right. At the same time, the car unexpectedly accelerated, causing me to lose control and crash into a parked vehicle. The airbags deployed, and my car was totaled as a result of the collision. There were no obstructions on the road at the time of the incident, and the vehicle veered to the right without any prior warning. The car was purchased recently, with only approximately 3,000 miles on it and had been driven for just two months before this occurred. There were no warning signals or indications of any issues before the incident, and the car was in nearly new condition. This sudden loss of control, especially with such low mileage, strongly suggests that there is a serious mechanical issue, likely with the steering or related systems. I am requesting that Mazda thoroughly investigate this matter, as it clearly poses a significant safety risk. The vehicle has been towed to AAA Insurance for inspection, and I would appreciate your immediate attention to this claim. Please let me know the next steps in the investigation process. Thank you for your prompt attention to this critical safety concern."
+  },
+  {
+   "odi": "11636130",
+   "groups": [
+    "OTHER"
+   ],
+   "labels": [
+    "UNKNOWN OR OTHER"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-12-01",
+   "filedDate": "2025-01-15",
+   "narrative": "The temperature sensor is not working correctly. My engine is constantly reading cold and it’s affecting the performance of the car. There are already recalls on the 2020-2021 Mazda CX 30. I have the 2022"
+  },
+  {
+   "odi": "11640646",
+   "groups": [
+    "LIGHTING"
+   ],
+   "labels": [
+    "EXTERIOR LIGHTING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-01-13",
+   "filedDate": "2025-02-04",
+   "narrative": "The driver side front headlight bearing has failed. Noticed after 43K miles driven. This is a known failure due to a manufacturing defect (see technical bulletin issued by Mazda) however they won't cover the repair (~$1700) beyond 36,000 miles or 36 months. This is a manufacturer known safety issue which could impair visibility while driving at night and could result in a very dangerous situation. The only \"warning\" is a temporary fan noise after the vehicle shuts down. As a known manufacturing defect for the manufacturing years referenced in Mazda's technical bulletin, Mazda should cover replacement of the headlamp unit (the bearing is unable to be replaced in isolation) for at least through the life of the powertrain."
+  },
+  {
+   "odi": "11656532",
+   "groups": [
+    "BRAKES",
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "SERVICE BRAKES",
+    "FORWARD COLLISION AVOIDANCE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-03-18",
+   "filedDate": "2025-04-24",
+   "narrative": "There is a recall that doesn't include my car. In March before my service due date I got several critical notices on the dash) I-Activsense System malfunction, IActivsense advanced safey and driver support system not operating correctly, Have vehicle inspected. 2) Braking System Malfunction, Stop the vehicle in a safe place, 3)Safety and Driver Support Systems Partially Disabled 4) Vehicle Satus Monitor Serious Malfunction (1) Brake System Malfunction, Vehicle Warning Messages 1..IActivsense System Malfunction next service, which was in 4k miles. This with 19,700 miles on the car (bought with less then 5k on it). I pulled off the road and ate and got back in and all lights gone however 3/7, 3/18, 3/21, 3/22 it all came on again but was gone on arrival to dealership. I had brake fluid checked and it was almost empty, unusual and I know if it leaks and gets wet it corrodes discs, and that is the recall and that is what happened. So far no satisfaction from Mazda other than me paying to have it fixed including a complete brake system flush which should NOT be due till about 50k. I know CX 30 was recalled for this issue, they missed mine. Last service invoice In August says brakes are good, all fluids topped off, yet brake fluid was almost empty and corrision is not even front to rear, salt air is the same on both sides of my car. And why and where is the fluid? I had a third party check it before going in for service (he didn't touch because I'm under warranty but is experienced person in business) .. I will upload Aug and April service invoices. iNVOICE AT 15,374 miles states brakes are good and all fluids topped off, SO in 7 months brakes are destroyed fluid is empty at 19,687 miles. What happened if it wasn't recall problem? Warranty? I believe it should have been in recall."
+  },
+  {
+   "odi": "11659966",
+   "groups": [
+    "BRAKES",
+    "ELECTRICAL",
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "ELECTRICAL SYSTEM",
+    "SERVICE BRAKES",
+    "FORWARD COLLISION AVOIDANCE"
+   ],
+   "crash": true,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-04-15",
+   "filedDate": "2025-05-09",
+   "narrative": "On April 15th, 2025, my 2022 Mazda CX-30 experienced a sudden malfunction while I was driving. Despite having the automatic emergency braking system and forward collision warning, the car failed to slow down or alert me before I hit another vehicle during a pile-up. Right after the collision, my dashboard lit up with multiple error messages about the forward collision system, brake system, and sensor malfunctions. I had the car towed to the dealership, where a full diagnostic scan was performed. It revealed multiple hard fault codes, including U0415 (Invalid Data Received from ABS Control Module), which I later found was listed in a recent Mazda recall (23V-487) affecting my exact safety system—but Mazda told me my VIN was not included. The vehicle was inspected by a certified Mazda dealership. Mazda has refused to take full responsibility despite the safety system failing and the car still being under warranty. My safety was put at direct risk because the brake system did not function when it should have, causing a wreck that could have been avoided."
+  },
+  {
+   "odi": "11671440",
+   "groups": [
+    "ENGINE"
+   ],
+   "labels": [
+    "ENGINE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-07-06",
+   "filedDate": "2025-07-06",
+   "narrative": "At around 26,528 miles my 2022 CX-30 2.5s (not the turbo) developed a \"Low Oil Pressure\" warning while driving between 55-65mph on 07/06/2025. The car has had regular oil and filter changes about every 5K miles. The last oil and filter change was at 25,259 mileage on 05/25/2025. There aren't any visible oil leaks. I have read that this is a common problem for other Mazda CX-30 years 2021- 2022."
+  },
+  {
+   "odi": "11686928",
+   "groups": [
+    "WHEELS_TIRES"
+   ],
+   "labels": [
+    "WHEELS"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-09-02",
+   "filedDate": "2025-09-12",
+   "narrative": "Rear wheel bearings failed at approximately 30,000 miles and were replaced by Mazda under warrantee. The same rear wheel bearings failed at approximately 72,000 miles and are available for inspection. Dealer has confirmed bad wheel bearings on both occasions. The potential for wheel bearing failure incudes loss of control of the vehicle while in motion. Dealer has bearing available for inspection. The only warning is increasing noise as the bearing wear."
+  },
+  {
+   "odi": "11724338",
+   "groups": [
+    "STEERING",
+    "ELECTRICAL"
+   ],
+   "labels": [
+    "STEERING",
+    "ELECTRICAL SYSTEM"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2026-01-04",
+   "filedDate": "2026-03-14",
+   "narrative": "The infotainment software is bricked. It happened when the battery died after purchasing it. The dealership told me to get a battery should be ok Now the infotainment system doesn't work and lane assist about put me into a guard rail the other day. I have no access to my cars functions and it is crazy scary"
+  },
+  {
+   "odi": "11725284",
+   "groups": [
+    "AIRBAGS"
+   ],
+   "labels": [
+    "AIR BAGS"
+   ],
+   "crash": true,
+   "fire": false,
+   "injuries": 1,
+   "deaths": 0,
+   "incidentDate": "2026-03-15",
+   "filedDate": "2026-03-18",
+   "narrative": "The contact owns a 2022 Mazda CX-30. The contact stated that while driving and sneezing, going through a green traffic light, another vehicle crashed into the front driver-side door. There was one individual in the vehicle. The driver-side air bag failed to deploy. The driver mentioned the air bag should have deployed based on the impact. No warning lights illuminated or sounds occurred prior to the crash. The vehicle was traveling at approximately 35 MPH. There was no property damage. The contact sustained pain in the left leg, back, and shoulders. The contact received medical treatment and was provided with pain medication. The vehicle was towed to a salvage lot. The dealer was not notified. The manufacturer was not notified of the failure. The approximate vehicle mileage was 23,000."
+  },
+  {
+   "odi": "11727183",
+   "groups": [
+    "STRUCTURE"
+   ],
+   "labels": [
+    "STRUCTURE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-06-30",
+   "filedDate": "2026-03-26",
+   "narrative": "1. The system that is failing is the rear tailgate. When it is opened or closed there is a clicking sound as if it is tryng to engage the lock multiple times. While driving this continues with the tailgate closed turning on and off the interior lights in the vehicle and showing on the front console that the tailgate is unlocked and open. the car is availabe for inspection on request. When I asked the dealer about it they stated that this is a known problem and it will cost approximately 800 dollars to fix which I believe is unresonable due to it being a known issue. 2. Since the rear tailgate may not lock properly it could potentially fly open while driving. 3. Yes see #1-Was reported to Kennedy Mazda located in Valparaiso Indiana. 4. Yes see #1 5. No warnings just the constant clicking of the lock mechanism can be heard."
+  },
+  {
+   "odi": "11727246",
+   "groups": [
+    "STEERING",
+    "ELECTRICAL",
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "STEERING",
+    "ELECTRICAL SYSTEM",
+    "LANE DEPARTURE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2026-03-11",
+   "filedDate": "2026-03-26",
+   "narrative": "My infotainment system is brikecked ! I cant turn off my lane assist and its like a battle to keep it in roads that dont have lines and especially when you get stuck in a groove of a road. Its scary! I got put into a grove my car being awd the rest followed and I get out of the grove and lane assist put me back in amd it almost put me all the way into the same gaurdrail I just avoided. My car is im this state due to unaddressed parasitic draw killing multiple batteries all deallt with by mazda service department."
+  },
+  {
+   "odi": "11730646",
+   "groups": [
+    "STEERING",
+    "ELECTRICAL",
+    "AIRBAGS"
+   ],
+   "labels": [
+    "STEERING",
+    "ELECTRICAL SYSTEM",
+    "AIR BAGS"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 1,
+   "deaths": 0,
+   "incidentDate": "2026-04-10",
+   "filedDate": "2026-04-12",
+   "narrative": "I don't know, is 4:20 in the morning. Oh, is it work? I was sitting in my car and all of a sudden pop and I had ringing in my ear. According to Mazda, connect, I got some weird network. Error the network failure error some kind of engine failure. Error I don't know what happened. But I've been having a lot of network issues. I've had a lot of battery issues with the car. It's been in the shop at carry. Monster a number of times they've never taken care of the issue. I don't know I don't know what to do. I won't even driven"
+  },
+  {
+   "odi": "11751249",
+   "groups": [
+    "WHEELS_TIRES"
+   ],
+   "labels": [
+    "WHEELS"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-11-20",
+   "filedDate": "2026-07-18",
+   "narrative": "The rear wheel bearing failed at approximately 50k miles, causing grinding noise, humming, vibration, steering pull. It was replaced by Mazda under warranty in 2025. The wheel bearing failed again at approximately 59k miles. I have seen reports from other CX-30 owners describing the same recurring wheel bearing failure. This is a known issue that Mazda has not been resolving for the owners and there need to be a recall for this issue."
+  },
+  {
+   "odi": "11758092",
+   "groups": [
+    "STRUCTURE",
+    "LATCHES_LOCKS"
+   ],
+   "labels": [
+    "LATCHES/LOCKS/LINKAGES",
+    "STRUCTURE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2026-06-22",
+   "filedDate": "2026-08-19",
+   "narrative": "1.5 years after purchasing new my passenger side front door would not open from the inside. Mazda states car is out of warranty at 36837 miles indicating a cable had come disconnected. Approximately 1.5 years later at 59934 miles the front passenger door again would not open from the inside. Mazda states that this door is used frequently (it is not) and after troubleshooting replaced the door handle and lock mechanism on June 22, 2026. Other than having out of pocket expenses of $738 I feel fortunate that I wasn't exposed to a life threatening situation whereby leaving the vehicle through the passenger side was my only option. Searching forums online show that this failure is currently occurring to others. My hope is that Mazda will formally recognize this issue with the passenger side front door before someone is seriously injured."
+  }
+ ],
+ "recalls": [
+  {
+   "campaign": "23V275000",
+   "groups": [
+    "BRAKES"
+   ],
+   "componentPath": "SERVICE BRAKES, HYDRAULIC:ANTILOCK/TRACTION CONTROL/ELECTRONIC LIMITED SLIP:CONTROL UNIT/MODULE",
+   "reportReceivedDate": "2023-04-18",
+   "summary": "Mazda North American Operations (Mazda) is recalling certain 2022-2023 CX-30 and 2023 CX-50 vehicles. The anti-lock brake system (ABS) Hydraulic Control Unit (HCU) may be damaged, which can result in reduced braking ability.",
+   "consequence": "Reduced braking ability can increase the distance required to stop the vehicle, increasing the risk of a crash.",
+   "remedy": "Dealers will inspect and replace the ABS HCU, as necessary, free of charge. Owner notification letters were mailed June 12, 2023. Owners may contact Mazda customer service at [PHONE] Option 6. Mazda's number for this recall is 5823D.",
+   "parkIt": false,
+   "parkOutSide": false,
+   "overTheAirUpdate": false
+  }
+ ],
+ "metrics": {
+  "unmappedLabels": 0,
+  "unmappedLabelList": [],
+  "unparsedDates": 0,
+  "excludedComplaints": 0,
+  "excludedRecalls": 0
+ },
+ "redaction": {
+  "version": 1,
+  "hits": {
+   "email": 0,
+   "url": 1,
+   "phone": 1,
+   "vin": 0,
+   "id": 0,
+   "address": 0,
+   "name": 0
+  }
+ }
+}

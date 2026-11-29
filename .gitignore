@@ -39,3 +39,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# hackathon: secrets and build output
+node_modules/
+.next/
+.env*
+!.env.example
+
+# local AI-tool files (not part of the app)
+.claude/
+.agents/
+skills-lock.json

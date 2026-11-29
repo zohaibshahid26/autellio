@@ -1,0 +1,26 @@
+{
+  "_note": "The three demo presets approved at the Phase 1 gate (2026-11-28). Order is the landing-page order.",
+  "presets": [
+    {
+      "id": "ford-escape-2022-fuel",
+      "vehicle": { "make": "FORD", "model": "ESCAPE", "modelYear": 2022 },
+      "focusComponent": "FUEL",
+      "story": "after-the-fix",
+      "control": false
+    },
+    {
+      "id": "honda-crv-2018-engine",
+      "vehicle": { "make": "HONDA", "model": "CR-V", "modelYear": 2018 },
+      "focusComponent": "ENGINE",
+      "story": "recall-coverage",
+      "control": false
+    },
+    {
+      "id": "mazda-cx30-2022-control",
+      "vehicle": { "make": "MAZDA", "model": "CX-30", "modelYear": 2022 },
+      "focusComponent": "ENGINE",
+      "story": "control",
+      "control": true
+    }
+  ]
+}

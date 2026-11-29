@@ -1,0 +1,914 @@
+{
+ "schemaVersion": 1,
+ "vehicle": {
+  "make": "LINCOLN",
+  "model": "CORSAIR",
+  "modelYear": 2022
+ },
+ "fetchedAt": "2026-11-28T14:28:43.022Z",
+ "sources": [
+  "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=LINCOLN&model=CORSAIR&modelYear=2022",
+  "https://api.nhtsa.gov/recalls/recallsByVehicle?make=LINCOLN&model=CORSAIR&modelYear=2022"
+ ],
+ "rawCounts": {
+  "complaints": 36,
+  "recalls": 19
+ },
+ "complaints": [
+  {
+   "odi": "11458323",
+   "groups": [
+    "BRAKES",
+    "STEERING",
+    "SEATS"
+   ],
+   "labels": [
+    "STEERING",
+    "SEATS",
+    "SERVICE BRAKES"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2022-03-01",
+   "filedDate": "2022-03-25",
+   "narrative": "This luxury car has seat three seat memory positions: When you press the button the seat should go back to the computer-stored position (For the seat and steering wheel). The computer-stored position does not remember the position resulting in one getting jammed against the steering wheel and jamming ones feet into the peddles. While the seat memory recall feature is intended to be disabled unless stopped, the feature can be activated when moving slowly, like when approaching a stop at a stop sign or the garage door. The combination of the defect in the computer-stored position and being able to activate the feature while moving slowly has almost led to me not being able to press the brake or jam the gas pedal. This problem also existed in the 2020 model Corsair and I presume the 2021 model Corsair. The central fix should be Lincoln fixes the seat (steering wheel too) memory recall feature."
+  },
+  {
+   "odi": "11464682",
+   "groups": [
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "BACK OVER PREVENTION"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2022-05-13",
+   "filedDate": "2022-05-15",
+   "narrative": "The screen in which my backup camera appears on seems to not be connected to my vehicle. This screen is also the primary method for controlling AC, radio, parking/camera, and general settings. Initially it was black and did not turn on. After doing some type of “reset” that was suggested during the Lincoln chat, it came on; however, it looks like it was updated with a Ford update, is blue, and looks completely different. It also does not sync to my vehicle and backup camera still does not work. I also have to manually turn radio off because the screen will literally stay on and run the battery. I am simply scared to drive my new vehicle! Service can not get me in until next week which makes me nervous!"
+  },
+  {
+   "odi": "11472275",
+   "groups": [
+    "STRUCTURE",
+    "OTHER"
+   ],
+   "labels": [
+    "STRUCTURE",
+    "UNKNOWN OR OTHER"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2022-06-14",
+   "filedDate": "2022-07-04",
+   "narrative": "The roof of my Lincoln 2022 roof leaks water above the driver seat during rain, while driving, or when the car is parked. I checked the sunroof, but there is no sign of a water leak from around the seal. It looks like the water is entering the roof panel either from the front windshield glass or elsewhere. The water drips on the driver seat and the steering wheel and has caused discoloration to the driver seat. This water leak distracted me while driving due to sudden water leak, it is not safe as it could cause accident."
+  },
+  {
+   "odi": "11486494",
+   "groups": [
+    "BRAKES"
+   ],
+   "labels": [
+    "SERVICE BRAKES"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2022-08-22",
+   "filedDate": "2022-09-26",
+   "narrative": "The contact owns a 2022 Lincoln Corsair. The contact stated while driving approximately 20 MPH and depressing the brake pedal, the braking system malfunctioned and the vehicle continued driving forward without slowing down. On one occasion, the front passenger’s side wheel made contact with the curb due to braking failure. The cause of the failure was not yet determined. The manufacturer and local dealer were notified of the failure. The failure mileage was 1,600."
+  },
+  {
+   "odi": "11488299",
+   "groups": [
+    "VISIBILITY"
+   ],
+   "labels": [
+    "VISIBILITY"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 1,
+   "deaths": 0,
+   "incidentDate": "2022-09-15",
+   "filedDate": "2022-10-07",
+   "narrative": "The contact owns a 2022 Lincoln Corsair. The contact stated that while driving 76 MPH a loud booming sound suddenly occurred when the front section of the panoramic sunroof exploded and shattered. Moments later, the glass from the shattered sunroof fell into to vehicle hitting the driver. While attempting to prevent the glass from striking the head, the driver’s right hand and arm sustained lacerations and bruising from the falling shards of glass. The injuries did not require medical treatment. Additionally, the front driver’s side and passenger’s side seats were damaged by the falling glass. The contact indicated that no objects had struck the vehicle to cause the failure to occur. The cause of the failure was not yet determined. The local dealer and manufacturer were notified of the failure. The failure mileage was 13,000."
+  },
+  {
+   "odi": "11497970",
+   "groups": [
+    "OTHER"
+   ],
+   "labels": [
+    "UNKNOWN OR OTHER"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2022-11-30",
+   "filedDate": "2022-12-19",
+   "narrative": "The car unexpectantly stopped on Nov. 30 and would not start on a residential road close to a traffic light. It totally conked out and nothing worked except for the hazard lights. Cars had to be diverted around us in busy traffic, The tow truck driver could not get it in neutral and had to take something apart on the dashboard console. The dealership worked for days pulling the plugs, cleaning them, replacing them and the car continued to die out. Their Hotline advised them to use carb clean. which got it started. They tested it for 5 miles and delivered it back Dec. 15. It has been parked in our garage ever since as we don't feel safe driving the car at this point. If the problem recurs, especially on the expressway, we would likely die with the car, as well as involving other people. The car is 9 months old with 6000 miles on it. This was not a simple repair and may or may not have permanently solved the problem. With this terrifying experience, we do not feel safe in the car. This is a leased, practically new car with a dangerous problem."
+  },
+  {
+   "odi": "11498720",
+   "groups": [
+    "FUEL",
+    "ENGINE",
+    "ELECTRICAL"
+   ],
+   "labels": [
+    "ELECTRICAL SYSTEM",
+    "ENGINE",
+    "FUEL/PROPULSION SYSTEM"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2022-11-30",
+   "filedDate": "2022-12-23",
+   "narrative": "Prior issue [ID] reported on 12/19/2022. Car stopped without warning in traffic on November 30 and would not start or switch gears to neutral. Towed to Hines Park Lincoln and spent 16 days in the repair shop. It was returned to me on December 15. On December 20, I started the car to drive it for a first test drive around the block. It traveled 2 houses and stopped. After several tries, I got it started and made it to the front of my driveway (blocking the entrance). The car was totally dead. The first tow truck driver could not get it on the flatbed as the wheels were locked. The second truck had rollers to move the car onto the flatbed. My wife will not ride in the car as she does not feel safe. Obviously, if the car stops suddenly on a busy highway or expressway, or any road, it will likely end up in a rearend collision of at least 2 cars. It has a dangerous, safety issue. We don't want the car anymore. Can you do anything to help us?"
+  },
+  {
+   "odi": "11511579",
+   "groups": [
+    "ENGINE",
+    "SEAT_BELTS",
+    "SEATS"
+   ],
+   "labels": [
+    "SEAT BELTS",
+    "SEATS",
+    "ENGINE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2022-07-01",
+   "filedDate": "2023-03-13",
+   "narrative": "The seat belts in my vehicle takes two to three times to click and stay, the back seat belt on the passenger side was stuck and could not be worn for about a month after the vehicle was driven from Odessa, Tx to me in Memphis, TN on July 1, 2022. The head rest on the passenger side will not adjust at all. It is still stuck forward and is hard to rest my head against it. The Advanced Driver Assistance Systems has stopped working since I got the truck, the steering wheel use to put the vehicle back in my lane but it does not do that anymore. I'm not sure what the difference is between the lane departure warning and the lane keeping assistance but it seems neither one works. Last, but not least the vehicle has a smell coming from it like something is burning under the hood. This vehicle already has two recalls and I called the dealership in Memphis, TN and spoke with Allison and she told me the parts for these recalls were not in and that I really did not have to get them fixed!!!!! I live in Southaven, Mississippi and have been trying to get rid of this vehicle since February because it is not worth the money and I am having a very hard time getting a decent offer for it so I won't be so much upside down on the next vehicle I choose. This is my first Lincoln and my last!!!! Oh and not to mention, the first recall was December 2022 and I received the mail regarding the recall February 12th or later. One more thing I need to mention, the driver seat hurts to sit in, it's like the seat digs into your thighs. There is lumbar support for your back in the front seats but it feels like seat cushion have an issue with being too hard."
+  },
+  {
+   "odi": "11513391",
+   "groups": [
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "FORWARD COLLISION AVOIDANCE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2023-03-21",
+   "filedDate": "2023-03-23",
+   "narrative": "The contact owns a 2022 Lincoln Corsair. The contact stated while driving approximately 20 MPH, the vehicle ahead stopped suddenly, and the contact had to abruptly stop the vehicle. The contact stated that the vehicle was equipped with the Forward Collision Avoidance system; however, the system failed to activate as needed. The contact stated no warning light was illuminated. The contact stated that prior to the failure there was a message that the Collision sensor was blocked. The contact thought that the message was a glitch and manually cleared the message. The vehicle was taken to a local dealer to be diagnosed; however, the mechanic was unable to duplicate the failure. The vehicle was not repaired. The manufacturer had not been informed of the failure. The failure mileage was 4,360."
+  },
+  {
+   "odi": "11515053",
+   "groups": [
+    "ELECTRICAL"
+   ],
+   "labels": [
+    "ELECTRICAL SYSTEM"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2023-03-28",
+   "filedDate": "2023-04-02",
+   "narrative": "28 march 2023,I went out to go to medical appointment. The car was locked and would not open.Opened using skeleton key, there was no voltage. I connected a battery charger and it didn’t even make a difference left it connected for over an hour. It wouldn’t even show any charge. 3 hrs later removed all connections to car.2 hours later my son got in and hit the Start button and it started right up. This type of malfunction creates an unsafe condition if occurring while driving. Need a dependable vehicle. Cannot accept this type condition. Turned in to car dealership."
+  },
+  {
+   "odi": "11529596",
+   "groups": [
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "BACK OVER PREVENTION"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2023-01-29",
+   "filedDate": "2023-06-29",
+   "narrative": "The contact owns a 2022 Lincoln Corsair. The contact stated while reversing, the rearview camera image turned blue. There was no warning light illuminated. The contact stated that the failure occurred increasingly. The contact received recall notification of NHTSA Campaign Number: 23V342000 (Back Over Prevention), however, the part to do the recall repair was not yet available. The vehicle was taken to the dealer, where it was diagnosed that the rearview camera had failed. The vehicle was not repaired. The contact stated that the failure had been occurring routinely. The contact stated that the manufacturer had exceeded a reasonable amount of time for the recall repair. The manufacturer was not made aware of the issue. The failure mileage was approximately 100. VIN tool confirms parts not available."
+  },
+  {
+   "odi": "11560021",
+   "groups": [
+    "POWERTRAIN"
+   ],
+   "labels": [
+    "POWER TRAIN"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2023-12-06",
+   "filedDate": "2023-12-13",
+   "narrative": "After stopping vehicle at red light, drive thru, stop sign, when I try to accelerate a check engine light comes on and message power train malfunction/reduced power. The vehicle then has to be put in park, restart, and put back in drive. This happened when pulling out into road at a stop sign, and a busy red light. I feel this is a safety issue. I have taken the vehicle to Lincoln and they state unable to duplicate problem. This has happened four times since I purchased the vehicle new in August 2023. The most recent time was December 6."
+  },
+  {
+   "odi": "11571059",
+   "groups": [
+    "ELECTRICAL",
+    "SEATS"
+   ],
+   "labels": [
+    "ELECTRICAL SYSTEM",
+    "SEATS"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-02-09",
+   "filedDate": "2024-02-09",
+   "narrative": "Memory seat moves on its own while driving. It also fails to retain memory settings. Has been to dealer multiple times and the seat motor was replaced twice. It's dangerous to drive as you must adjust seat while driving constantly. Electronics system doesn't remember settings forcing you to continually adjust while driving - very distracting. Once the seat pushed me all the way forward onto the dashboard while driving on the freeway."
+  },
+  {
+   "odi": "11612166",
+   "groups": [
+    "DRIVER_ASSIST",
+    "OTHER"
+   ],
+   "labels": [
+    "UNKNOWN OR OTHER",
+    "BACK OVER PREVENTION"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2023-05-12",
+   "filedDate": "2024-09-02",
+   "narrative": "May 12,2023 Manufacturer Recall Number23S23 NHTSA Recall Number23V342 Despite my repeated calls, Pugmire Lincoln of Marietta has failed to schedule a repair to my recalled rear camera. Right now, the camera works about 50% of the time and remains a dangerous situation. I have spoken to the Dealer's Maintenance Manager and the Sales Manager, who do nothing but deflect, with promises to call me back but they never do."
+  },
+  {
+   "odi": "11621224",
+   "groups": [
+    "BRAKES",
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "SERVICE BRAKES",
+    "FORWARD COLLISION AVOIDANCE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 2,
+   "deaths": 0,
+   "incidentDate": "2024-10-20",
+   "filedDate": "2024-10-22",
+   "narrative": "While driving on [XXX] I was in traffic, Car ahead of me was 2 Car lengths ahead, emergency Brake slammed on! I had put my foot lightly on brake to slow down to keep safe distance! We were violently thrown forward( unexpected stoppage) . Car in back had to slam on its brakes and swerve off Road to keep from hitting us! This has happened about 4 times. I have taken Car to dealer and they keep saying there is nothing wrong with the Car! The Service guy who I am assigned to told me to cut off the Braking system. If it’s not safe why do the keep it on the Car and sell it! I am afraid to drive the Car for fear I will be killed or injure somebody else! The Service dept does not note what I brought Car in for on my service history, this is deceptive record keeping! Claiming I brought Car in for other services, when I clearly complained about the Braking problem! INFORMATION REDACTED PURSUANT TO THE FREEDOM OF INFORMATION ACT (FOIA), 5 U.S.C. 552(B)(6)"
+  },
+  {
+   "odi": "11643038",
+   "groups": [
+    "OTHER"
+   ],
+   "labels": [
+    "UNKNOWN OR OTHER"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-10-05",
+   "filedDate": "2025-02-16",
+   "narrative": "I bought my car new. It has 5070 miles and the battery went dead. The car is in the garage when not in use. The dealer would not replace it and I contacted the Lincoln company and hear no response from them."
+  },
+  {
+   "odi": "11647067",
+   "groups": [
+    "BRAKES"
+   ],
+   "labels": [
+    "SERVICE BRAKES"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-02-26",
+   "filedDate": "2025-03-07",
+   "narrative": "Not often, but at least 1-2 times a year at slow speeds, the brakes fail to function. The pedal feels odd, and unresponsive usually under 5mph parking lot type speeds. Have to place car in park in order for it to stop. Had to dealer when I first got it almost 3yrs ago but they were unable ro duplicate. Restarting the car resolved issue for the instance and it could be a year before it happens again. It’s scary, Google search brings this issue right up with a lot of complaints. This sounds like a future recall."
+  },
+  {
+   "odi": "11697168",
+   "groups": [
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "BACK OVER PREVENTION"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-08-15",
+   "filedDate": "2025-11-03",
+   "narrative": "The contact owns a 2022 Lincoln Corsair. The contact received notification of NHTSA Campaign Number: 25V510000 (BACK OVER PREVENTION); however, the part to do the recall repair was not yet available. The contact stated that the manufacturer had exceeded a reasonable amount of time for the recall repair. The manufacturer was made aware of the issue. The contact had not experienced a failure."
+  },
+  {
+   "odi": "11702610",
+   "groups": [
+    "FUEL",
+    "ENGINE",
+    "ELECTRICAL"
+   ],
+   "labels": [
+    "ELECTRICAL SYSTEM",
+    "ENGINE",
+    "FUEL/PROPULSION SYSTEM"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-08-30",
+   "filedDate": "2025-12-02",
+   "narrative": "My 2022 Lincoln Corsair has an open NHTSA recall (25V789 / Ford 25SC4) for a high-voltage battery cell internal short circuit that can cause sudden loss of motive power. There is currently NO remedy available. Before this recall was issued, my vehicle already lost power while I was driving on the highway, creating an immediate crash risk. This confirms the defect is active in my vehicle. In addition to the recall, the vehicle has experienced multiple major failures including: a long block engine replacement, HV battery program involvement, electrical system issues, axle/drivetrain repairs, and multiple CSP campaigns. These failures show a repeated pattern of serious defects. Lincoln Customer Relations and my dealership have stated they “cannot do anything” because there is no remedy, and told me I must continue driving the vehicle despite the documented highway shutdown. I am extremely concerned for my safety because the recall states that loss of power increases the risk of a crash, and I have already experienced this. I am filing this complaint because the vehicle is unsafe to operate, has an active safety defect with no available repair, and I have not been offered a safe resolution by Lincoln. I am requesting NHTSA review and investigation. VIN: [XXX] Mileage: ~57,200 INFORMATION REDACTED PURSUANT TO THE FREEDOM OF INFORMATION ACT (FOIA), 5 U.S.C. 552(B)(6)"
+  },
+  {
+   "odi": "11704159",
+   "groups": [
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "BACK OVER PREVENTION"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-08-08",
+   "filedDate": "2025-12-10",
+   "narrative": "The contact owns a 2022 Lincoln Corsair. The contact received notification of NHTSA Campaign Number: 25V510000 (Back Over Prevention); however, the part to do the recall repair was unavailable. The contact stated that the manufacturer had exceeded a reasonable amount of time for the recall repair. The dealer was not contacted. The manufacturer was not made aware of the issue. The contact had not experienced a failure."
+  },
+  {
+   "odi": "11708157",
+   "groups": [
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "BACK OVER PREVENTION"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-12-05",
+   "filedDate": "2026-01-01",
+   "narrative": "The rear camera feed is very blurry. Often times it in usable. Sometimes cross traffic alert does not work. I know this is part of the recall but with no solution available should I be entitled to a rental while waiting?"
+  },
+  {
+   "odi": "11712396",
+   "groups": [
+    "ELECTRICAL"
+   ],
+   "labels": [
+    "ELECTRICAL SYSTEM"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-11-20",
+   "filedDate": "2026-01-21",
+   "narrative": "The contact owns a 2022 Lincoln Corsair. The contact received notification of NHTSA Campaign Number: 25V789000 (Electrical System). The contact made several calls to a local dealer for updates on parts availability but was informed that the parts was not yet available. The contact stated that the manufacturer had exceeded a reasonable amount of time for the recall repair. The manufacturer was not informed. The contact had not experienced a failure."
+  },
+  {
+   "odi": "11716698",
+   "groups": [
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "BACK OVER PREVENTION"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2024-02-09",
+   "filedDate": "2026-02-09",
+   "narrative": "The contact owns a 2022 Lincoln Corsair. The contact received notification of NHTSA Campaign Number: 25V510000 (Back Over Prevention); however, the part to do the recall repair was unavailable. The contact stated that the manufacturer had exceeded a reasonable amount of time for the recall repair. While in reverse, the back over prevention camera intermittently displayed a blurred image. The dealer was contacted, and confirmed the part was not available for the recall repair. The dealer referred the contact to the NHSTA Hotline to report the issue. The manufacturer was made aware of the issue. The failure mileage was approximately 35,000."
+  },
+  {
+   "odi": "11717496",
+   "groups": [
+    "AIRBAGS"
+   ],
+   "labels": [
+    "AIR BAGS"
+   ],
+   "crash": true,
+   "fire": false,
+   "injuries": 1,
+   "deaths": 0,
+   "incidentDate": "2026-02-05",
+   "filedDate": "2026-02-12",
+   "narrative": "On February 5, 2026, the vehicle was involved in an accident in which the driver side was struck by another vehicle as it went through an intersection. The other vehicle was going approximately 40 mph when it impacted my vehicle. The driver side was impacted hard enough that the door would not open, yet none of the airbags went off. When the vehicle was towed to a collision repair center, the owner upon completing an estimate said he believed the airbags had malfunctioned, as the side airbags definitely should have gone off, and potentially the front ones should have, too. The vehicle is currently still at the collision center, but insurance has determined it to be a total loss and will be taking possession at some point in the near future."
+  },
+  {
+   "odi": "11727931",
+   "groups": [
+    "DRIVER_ASSIST"
+   ],
+   "labels": [
+    "BACK OVER PREVENTION"
+   ],
+   "crash": true,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2025-09-10",
+   "filedDate": "2026-03-30",
+   "narrative": "The contact owns a 2022 Lincoln Corsair. The contact received notifications of NHTSA campaign numbers: 25V510000 (BACK OVER PREVENTION) and 26V123000 (BACK OVER PREVENTION). However, the parts to do the recall repairs were not yet available. The contact stated that while his wife was driving in reverse(R) the rearview camera would display a black screen and the alarm failed to function as intended. No warning lights were illuminated. The contact stated that on a separate occasion, the rearview camera would display a distorted image while the vehicle was in reverse(R). The contact stated that the failure had obstructed the driver's visibility, which prevented the driver from safely operating the vehicle. Due to the failure, the contact's wife hit an unknown object. The contact stated that no injuries were reported. No police report was filed. The contact stated that the back light broke and the rear bumper was pushed inward. The vehicle was taken to a collision center. The vehicle was not repaired due to cost. The local dealer was not contacted. The contact stated that the manufacturer had exceeded a reasonable amount of time for the recall repair. The manufacturer was not notified of the failure. The failure mileage was approximately 35,000."
+  },
+  {
+   "odi": "11729980",
+   "groups": [
+    "ELECTRICAL"
+   ],
+   "labels": [
+    "ELECTRICAL SYSTEM"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2026-04-08",
+   "filedDate": "2026-04-08",
+   "narrative": "The contact owns a 2022 Lincoln Corsair. The contact received notification of NHTSA Campaign Number: 25V789000 (ELECTRICAL SYSTEM); however, the part to do the recall repair was not yet available. The local dealer was contacted, and it was confirmed that the part was not yet available. The contact stated that the manufacturer had exceeded a reasonable amount of time for the recall repair. The manufacturer was made aware of the issue. The contact had not experienced a failure."
+  },
+  {
+   "odi": "11730181",
+   "groups": [
+    "LIGHTING"
+   ],
+   "labels": [
+    "EXTERIOR LIGHTING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2026-04-09",
+   "filedDate": "2026-04-09",
+   "narrative": "The contact owns a 2022 Lincoln Corsair. The contact stated that while driving at an undisclosed speed, another driver informed the contact that the rear exterior lights were inoperable. Additionally, the contact later became aware that the rear taillights were flashing continuously. Upon investigating the failure online, the contact related the failure to NHTSA Campaign Number: 25V688000 (Exterior Lighting). The vehicle was taken to the dealer, where the contact was informed that the VIN was not included in the recall. The vehicle was not diagnosed or repaired. The manufacturer was not contacted. The failure mileage was approximately 60,000."
+  },
+  {
+   "odi": "11731532",
+   "groups": [
+    "ELECTRICAL"
+   ],
+   "labels": [
+    "ELECTRICAL SYSTEM"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2026-04-16",
+   "filedDate": "2026-04-16",
+   "narrative": "The contact owns a 2022 Lincoln Corsair. The contact received notifications of NHTSA Campaign Numbers: 24V954000 (Electrical System) and 25V789000 (Electrical System); however, the part to do the recall repair was not yet available. The local dealer was contacted. The contact stated that the manufacturer had exceeded a reasonable amount of time for the recall repair. The manufacturer was not made aware of the issue. The contact had not experienced a failure."
+  },
+  {
+   "odi": "11748981",
+   "groups": [
+    "VISIBILITY",
+    "OTHER"
+   ],
+   "labels": [
+    "UNKNOWN OR OTHER",
+    "VISIBILITY/WIPER"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2026-06-22",
+   "filedDate": "2026-07-08",
+   "narrative": "Sun roof top trim from down , top trim plastic not securely install. Top trim, It can be projectile to front driver or front passenger when car hid the break. Sun roof screen came down block the sign of center rear view mirror. [XXX] INFORMATION REDACTED PURSUANT TO THE FREEDOM OF INFORMATION ACT (FOIA), 5 U.S.C. 552(B)(6)"
+  },
+  {
+   "odi": "11750200",
+   "groups": [
+    "VISIBILITY"
+   ],
+   "labels": [
+    "VISIBILITY/WIPER"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2026-07-13",
+   "filedDate": "2026-07-14",
+   "narrative": "Panoramic roof shade will not roll up properly. Shade is hanging down and is blocking the view in the rear view mirror."
+  },
+  {
+   "odi": "11757880",
+   "groups": [
+    "VISIBILITY"
+   ],
+   "labels": [
+    "VISIBILITY"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2026-06-19",
+   "filedDate": "2026-08-19",
+   "narrative": "The contact owns a 2022 Lincoln Corsair. The contact received notification of NHTSA Campaign Number: 26V117000 (Visibility); however, the part to do the recall repair was not yet available. The contact stated that the windshield wipers were intermittently inoperable while driving. Two dealers were contacted and confirmed that parts were not available. The vehicle was not diagnosed or repaired. The contact stated that the manufacturer had exceeded a reasonable amount of time for the recall repair. The manufacturer was made aware of the failure, but no assistance was provided. The failure mileage was approximately 24,300."
+  },
+  {
+   "odi": "11758198",
+   "groups": [
+    "POWERTRAIN"
+   ],
+   "labels": [
+    "POWER TRAIN"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2026-07-20",
+   "filedDate": "2026-08-20",
+   "narrative": "At around 125,000, my car developed a shudder at switching gears. Ford has previously identified a problem with my car, which was manufactured before XXX, and purchased on or around XXX. They have since sent out a Technical Service Bulletin (TSB25-2154). No diagnostic codes are identified for the car, but since my car's extended warranty expired at 100,000 miles, I have a potentially dangerous car, where the torque converter may explode within the transmission and cause catastrophic failure. I drive XXX daily between [XXX], and [XXX], which is one of the most dangerous sections of the road. This problem is on top of 3 recalls for the rear camera. INFORMATION REDACTED PURSUANT TO THE FREEDOM OF INFORMATION ACT (FOIA), 5 U.S.C. 552(B)(6)"
+  },
+  {
+   "odi": "11758603",
+   "groups": [
+    "POWERTRAIN"
+   ],
+   "labels": [
+    "POWER TRAIN"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2026-05-25",
+   "filedDate": "2026-08-21",
+   "narrative": "The contact owns a 2022 Lincoln Corsair. The contact stated that while driving at various speeds, the vehicle experienced severe, erratic shifting in all gears, transmission slippage, and hesitation. No warning light was illuminated. The vehicle was initially taken to an independent mechanic, where a transmission replacement was recommended. The vehicle was then taken to the dealer, where excessive metal debris was found inside the transmission, and it was determined that the transmission needed to be replaced. The vehicle was not repaired. The manufacturer was notified of the failure and denied financial assistance. The failure mileage was approximately 75,000."
+  },
+  {
+   "odi": "11760904",
+   "groups": [
+    "ENGINE",
+    "POWERTRAIN",
+    "ELECTRICAL"
+   ],
+   "labels": [
+    "POWER TRAIN",
+    "ELECTRICAL SYSTEM",
+    "ENGINE"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2026-01-06",
+   "filedDate": "2026-08-31",
+   "narrative": "Several problems have occurred, not sure if they are related or not. The vehicle is available for inspection upon request. In my opinion as a retired mechanic the problem components might include transmission, torque converter, accelerator or any electrical components associated with these systems. There were no warning lamps or messages related to the situation before or since. The following are my descriptions of the two issues: 1) In every day around town driving, mostly at lower speeds or after coasting, the transmission jerks, stutters and chugs. The sensation feels exactly like driving with a manual trans and trying to start from a stop in third gear. Related or not, it also seems to have a rough and jerky downshift as the vehicle slows down to stop. It happens EVERY TIME I DRIVE THE CAR, not just occasionally. 2) On a few other occasions, I stepped on the accelerator and got no response. One time I was at highway speed, let off to coast in traffic and got no response when I went to accelerate again. It felt like the transmission slipped into neutral or the ECM got no signal from the accelerator. I let off the accelerator and stepped on it again and it did accelerate the second time. In another situation, I was on a four-lane road attempting to turn left across two lanes of oncoming traffic. I was in a left turn lane on a green light, stopped and waiting for traffic to clear before starting to make my turn. As I let off the brake and started rolling to make my turn, an oncoming car changed lanes causing me to let off the gas momentarily. I was now into an oncoming traffic lane and when I went to accelerate the car did nothing. In fear of a head on collision I started to panic and stepped on the gas again with no response and then on a second attempt it did accelerate and I safely made my turn with horns blowing at me from the other car. That situation scared me half to death. Wickstrom Lincoln and Napleton Lincoln in Illinois have been unable to resolve."
+  },
+  {
+   "odi": "11767022",
+   "groups": [
+    "LIGHTING"
+   ],
+   "labels": [
+    "EXTERIOR LIGHTING"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2026-09-19",
+   "filedDate": "2026-09-25",
+   "narrative": "After a rain the rear tail lights went out. Water is getting in the light and shorting out the lights. On line it is a known issue and Lincoln is handling it under warranty for 2024 - 2026 and listed as a safety issue. My 2022 is 3 weeks out of warranty and nothing is offered. The cost to correct over $2000 with no guarantee it won’t happen again."
+  },
+  {
+   "odi": "11777393",
+   "groups": [
+    "POWERTRAIN",
+    "SPEED_CONTROL"
+   ],
+   "labels": [
+    "POWER TRAIN",
+    "VEHICLE SPEED CONTROL"
+   ],
+   "crash": false,
+   "fire": false,
+   "injuries": 0,
+   "deaths": 0,
+   "incidentDate": "2026-11-11",
+   "filedDate": "2026-11-11",
+   "narrative": "Unintended forward surging at stops, violent drivetrain shudder during braking, and sudden engine stalling while pulling out into live traffic (captured on video). My 2022 Lincoln Corsair (VIN: [XXX]) has suffered from a continuous, unresolved automatic transmission failure since approximately 50,000 miles (documented while under Lincoln's factory warranty at Gray-Daniels Lincoln in Brandon, MS). The defect began as an intermittent low-speed metal-grinding noise around 50,000 miles, progressed into harsh low-speed shift jerking (2-3, 3-4, and 4-3 shifts), and continued despite a sensor replacement, a torque converter replacement, a transmission line flush, and a TCM/PCM computer update. The vehicle now exhibits three severe safety hazards: 1. Unintended forward surging/lurching while sitting at a complete stop with the brake pedal firmly depressed. 2. Violent drivetrain shuddering and erratic gear hunting while braking to decelerate (confirmed unrelated to the brake pads or rotors). 3. Sudden, complete engine stalling while the transmission remains in Drive (D), triggering the dashboard message: \"Shift to P, then Restart Engine.\" Most recently, on the evening of [XXX] my wife was driving the vehicle with our [XXX] daughter in the backseat. While attempting to pull out from a dead stop into live, oncoming traffic, the transmission malfunctioned and stalled the engine completely in the path of passing vehicles. Both the dashboard warning and the live traffic stall event—with passing traffic visible and our [XXX] daughter audible in the backseat—were captured on video. Despite repeated service visits and an active corporate escalation with Lincoln Client Services (Case #[XXX] [XXX]), the dealership and manufacturer have failed to permanently repair the transmission. INFORMATION REDACTED PURSUANT TO THE FREEDOM OF INFORMATION ACT (FOIA), 5 U.S.C. 552(B)(6)"
+  }
+ ],
+ "recalls": [
+  {
+   "campaign": "22V149000",
+   "groups": [
+    "ELECTRICAL"
+   ],
+   "componentPath": "ELECTRICAL SYSTEM:PROPULSION SYSTEM:TRACTION BATTERY",
+   "reportReceivedDate": "2022-03-11",
+   "summary": "Ford Motor Company (Ford) is recalling certain 2022 Corsair and 2021-2022 Escape vehicles equipped with a 2.5L Hybrid powertrain. The high voltage battery may fail, resulting in a sudden loss of drive power.",
+   "consequence": "A sudden loss of drive power increases the risk of a crash.",
+   "remedy": "Dealers will replace the high voltage battery, free of charge. Owner notification letters were mailed March 28, 2022. Owners may contact Ford customer service at [PHONE]. Ford's number for this recall is 21S48.",
+   "parkIt": false,
+   "parkOutSide": false,
+   "overTheAirUpdate": false
+  },
+  {
+   "campaign": "22V484000",
+   "groups": [
+    "ENGINE"
+   ],
+   "componentPath": "ENGINE AND ENGINE COOLING",
+   "reportReceivedDate": "2022-07-07",
+   "summary": "Ford Motor Company (Ford) is recalling certain 2020-2022 Escape, 2021-2022 Lincoln Corsair, and 2022 Maverick vehicles equipped with 2.5L HEV or PHEV engines. In the event of an engine failure, engine oil and fuel vapor may be released into the engine compartment and accumulate near ignition sources such as hot engine or exhaust components, possibly resulting in an engine compartment fire.",
+   "consequence": "An engine compartment fire increases the risk of injury.",
+   "remedy": "Owners are advised to park and shut off the engine as quickly as possible if they hear unexpected engine noises, notice a reduction in vehicle power, or see smoke. Dealers will modify the under engine shield and active grille shutter, free of charge. Owner notification letters were mailed August 19, 2022. Owners may contact Ford customer service at [PHONE]. Ford's number for this recall is 22S47.",
+   "parkIt": false,
+   "parkOutSide": false,
+   "overTheAirUpdate": false
+  },
+  {
+   "campaign": "22V953000",
+   "groups": [
+    "SEAT_BELTS"
+   ],
+   "componentPath": "SEAT BELTS:FRONT:WARNING LIGHT/DEVICES",
+   "reportReceivedDate": "2022-12-23",
+   "summary": "Ford Motor Company (Ford) is recalling certain 2020-2023 Lincoln Aviator and 2020-2022 Lincoln Corsair vehicles equipped with a Revel Audio System. When the driver's seat belt is not buckled and the vehicle is started, the seat belt warning system may activate the audible warning chime for an insufficient amount of time of less than 4 seconds. As such, these vehicles fail to comply with the requirements of Federal Motor Vehicle Safety Standard number 208, \"Occupant Crash Protection.\"",
+   "consequence": "An audible warning chime that does not properly alert of an unbelted seat belt can increase the risk of injury during a crash.",
+   "remedy": "Dealers will update the audio control module software, free of charge. Owner notification letters were mailed February 7, 2023. Owners may contact Ford customer service at [PHONE]. Ford's number for this recall is 22C35.",
+   "parkIt": false,
+   "parkOutSide": false,
+   "overTheAirUpdate": false
+  },
+  {
+   "campaign": "23V022000",
+   "groups": [
+    "DRIVER_ASSIST"
+   ],
+   "componentPath": "BACK OVER PREVENTION: SENSING SYSTEM: CAMERA",
+   "reportReceivedDate": "2023-01-23",
+   "summary": "Ford Motor Company (Ford) is recalling certain 2020-2023 Explorer, Lincoln Aviator, and 2020-2022 Lincoln Corsair vehicles equipped with a 360-degree camera. The video output may fail, preventing the rearview camera image from displaying.",
+   "consequence": "Loss of the rearview camera image can reduce the driver's rear visibility, increasing the risk of a crash.",
+   "remedy": "Dealers will update the image processing module (IPMB) software, free of charge. Interim owner notification letters informing owners of the safety risk were mailed April 25, 2023. Owner notification letters were mailed February 13, 2023. Owners may contact Ford customer service at [PHONE]. Ford's number for this recall is 23S02. This recall expands and replaces NHTSA recall number 21V-735. Vehicles previously repaired under 21V-735 will need to have the new remedy performed.",
+   "parkIt": false,
+   "parkOutSide": false,
+   "overTheAirUpdate": false
+  },
+  {
+   "campaign": "23V342000",
+   "groups": [
+    "DRIVER_ASSIST"
+   ],
+   "componentPath": "BACK OVER PREVENTION: SENSING SYSTEM: CAMERA",
+   "reportReceivedDate": "2023-05-12",
+   "summary": "Ford Motor Company (Ford) is recalling certain 2020-2023 Explorer, Lincoln Aviator, and 2020-2022 Lincoln Corsair vehicles equipped with a 360-degree camera. The video output may fail, preventing the rearview camera image from displaying.",
+   "consequence": "Loss of the rearview camera image can reduce the driver's rear visibility, increasing the risk of a crash.",
+   "remedy": "Dealers will replace the 360-degree camera, free of charge. Owner notification letters were mailed November 10, 2023. Owners may contact Ford customer service at [PHONE]. Ford's number for this recall is 23S23. This recall expands and replaces NHTSA recall number 23V-022. Vehicles previously repaired under 23V-022 will need to have the new remedy performed.",
+   "parkIt": false,
+   "parkOutSide": false,
+   "overTheAirUpdate": false
+  },
+  {
+   "campaign": "23V380000",
+   "groups": [
+    "ENGINE"
+   ],
+   "componentPath": "ENGINE",
+   "reportReceivedDate": "2023-05-27",
+   "summary": "Ford Motor Company (Ford) is recalling certain 2020-2023 Escape, 2022-2023 Maverick, and 2021-2023 Corsair vehicles equipped with 2.5L HEV or PHEV engines. In the event of an engine failure, engine oil and fuel vapor may be released into the engine compartment and accumulate near ignition sources such as hot engine or exhaust components, possibly resulting in an engine compartment fire.",
+   "consequence": "An engine compartment fire increases the risk of injury.",
+   "remedy": "Owners are advised to park and shut off the engine as quickly as possible if they hear unexpected engine noises, notice a reduction in vehicle power, or see smoke. Dealers will replace the engine long-block in 2023 Escape and Corsair vehicles. For the other vehicles, dealers will update the powertrain control module software. If a connecting rod bearing failure is detected, dealers will replace the engine long-block. All inspections and repairs will be performed free of charge. Owner notification letters were mailed on June 14, 2024. Owners may contact Ford customer service at [PHONE]. Ford's number for this recall is 23S27. This recall expands and replaces recall number 22V-484. Vehicles previously repaired under 22V-484 will need to have the new remedy completed.",
+   "parkIt": false,
+   "parkOutSide": false,
+   "overTheAirUpdate": false
+  },
+  {
+   "campaign": "24V330000",
+   "groups": [
+    "POWERTRAIN"
+   ],
+   "componentPath": "POWER TRAIN:AUTOMATIC TRANSMISSION:CONTROL MODULE (TCM/PCM/TECM)",
+   "reportReceivedDate": "2024-05-11",
+   "summary": "Ford Motor Company (Ford) is recalling certain 2022-2024 Maverick, 2020-2022 Escape, and 2021-2022 Lincoln Corsair vehicles. The Hybrid Powertrain Control Module (HPCM) software may cause the vehicle to shift into neutral unexpectedly, causing a loss of drive power.",
+   "consequence": "A loss of drive power increases the risk of a crash.",
+   "remedy": "Dealers will update the HPCM software, free of charge. Owner notification letters were mailed May 22, 2024. Owners may contact Ford customer service at [PHONE]. Ford's number for this recall is 24S33.",
+   "parkIt": false,
+   "parkOutSide": false,
+   "overTheAirUpdate": false
+  },
+  {
+   "campaign": "24V852000",
+   "groups": [
+    "OTHER"
+   ],
+   "componentPath": "EQUIPMENT:OTHER:LABELS",
+   "reportReceivedDate": "2024-11-08",
+   "summary": "Ford Motor Company (Ford) is recalling certain 2020-2025 Explorer, Lincoln Aviator, 2020-2024 Escape, Lincoln Corsair, 2018-2024 F-150, Expedition and Lincoln Navigator vehicles. The air bag warning label may be missing from the dashboard. As such, these vehicles fail to comply with the requirement Federal Motor Vehicle Safety Standard number 208, \"Occupant Crash Protection.\"",
+   "consequence": "Without a label that shows the proper restraint usage guidelines, the occupants may have an increased risk of injury in the event of a crash.",
+   "remedy": "Ford will mail owners the warning labels, free of charge. Owner notification letters were mailed December 19, 2024. Owners may call Ford customer service at [PHONE]. Ford's number for this recall is 24C39.",
+   "parkIt": false,
+   "parkOutSide": false,
+   "overTheAirUpdate": false
+  },
+  {
+   "campaign": "24V954000",
+   "groups": [
+    "ELECTRICAL"
+   ],
+   "componentPath": "ELECTRICAL SYSTEM:PROPULSION SYSTEM:TRACTION BATTERY:MANAGEMENT SYSTEM/ENERGY CONTROL MODULE (BMS/BECM)",
+   "reportReceivedDate": "2024-12-20",
+   "summary": "Ford Motor Company (Ford) is recalling certain 2020-2024 Ford Escape, and 2021-2024 Lincoln Corsair vehicles. A manufacturing defect in one or more of the high voltage battery cells may result in an internal short circuit and battery failure.",
+   "consequence": "Battery failure can cause a loss of drive power, increasing the risk of a crash. Battery failure can also increase the risk of a fire.",
+   "remedy": "Owners are advised not to charge battery till the remedy has been completed. Dealers will perform a battery energy control module (BECM) software update, and replace the high voltage battery pack, as necessary, free of charge. Owner notification letters were mailed on May 30, 2025. Owners may contact Ford customer service at [PHONE]. Ford's number for this recall is 24S79.",
+   "parkIt": false,
+   "parkOutSide": false,
+   "overTheAirUpdate": false
+  },
+  {
+   "campaign": "25V048000",
+   "groups": [
+    "DRIVER_ASSIST"
+   ],
+   "componentPath": "BACK OVER PREVENTION: SENSING SYSTEM: CAMERA",
+   "reportReceivedDate": "2025-01-31",
+   "summary": "Ford Motor Company (Ford) is recalling certain 2021 Expedition, 2021-2022 Super Duty F-250, F-350, F-450, F-550, F-600, and 2020-2022 Lincoln Corsair vehicles. The rearview camera may display a blank or distorted image.",
+   "consequence": "Rearview camera failure can reduce the driver's view of what is behind the vehicle, increasing the risk of a crash.",
+   "remedy": "Dealers will replace the rearview camera as necessary, free of charge. Owner notification letters were mailed September 18, 2025. Owners may contact Ford customer service at [PHONE]. Ford's number for this recall is 25S05.",
+   "parkIt": false,
+   "parkOutSide": false,
+   "overTheAirUpdate": false
+  },
+  {
+   "campaign": "25V133000",
+   "groups": [
+    "POWERTRAIN"
+   ],
+   "componentPath": "POWER TRAIN:AUTOMATIC TRANSMISSION:CONTROL MODULE (TCM/PCM/TECM)",
+   "reportReceivedDate": "2025-03-01",
+   "summary": "Ford Motor Company (Ford) is recalling certain 2022-2024 Maverick, 2022 Escape, and 2021-2022 Lincoln Corsair vehicles previously repaired incorrectly under recall number 24V-330. The Hybrid Powertrain Control Module (HPCM) software may cause the vehicle to shift into neutral unexpectedly, causing a loss of drive power.",
+   "consequence": "A loss of drive power increases the risk of a crash.",
+   "remedy": "Dealers will update the HPCM software, free of charge. Owner notification letters were mailed April 11, 2025. Owners may contact Ford customer service at [PHONE]. Ford's number for this recall is 25S16.",
+   "parkIt": false,
+   "parkOutSide": false,
+   "overTheAirUpdate": false
+  },
+  {
+   "campaign": "25V159000",
+   "groups": [
+    "DRIVER_ASSIST"
+   ],
+   "componentPath": "BACK OVER PREVENTION:SOFTWARE",
+   "reportReceivedDate": "2025-03-14",
+   "summary": "Ford Motor Company (Ford) is recalling certain 2020-2023 Explorer, Lincoln Aviator, and 2020-2022 Lincoln Corsair vehicles previously repaired incorrectly under recall number 23V-342. The video output may fail, preventing the rearview camera image from displaying.",
+   "consequence": "Loss of the rearview camera image can reduce the driver's rear visibility, increasing the risk of a crash.",
+   "remedy": "Dealers will update the Image Processing Module software, free of charge. Owner notification letters were mailed April 25, 2025. Owners may contact Ford customer service at [PHONE]. Ford's number for this recall is 25S27.",
+   "parkIt": false,
+   "parkOutSide": false,
+   "overTheAirUpdate": false
+  },
+  {
+   "campaign": "25V338000",
+   "groups": [
+    "SEAT_BELTS"
+   ],
+   "componentPath": "SEAT BELTS:FRONT:WARNING LIGHT/DEVICES",
+   "reportReceivedDate": "2025-05-23",
+   "summary": "Ford Motor Company (Ford) is recalling certain 2020-2023 Lincoln Aviator and Lincoln Corsair vehicles equipped with a Revel Audio System that were repaired incorrectly under recall 22V-953. When the driver's seat belt is not buckled and the vehicle is started, the seat belt warning system may activate the audible warning chime for an insufficient amount of time of less than 4 seconds. As such, these vehicles fail to comply with the requirements of Federal Motor Vehicle Safety Standard number 208, \"Occupant Crash Protection.\"",
+   "consequence": "An audible warning chime that does not properly alert of an unbelted seat belt can increase the risk of injury during a crash.",
+   "remedy": "Dealers will update the audio control module software, free of charge. Owner notification letters were mailed July 3, 2025. Owners may contact Ford customer service at [PHONE]. Ford's number for this recall is 25C18.",
+   "parkIt": false,
+   "parkOutSide": false,
+   "overTheAirUpdate": false
+  },
+  {
+   "campaign": "25V345000",
+   "groups": [
+    "ENGINE"
+   ],
+   "componentPath": "ENGINE",
+   "reportReceivedDate": "2025-05-23",
+   "summary": "Ford Motor Company (Ford) is recalling certain 2020-2023 Escape, 2021-2023 Corsair, and 2022-2023 Maverick vehicles equipped with 2.5L HEV or PHEV engines that were repaired incorrectly under recall 23V380. In the event of an engine failure, engine oil and fuel vapor may be released into the engine compartment and accumulate near ignition sources such as hot engine or exhaust components, possibly resulting in an engine compartment fire.",
+   "consequence": "An engine compartment fire increases the risk of injury.",
+   "remedy": "Owners are advised to park and shut off the engine as quickly as possible if they hear unexpected engine noises, notice a reduction in vehicle power, or see smoke. Dealers will update the powertrain control module software, free of charge. Owner notification letters were mailed June 27, 2025. Owners may contact Ford customer service at [PHONE]. Ford's number for this recall is 25S54.",
+   "parkIt": false,
+   "parkOutSide": false,
+   "overTheAirUpdate": false
+  },
+  {
+   "campaign": "25V442000",
+   "groups": [
+    "DRIVER_ASSIST"
+   ],
+   "componentPath": "BACK OVER PREVENTION:SOFTWARE",
+   "reportReceivedDate": "2025-06-27",
+   "summary": "Ford Motor Company (Ford) is recalling certain 2018-2022 Transit Connect, 2019-2020 MKZ, MKX, Edge, Continental, F-150, Nautilus, Fusion, 2019-2023 Ranger, Mustang, 2020-2021 EcoSport, Expedition, Navigator, 2020-2022 Escape, F-250 SD, Corsair, 2020-2023 Aviator, Transit, 2020-2024 Explorer, 2021-2024 Bronco Sport, and 2022-2024 Maverick vehicles. A software error may cause the rearview camera to display a blank image, or the image may remain on the display after the backing event has ended.",
+   "consequence": "A rearview camera that displays a blank image can reduce the driver's view behind the vehicle. A rearview image that continues to be displayed after the vehicle is shifted out of reverse may distract the driver. Both of these situations can increase the risk of a crash.",
+   "remedy": "Dealers will update the rearview camera software, free of charge. Owner notification letters were mailed September 4, 2025. Owners may contact Ford customer service at [PHONE]. Ford's number for this recall is 25S72.",
+   "parkIt": false,
+   "parkOutSide": false,
+   "overTheAirUpdate": false
+  },
+  {
+   "campaign": "25V510000",
+   "groups": [
+    "DRIVER_ASSIST"
+   ],
+   "componentPath": "BACK OVER PREVENTION: SENSING SYSTEM: CAMERA",
+   "reportReceivedDate": "2025-08-08",
+   "summary": "Ford Motor Company (Ford) is recalling certain 2020-2022 Lincoln Corsair vehicles. Water may enter into the rearview camera connectors, which can cause the rearview camera image not to appear on the display or display a distorted image.",
+   "consequence": "A rearview camera that displays a blank or distorted image can reduce the drivers view of what is behind the vehicle, increasing the risk of a crash.",
+   "remedy": "Dealers will replace the rearview camera harness and rearview camera, free of charge. Owner notification letters were mailed May 1, 2026. Owners may contact Ford customer service at [PHONE]. Ford's number for this recall is 25S83.",
+   "parkIt": false,
+   "parkOutSide": false,
+   "overTheAirUpdate": false
+  },
+  {
+   "campaign": "25V685000",
+   "groups": [
+    "OTHER"
+   ],
+   "componentPath": "EQUIPMENT:ELECTRICAL:ENGINE BLOCK HEATER",
+   "reportReceivedDate": "2025-10-10",
+   "summary": "Ford Motor Company (Ford) is recalling certain 2016-2019 Lincoln MKC, 2016-2023 Explorer, 2019-2020 Fusion, 2019-2024 Ranger, 2020-2022 Lincoln Corsair, Escape, 2021-2024 Bronco, Bronco Sport, and 2022-2024 Maverick vehicles. The engine block heater may crack and develop a coolant leak, causing it to short circuit when the block heater is plugged in.",
+   "consequence": "An electrical short circuit can increase the risk of a fire.",
+   "remedy": "Owners are advised not to plug in their block heater until the vehicle is remedied. Dealers will replace the block heater, free of charge. Owners will also have a alternative option to replace engine block heater element with a threaded blanking plug, and remove the block heater electrical cord. Interim letters, notifying owners of the safety risk, were mailed December 3, 2025. Additional letters will be sent once the final remedy is available, anticipated December 2026. Owners may contact Ford customer service at [PHONE]. Ford's number for this recall is 25SA4. Vehicle Identification Numbers (VINs) involved in this recall became searchable on NHTSA.gov on October 15, 2025.",
+   "parkIt": false,
+   "parkOutSide": false,
+   "overTheAirUpdate": false
+  },
+  {
+   "campaign": "26V117000",
+   "groups": [
+    "VISIBILITY"
+   ],
+   "componentPath": "VISIBILITY:WINDSHIELD WIPER/WASHER:MOTOR",
+   "reportReceivedDate": "2026-03-03",
+   "summary": "Ford Motor Company (Ford) is recalling certain 2020-2022 Explorer, Escape, Lincoln Aviator, and Lincoln Corsair vehicles. The windshield wiper motor may fail and prevent the windshield wipers from operating properly.",
+   "consequence": "Windshield wipers that fail to operate properly can reduce visibility, increasing the risk of a crash.",
+   "remedy": "Dealers will inspect and replace the front wiper motors as necessary, free of charge. Owner notification letters were mailed November 10, 2026. Owners may contact Ford customer service at [PHONE]. Ford's number for this recall is 26S14. Vehicle Identification Numbers (VINs) involved in this recall became searchable on NHTSA.gov on March 4, 2026.",
+   "parkIt": false,
+   "parkOutSide": false,
+   "overTheAirUpdate": false
+  },
+  {
+   "campaign": "26V123000",
+   "groups": [
+    "DRIVER_ASSIST"
+   ],
+   "componentPath": "BACK OVER PREVENTION:SOFTWARE",
+   "reportReceivedDate": "2026-03-04",
+   "summary": "Ford Motor Company (Ford) is recalling certain 2020-2022 Escape, Lincoln Corsair, 2020-2024 Lincoln Aviator, and Explorer vehicles. The image on the center display may flip or invert, resulting in an incorrectly displayed rearview image when the vehicle is placed in reverse. As such, these vehicles fail to comply with the requirements of Federal Motor Vehicle Safety Standard number 111, \"Rear Visibility.\"",
+   "consequence": "An incorrectly displayed rearview image can reduce the driver’s view behind the vehicle, increasing the risk of a crash.",
+   "remedy": "Dealers will update the accessory protocol interface module (APIM) software, free of charge. Owner notification letters were mailed June 23, 2026. Owners may contact Ford customer service at [PHONE]. Ford's number for this recall is 26C11. Vehicle Identification Numbers (VINs) involved in this recall became searchable on NHTSA.gov on March 5, 2026.",
+   "parkIt": false,
+   "parkOutSide": false,
+   "overTheAirUpdate": false
+  }
+ ],
+ "metrics": {
+  "unmappedLabels": 0,
+  "unmappedLabelList": [],
+  "unparsedDates": 0,
+  "excludedComplaints": 0,
+  "excludedRecalls": 0
+ },
+ "redaction": {
+  "version": 1,
+  "hits": {
+   "email": 0,
+   "url": 0,
+   "phone": 19,
+   "vin": 0,
+   "id": 1,
+   "address": 0,
+   "name": 0
+  }
+ }
+}

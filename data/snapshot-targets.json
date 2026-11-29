@@ -1,0 +1,67 @@
+{
+  "_note": "Snapshot families for the 3 approved presets (Phase 1 gate, 2026-11-28). Each family = base vehicle + adjacent model years + curated siblings (data/siblings.json). Public NHTSA data only.",
+  "families": [
+    {
+      "id": "ford-escape-2022",
+      "base": {
+        "make": "FORD",
+        "model": "ESCAPE",
+        "modelYear": 2022
+      },
+      "adjacentYears": [
+        2020,
+        2021,
+        2023,
+        2024
+      ],
+      "siblings": [
+        {
+          "make": "FORD",
+          "model": "BRONCO SPORT",
+          "modelYear": 2022
+        },
+        {
+          "make": "LINCOLN",
+          "model": "CORSAIR",
+          "modelYear": 2022
+        }
+      ],
+      "focus": [
+        "FUEL"
+      ]
+    },
+    {
+      "id": "honda-crv-2018",
+      "base": {
+        "make": "HONDA",
+        "model": "CR-V",
+        "modelYear": 2018
+      },
+      "adjacentYears": [
+        2017,
+        2019
+      ],
+      "siblings": [],
+      "focus": [
+        "ENGINE"
+      ]
+    },
+    {
+      "id": "mazda-cx30-2022",
+      "control": true,
+      "base": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+      },
+      "adjacentYears": [
+        2021,
+        2023
+      ],
+      "siblings": [],
+      "focus": [
+        "ENGINE"
+      ]
+    }
+  ]
+}

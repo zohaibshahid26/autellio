@@ -1,0 +1,20 @@
+{
+  "_note": "Curated platform siblings. Each pair is hand-verified by co-mention in NHTSA recall summaries of the base vehicle (Phase 1 snapshots, 2026-11-28). Siblings are same model year only.",
+  "pairs": [
+    {
+      "base": { "make": "FORD", "model": "ESCAPE" },
+      "sibling": { "make": "FORD", "model": "BRONCO SPORT" },
+      "evidence": "Named together in 2022 Escape recall summaries 21V922000, 22V191000, 22V859000, 24V187000, 25V165000, 25V442000, 25V467000, 25V685000"
+    },
+    {
+      "base": { "make": "FORD", "model": "ESCAPE" },
+      "sibling": { "make": "LINCOLN", "model": "CORSAIR" },
+      "evidence": "Named together in 2022 Escape recall summaries 22V149000, 22V484000, 23V380000, 24V330000, 24V852000, 24V954000, 25V133000, 25V345000, 25V442000, 25V685000, 26V117000, 26V123000"
+    },
+    {
+      "base": { "make": "FORD", "model": "EXPLORER" },
+      "sibling": { "make": "LINCOLN", "model": "AVIATOR" },
+      "evidence": "Named together in 2020 Explorer recall summaries 19V575000, 19V633000, 19V859000, 20V497000, 20V693000, 20V788000, 21V154000, 21V735000, 23V022000 and 12 more"
+    }
+  ]
+}

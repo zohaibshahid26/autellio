@@ -1,0 +1,8170 @@
+{
+ "schemaVersion": 1,
+ "presetId": "mazda-cx30-2022-control",
+ "recordedAt": "2026-11-28T16:26:38.683Z",
+ "promptVersion": "v1",
+ "models": {
+  "investigator": "claude-sonnet-5-5",
+  "reader": "claude-haiku",
+  "skeptic": "claude-sonnet-5-5"
+ },
+ "caps": {
+  "MAX_ROUNDS": 2,
+  "MAX_BRANCHES": 3,
+  "MAX_REVISIONS": 1,
+  "MAX_LLM_CALLS": 12,
+  "MAX_RUN_TOKENS": 80000,
+  "MAX_NARRATIVES_CODED": 40
+ },
+ "dataSnapshotDate": "2026-11-28",
+ "recordedCostUsd": 0.14639,
+ "events": [
+  {
+   "seq": 1,
+   "t": 1,
+   "actor": "code",
+   "type": "run.started",
+   "payload": {
+    "runId": "rec-20261128162554",
+    "mode": "live",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "focusComponent": "ENGINE",
+    "caps": {
+     "MAX_ROUNDS": 2,
+     "MAX_BRANCHES": 3,
+     "MAX_REVISIONS": 1,
+     "MAX_LLM_CALLS": 12,
+     "MAX_RUN_TOKENS": 80000,
+     "MAX_NARRATIVES_CODED": 40
+    },
+    "dataSnapshotDate": "2026-11-28"
+   }
+  },
+  {
+   "seq": 2,
+   "t": 1,
+   "actor": "code",
+   "type": "step",
+   "payload": {
+    "state": "S1",
+    "status": "running"
+   }
+  },
+  {
+   "seq": 3,
+   "t": 1,
+   "actor": "code",
+   "type": "step",
+   "payload": {
+    "state": "S1",
+    "status": "done"
+   }
+  },
+  {
+   "seq": 4,
+   "t": 1,
+   "actor": "code",
+   "type": "step",
+   "payload": {
+    "state": "S2",
+    "status": "running"
+   }
+  },
+  {
+   "seq": 5,
+   "t": 1,
+   "actor": "code",
+   "type": "step",
+   "payload": {
+    "state": "S2",
+    "status": "done"
+   }
+  },
+  {
+   "seq": 6,
+   "t": 1,
+   "actor": "code",
+   "type": "step",
+   "payload": {
+    "state": "S3",
+    "status": "running"
+   }
+  },
+  {
+   "seq": 7,
+   "t": 2,
+   "actor": "code",
+   "type": "step",
+   "payload": {
+    "state": "S3",
+    "status": "done"
+   }
+  },
+  {
+   "seq": 8,
+   "t": 2,
+   "actor": "code",
+   "type": "step",
+   "payload": {
+    "state": "S4",
+    "status": "running"
+   }
+  },
+  {
+   "seq": 9,
+   "t": 3825,
+   "actor": "code",
+   "type": "budget.update",
+   "payload": {
+    "calls": 1,
+    "tokensIn": 2157,
+    "tokensOut": 347,
+    "costEstimateUsd": 0.0086,
+    "capsHit": []
+   }
+  },
+  {
+   "seq": 10,
+   "t": 3830,
+   "actor": "investigator",
+   "type": "plan",
+   "payload": {
+    "focusComponent": "ENGINE",
+    "hypotheses": [
+     {
+      "id": "H1",
+      "check": "A",
+      "text": "Engine complaints (E-001) exist with no engine recall on file (E-002); check A tests whether any recall covers the engine issues, which would warrant engineering review if none does."
+     },
+     {
+      "id": "H2",
+      "check": "B",
+      "text": "Check B tests whether engine complaints (E-001) continue to appear after any remedy date; since no engine recall is listed (E-002), this may be not applicable and could disprove a post-remedy pattern."
+     },
+     {
+      "id": "H3",
+      "check": "C",
+      "text": "Check C tests whether the 9 engine complaints (E-001) cluster in time or are spread out, which would show whether the signal is a concentrated pattern or scattered reports."
+     }
+    ],
+    "samplingStrategy": "severity",
+    "fallback": false
+   }
+  },
+  {
+   "seq": 11,
+   "t": 3830,
+   "actor": "code",
+   "type": "step",
+   "payload": {
+    "state": "S4",
+    "status": "done"
+   }
+  },
+  {
+   "seq": 12,
+   "t": 3830,
+   "actor": "code",
+   "type": "step",
+   "payload": {
+    "state": "S5",
+    "status": "running"
+   }
+  },
+  {
+   "seq": 13,
+   "t": 7286,
+   "actor": "code",
+   "type": "budget.update",
+   "payload": {
+    "calls": 2,
+    "tokensIn": 4694,
+    "tokensOut": 1173,
+    "costEstimateUsd": 0.0092,
+    "capsHit": []
+   }
+  },
+  {
+   "seq": 14,
+   "t": 7290,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G3_QUOTE",
+    "subject": "ODI 11671440",
+    "pass": true
+   }
+  },
+  {
+   "seq": 15,
+   "t": 7290,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G3_QUOTE",
+    "subject": "ODI 11581293",
+    "pass": true
+   }
+  },
+  {
+   "seq": 16,
+   "t": 7291,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G3_QUOTE",
+    "subject": "ODI 11573722",
+    "pass": true
+   }
+  },
+  {
+   "seq": 17,
+   "t": 7291,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G3_QUOTE",
+    "subject": "ODI 11526712",
+    "pass": true
+   }
+  },
+  {
+   "seq": 18,
+   "t": 7291,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G3_QUOTE",
+    "subject": "ODI 11518430",
+    "pass": true
+   }
+  },
+  {
+   "seq": 19,
+   "t": 7291,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G3_QUOTE",
+    "subject": "ODI 11517788",
+    "pass": true
+   }
+  },
+  {
+   "seq": 20,
+   "t": 7291,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G3_QUOTE",
+    "subject": "ODI 11505472",
+    "pass": true
+   }
+  },
+  {
+   "seq": 21,
+   "t": 7291,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G3_QUOTE",
+    "subject": "ODI 11479293",
+    "pass": true
+   }
+  },
+  {
+   "seq": 22,
+   "t": 7291,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G3_QUOTE",
+    "subject": "ODI 11474653",
+    "pass": true
+   }
+  },
+  {
+   "seq": 23,
+   "t": 7291,
+   "actor": "code",
+   "type": "step",
+   "payload": {
+    "state": "S5",
+    "status": "done"
+   }
+  },
+  {
+   "seq": 24,
+   "t": 7291,
+   "actor": "code",
+   "type": "step",
+   "payload": {
+    "state": "S6",
+    "status": "running"
+   }
+  },
+  {
+   "seq": 25,
+   "t": 7301,
+   "actor": "code",
+   "type": "step",
+   "payload": {
+    "state": "S6",
+    "status": "done"
+   }
+  },
+  {
+   "seq": 26,
+   "t": 7301,
+   "actor": "code",
+   "type": "step",
+   "payload": {
+    "state": "S7",
+    "status": "running"
+   }
+  },
+  {
+   "seq": 27,
+   "t": 8942,
+   "actor": "code",
+   "type": "budget.update",
+   "payload": {
+    "calls": 3,
+    "tokensIn": 6668,
+    "tokensOut": 1337,
+    "costEstimateUsd": 0.0154,
+    "capsHit": []
+   }
+  },
+  {
+   "seq": 28,
+   "t": 8944,
+   "actor": "investigator",
+   "type": "tool.call",
+   "payload": {
+    "callId": "tooluse_NFBKlCseTHxSed7ryXGmZx",
+    "tool": "nhtsa_inspect_vehicle",
+    "args": {
+     "optionId": "P1"
+    }
+   }
+  },
+  {
+   "seq": 29,
+   "t": 8947,
+   "actor": "code",
+   "type": "tool.result",
+   "payload": {
+    "callId": "tooluse_NFBKlCseTHxSed7ryXGmZx",
+    "tool": "nhtsa_inspect_vehicle",
+    "ok": true,
+    "summary": "{\"vehicle\":{\"make\":\"MAZDA\",\"model\":\"CX-30\",\"modelYear\":2021},\"why\":\"Adjacent model year (-1); not examined yet.\",\"groupComplaints\":49,\"checks\":[{\"checkId\":\"A:MAZDA_CX_30_2021\",\"check\":\"A\",\"flagged\":false,\"label\":\"No recall for this component in examined vehicles\",\"numbers\":{\"vehiclesExamined\":2,\"vehiclesCovered\":0,\"vehiclesWithGap\":0,\"largestGapComplaints\":0},\"ledgerRefs\":[\"E-060\",\"E-061\",\"E-062\",\"E-063\",\"E-064\",\"E-065\"]},{\"checkId\":\"B:MAZDA_CX_30_2021\",\"check\":\"B\",\"flagged\":false,\"label\":\"No recall for this component\",\"numbers\":{\"recallsInGroup\":0},\"ledgerRefs\":[\"E-066\",\"E-067\",\"E-068\",\"E-069\"]},{\"checkId\":\"C:MAZDA_CX_30_2021\",\"check\":\"C\",\"flagged\":true,\"label\":\"Sustained\",\"numbers\":{\"complaintsWithDate\":49,\"activeMonths\":28,\"activeQuarters\":15,\"busiestWindowComplaints\":9},\"ledgerRefs\":[\"E-070\",\"E-071\",\"E-072\",\"E-073\",\"E-074\",\"E-075\",\"E-076\",\"E-077\",\"E-078\",\"E-079\",\"E-080\",\"E-081\"]}]}",
+    "ledgerRefs": [
+     "E-060",
+     "E-061",
+     "E-062",
+     "E-063",
+     "E-064",
+     "E-065",
+     "E-066",
+     "E-067",
+     "E-068",
+     "E-069",
+     "E-070",
+     "E-071",
+     "E-072",
+     "E-073",
+     "E-074",
+     "E-075",
+     "E-076",
+     "E-077",
+     "E-078",
+     "E-079",
+     "E-080",
+     "E-081"
+    ],
+    "truncated": false
+   }
+  },
+  {
+   "seq": 30,
+   "t": 8947,
+   "actor": "investigator",
+   "type": "tool.call",
+   "payload": {
+    "callId": "tooluse_blZCvGFNqnYoKe9C458RxH",
+    "tool": "nhtsa_inspect_vehicle",
+    "args": {
+     "optionId": "P2"
+    }
+   }
+  },
+  {
+   "seq": 31,
+   "t": 8949,
+   "actor": "code",
+   "type": "tool.result",
+   "payload": {
+    "callId": "tooluse_blZCvGFNqnYoKe9C458RxH",
+    "tool": "nhtsa_inspect_vehicle",
+    "ok": true,
+    "summary": "{\"vehicle\":{\"make\":\"MAZDA\",\"model\":\"CX-30\",\"modelYear\":2023},\"why\":\"Adjacent model year (+1); not examined yet.\",\"groupComplaints\":2,\"checks\":[{\"checkId\":\"A:MAZDA_CX_30_2023\",\"check\":\"A\",\"flagged\":false,\"label\":\"No recall for this component in examined vehicles\",\"numbers\":{\"vehiclesExamined\":2,\"vehiclesCovered\":0,\"vehiclesWithGap\":0,\"largestGapComplaints\":0},\"ledgerRefs\":[\"E-082\",\"E-083\",\"E-084\",\"E-085\",\"E-086\",\"E-087\"]},{\"checkId\":\"B:MAZDA_CX_30_2023\",\"check\":\"B\",\"flagged\":false,\"label\":\"No recall for this component\",\"numbers\":{\"recallsInGroup\":0},\"ledgerRefs\":[\"E-088\",\"E-089\",\"E-090\",\"E-091\"]},{\"checkId\":\"C:MAZDA_CX_30_2023\",\"check\":\"C\",\"flagged\":false,\"label\":\"Spike\",\"numbers\":{\"complaintsWithDate\":2,\"activeMonths\":2,\"activeQuarters\":2,\"busiestWindowComplaints\":1},\"ledgerRefs\":[\"E-092\",\"E-093\",\"E-094\",\"E-095\",\"E-096\",\"E-097\",\"E-098\",\"E-099\",\"E-100\",\"E-101\",\"E-102\",\"E-103\"]}]}",
+    "ledgerRefs": [
+     "E-082",
+     "E-083",
+     "E-084",
+     "E-085",
+     "E-086",
+     "E-087",
+     "E-088",
+     "E-089",
+     "E-090",
+     "E-091",
+     "E-092",
+     "E-093",
+     "E-094",
+     "E-095",
+     "E-096",
+     "E-097",
+     "E-098",
+     "E-099",
+     "E-100",
+     "E-101",
+     "E-102",
+     "E-103"
+    ],
+    "truncated": false
+   }
+  },
+  {
+   "seq": 32,
+   "t": 11266,
+   "actor": "code",
+   "type": "budget.update",
+   "payload": {
+    "calls": 4,
+    "tokensIn": 9505,
+    "tokensOut": 1593,
+    "costEstimateUsd": 0.0244,
+    "capsHit": []
+   }
+  },
+  {
+   "seq": 33,
+   "t": 11268,
+   "actor": "investigator",
+   "type": "pivot.decision",
+   "payload": {
+    "menu": [
+     {
+      "optionId": "P1",
+      "type": "ADJ_YEAR",
+      "vehicle": {
+       "make": "MAZDA",
+       "model": "CX-30",
+       "modelYear": 2021
+      },
+      "why": "Adjacent model year (-1); not examined yet."
+     },
+     {
+      "optionId": "P2",
+      "type": "ADJ_YEAR",
+      "vehicle": {
+       "make": "MAZDA",
+       "model": "CX-30",
+       "modelYear": 2023
+      },
+      "why": "Adjacent model year (+1); not examined yet."
+     }
+    ],
+    "chosen": [
+     {
+      "optionId": "P1",
+      "rationale": "2021 CX-30 tested whether the no-recall gap (E-060, E-066) extends to the adjacent model year. Check C was flagged as sustained (E-070 to E-081), which supports H3 and H1 and warrants engineering review."
+     },
+     {
+      "optionId": "P2",
+      "rationale": "2023 CX-30 could disprove the pattern: no recall (E-082, E-088) and only a small, unflagged complaint timeline (E-092 to E-103). It suggests the signal is not present in the newer year."
+     }
+    ],
+    "declined": [],
+    "stop": true
+   }
+  },
+  {
+   "seq": 34,
+   "t": 11268,
+   "actor": "code",
+   "type": "step",
+   "payload": {
+    "state": "S7",
+    "status": "done"
+   }
+  },
+  {
+   "seq": 35,
+   "t": 11268,
+   "actor": "code",
+   "type": "step",
+   "payload": {
+    "state": "S8",
+    "status": "running"
+   }
+  },
+  {
+   "seq": 36,
+   "t": 16619,
+   "actor": "code",
+   "type": "budget.update",
+   "payload": {
+    "calls": 5,
+    "tokensIn": 13707,
+    "tokensOut": 3274,
+    "costEstimateUsd": 0.0257,
+    "capsHit": []
+   }
+  },
+  {
+   "seq": 37,
+   "t": 16620,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G3_QUOTE",
+    "subject": "ODI 11748372",
+    "pass": true
+   }
+  },
+  {
+   "seq": 38,
+   "t": 16620,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G3_QUOTE",
+    "subject": "ODI 11734603",
+    "pass": true
+   }
+  },
+  {
+   "seq": 39,
+   "t": 16620,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G3_QUOTE",
+    "subject": "ODI 11644437",
+    "pass": true
+   }
+  },
+  {
+   "seq": 40,
+   "t": 16621,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G3_QUOTE",
+    "subject": "ODI 11629133",
+    "pass": true
+   }
+  },
+  {
+   "seq": 41,
+   "t": 16621,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G3_QUOTE",
+    "subject": "ODI 11616571",
+    "pass": true
+   }
+  },
+  {
+   "seq": 42,
+   "t": 16621,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G3_QUOTE",
+    "subject": "ODI 11609112",
+    "pass": true
+   }
+  },
+  {
+   "seq": 43,
+   "t": 16621,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G3_QUOTE",
+    "subject": "ODI 11599603",
+    "pass": true
+   }
+  },
+  {
+   "seq": 44,
+   "t": 16621,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G3_QUOTE",
+    "subject": "ODI 11597248",
+    "pass": true
+   }
+  },
+  {
+   "seq": 45,
+   "t": 16621,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G3_QUOTE",
+    "subject": "ODI 11589759",
+    "pass": true
+   }
+  },
+  {
+   "seq": 46,
+   "t": 16621,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G3_QUOTE",
+    "subject": "ODI 11576891",
+    "pass": true
+   }
+  },
+  {
+   "seq": 47,
+   "t": 16621,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G3_QUOTE",
+    "subject": "ODI 11576461",
+    "pass": true
+   }
+  },
+  {
+   "seq": 48,
+   "t": 16621,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G3_QUOTE",
+    "subject": "ODI 11567266",
+    "pass": true
+   }
+  },
+  {
+   "seq": 49,
+   "t": 16621,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G3_QUOTE",
+    "subject": "ODI 11566456",
+    "pass": true
+   }
+  },
+  {
+   "seq": 50,
+   "t": 16621,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G3_QUOTE",
+    "subject": "ODI 11556421",
+    "pass": true
+   }
+  },
+  {
+   "seq": 51,
+   "t": 16621,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G3_QUOTE",
+    "subject": "ODI 11543012",
+    "pass": true
+   }
+  },
+  {
+   "seq": 52,
+   "t": 16621,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G3_QUOTE",
+    "subject": "ODI 11542662",
+    "pass": true
+   }
+  },
+  {
+   "seq": 53,
+   "t": 16621,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G3_QUOTE",
+    "subject": "ODI 11540771",
+    "pass": true
+   }
+  },
+  {
+   "seq": 54,
+   "t": 16621,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G3_QUOTE",
+    "subject": "ODI 11540218",
+    "pass": true
+   }
+  },
+  {
+   "seq": 55,
+   "t": 16621,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G3_QUOTE",
+    "subject": "ODI 11537502",
+    "pass": true
+   }
+  },
+  {
+   "seq": 56,
+   "t": 16621,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G3_QUOTE",
+    "subject": "ODI 11533383",
+    "pass": true
+   }
+  },
+  {
+   "seq": 57,
+   "t": 16624,
+   "actor": "code",
+   "type": "step",
+   "payload": {
+    "state": "S8",
+    "status": "done"
+   }
+  },
+  {
+   "seq": 58,
+   "t": 16624,
+   "actor": "code",
+   "type": "step",
+   "payload": {
+    "state": "S9",
+    "status": "running"
+   }
+  },
+  {
+   "seq": 59,
+   "t": 22899,
+   "actor": "code",
+   "type": "budget.update",
+   "payload": {
+    "calls": 6,
+    "tokensIn": 20142,
+    "tokensOut": 4160,
+    "costEstimateUsd": 0.0496,
+    "capsHit": []
+   }
+  },
+  {
+   "seq": 60,
+   "t": 22903,
+   "actor": "code",
+   "type": "step",
+   "payload": {
+    "state": "S9",
+    "status": "done"
+   }
+  },
+  {
+   "seq": 61,
+   "t": 22903,
+   "actor": "code",
+   "type": "step",
+   "payload": {
+    "state": "S10",
+    "status": "running"
+   }
+  },
+  {
+   "seq": 62,
+   "t": 22924,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G1_REFS",
+    "subject": "claim C1",
+    "pass": true
+   }
+  },
+  {
+   "seq": 63,
+   "t": 22924,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G2_NUMBERS",
+    "subject": "claim C1",
+    "pass": true
+   }
+  },
+  {
+   "seq": 64,
+   "t": 22924,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G4_WORDING",
+    "subject": "claim C1",
+    "pass": true
+   }
+  },
+  {
+   "seq": 65,
+   "t": 22924,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G5_PII",
+    "subject": "claim C1",
+    "pass": true
+   }
+  },
+  {
+   "seq": 66,
+   "t": 22926,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G1_REFS",
+    "subject": "claim C2",
+    "pass": true
+   }
+  },
+  {
+   "seq": 67,
+   "t": 22926,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G2_NUMBERS",
+    "subject": "claim C2",
+    "pass": true
+   }
+  },
+  {
+   "seq": 68,
+   "t": 22926,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G4_WORDING",
+    "subject": "claim C2",
+    "pass": true
+   }
+  },
+  {
+   "seq": 69,
+   "t": 22926,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G5_PII",
+    "subject": "claim C2",
+    "pass": true
+   }
+  },
+  {
+   "seq": 70,
+   "t": 22927,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G1_REFS",
+    "subject": "claim C3",
+    "pass": true
+   }
+  },
+  {
+   "seq": 71,
+   "t": 22927,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G2_NUMBERS",
+    "subject": "claim C3",
+    "pass": true
+   }
+  },
+  {
+   "seq": 72,
+   "t": 22927,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G4_WORDING",
+    "subject": "claim C3",
+    "pass": true
+   }
+  },
+  {
+   "seq": 73,
+   "t": 22927,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G5_PII",
+    "subject": "claim C3",
+    "pass": true
+   }
+  },
+  {
+   "seq": 74,
+   "t": 22928,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G1_REFS",
+    "subject": "claim C4",
+    "pass": true
+   }
+  },
+  {
+   "seq": 75,
+   "t": 22928,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G2_NUMBERS",
+    "subject": "claim C4",
+    "pass": true
+   }
+  },
+  {
+   "seq": 76,
+   "t": 22928,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G4_WORDING",
+    "subject": "claim C4",
+    "pass": false,
+    "reason": "banned wording (defect_confirmed)"
+   }
+  },
+  {
+   "seq": 77,
+   "t": 22928,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G5_PII",
+    "subject": "claim C4",
+    "pass": true
+   }
+  },
+  {
+   "seq": 78,
+   "t": 22928,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G1_REFS",
+    "subject": "claim C5",
+    "pass": true
+   }
+  },
+  {
+   "seq": 79,
+   "t": 22928,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G2_NUMBERS",
+    "subject": "claim C5",
+    "pass": true
+   }
+  },
+  {
+   "seq": 80,
+   "t": 22928,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G4_WORDING",
+    "subject": "claim C5",
+    "pass": true
+   }
+  },
+  {
+   "seq": 81,
+   "t": 22928,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G5_PII",
+    "subject": "claim C5",
+    "pass": true
+   }
+  },
+  {
+   "seq": 82,
+   "t": 22929,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G1_REFS",
+    "subject": "claim C6",
+    "pass": true
+   }
+  },
+  {
+   "seq": 83,
+   "t": 22929,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G2_NUMBERS",
+    "subject": "claim C6",
+    "pass": true
+   }
+  },
+  {
+   "seq": 84,
+   "t": 22929,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G4_WORDING",
+    "subject": "claim C6",
+    "pass": true
+   }
+  },
+  {
+   "seq": 85,
+   "t": 22929,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G5_PII",
+    "subject": "claim C6",
+    "pass": true
+   }
+  },
+  {
+   "seq": 86,
+   "t": 22929,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G1_REFS",
+    "subject": "claim C7",
+    "pass": false,
+    "reason": "claims check A but cites no entry produced by that check"
+   }
+  },
+  {
+   "seq": 87,
+   "t": 22929,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G2_NUMBERS",
+    "subject": "claim C7",
+    "pass": true
+   }
+  },
+  {
+   "seq": 88,
+   "t": 22929,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G4_WORDING",
+    "subject": "claim C7",
+    "pass": true
+   }
+  },
+  {
+   "seq": 89,
+   "t": 22929,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G5_PII",
+    "subject": "claim C7",
+    "pass": true
+   }
+  },
+  {
+   "seq": 90,
+   "t": 22929,
+   "actor": "code",
+   "type": "step",
+   "payload": {
+    "state": "S10",
+    "status": "done"
+   }
+  },
+  {
+   "seq": 91,
+   "t": 22931,
+   "actor": "code",
+   "type": "step",
+   "payload": {
+    "state": "S11",
+    "status": "running"
+   }
+  },
+  {
+   "seq": 92,
+   "t": 26400,
+   "actor": "code",
+   "type": "budget.update",
+   "payload": {
+    "calls": 7,
+    "tokensIn": 27732,
+    "tokensOut": 4518,
+    "costEstimateUsd": 0.0702,
+    "capsHit": []
+   }
+  },
+  {
+   "seq": 93,
+   "t": 26403,
+   "actor": "skeptic",
+   "type": "tool.call",
+   "payload": {
+    "callId": "tooluse_eRkclp9l3UnDIzQZ5O7OSw",
+    "tool": "case_recheck",
+    "args": {
+     "checkId": "A:MAZDA_CX_30_2022"
+    }
+   }
+  },
+  {
+   "seq": 94,
+   "t": 26403,
+   "actor": "code",
+   "type": "tool.result",
+   "payload": {
+    "callId": "tooluse_eRkclp9l3UnDIzQZ5O7OSw",
+    "tool": "case_recheck",
+    "ok": true,
+    "summary": "{\"checkId\":\"A:MAZDA_CX_30_2022\",\"flagged\":false,\"label\":\"No recall for this component in examined vehicles\",\"numbers\":{\"vehiclesExamined\":3,\"vehiclesCovered\":0,\"vehiclesWithGap\":0,\"largestGapComplaints\":0},\"thresholds\":{\"SCOPE_MIN_COMPLAINTS\":10,\"SCOPE_NO_RECALL_MIN\":50},\"matchesReported\":true}",
+    "ledgerRefs": [
+     "E-150",
+     "E-151",
+     "E-152",
+     "E-153",
+     "E-154",
+     "E-155"
+    ],
+    "truncated": false
+   }
+  },
+  {
+   "seq": 95,
+   "t": 26403,
+   "actor": "skeptic",
+   "type": "tool.call",
+   "payload": {
+    "callId": "tooluse_eplYUrd7gqGWoGYOfBobwS",
+    "tool": "case_recheck",
+    "args": {
+     "checkId": "C:MAZDA_CX_30_2021"
+    }
+   }
+  },
+  {
+   "seq": 96,
+   "t": 26404,
+   "actor": "code",
+   "type": "tool.result",
+   "payload": {
+    "callId": "tooluse_eplYUrd7gqGWoGYOfBobwS",
+    "tool": "case_recheck",
+    "ok": true,
+    "summary": "{\"checkId\":\"C:MAZDA_CX_30_2021\",\"flagged\":true,\"label\":\"Sustained\",\"numbers\":{\"complaintsWithDate\":49,\"activeMonths\":28,\"activeQuarters\":15,\"busiestWindowComplaints\":9},\"thresholds\":{\"SPIKE_WINDOW_DAYS\":42,\"SPIKE_SHARE\":0.5,\"SPIKE_MAX_ACTIVE_MONTHS\":4,\"SUSTAINED_MIN_ACTIVE_MONTHS\":6,\"SUSTAINED_MIN_QUARTERS\":3,\"SUSTAINED_MIN_COMPLAINTS\":15,\"RECALL_ALIGNED_DAYS\":45},\"matchesReported\":true}",
+    "ledgerRefs": [
+     "E-116",
+     "E-117",
+     "E-118",
+     "E-119",
+     "E-120",
+     "E-121",
+     "E-122",
+     "E-123",
+     "E-124",
+     "E-125",
+     "E-126",
+     "E-127"
+    ],
+    "truncated": false
+   }
+  },
+  {
+   "seq": 97,
+   "t": 26404,
+   "actor": "skeptic",
+   "type": "tool.call",
+   "payload": {
+    "callId": "tooluse_LlHTX73fgqRsH8oLaveQAX",
+    "tool": "case_recheck",
+    "args": {
+     "checkId": "C:MAZDA_CX_30_2022"
+    }
+   }
+  },
+  {
+   "seq": 98,
+   "t": 26404,
+   "actor": "code",
+   "type": "tool.result",
+   "payload": {
+    "callId": "tooluse_LlHTX73fgqRsH8oLaveQAX",
+    "tool": "case_recheck",
+    "ok": true,
+    "summary": "{\"checkId\":\"C:MAZDA_CX_30_2022\",\"flagged\":false,\"label\":\"Sustained, below the minimum count\",\"numbers\":{\"complaintsWithDate\":9,\"activeMonths\":8,\"activeQuarters\":6,\"busiestWindowComplaints\":2},\"thresholds\":{\"SPIKE_WINDOW_DAYS\":42,\"SPIKE_SHARE\":0.5,\"SPIKE_MAX_ACTIVE_MONTHS\":4,\"SUSTAINED_MIN_ACTIVE_MONTHS\":6,\"SUSTAINED_MIN_QUARTERS\":3,\"SUSTAINED_MIN_COMPLAINTS\":15,\"RECALL_ALIGNED_DAYS\":45},\"matchesReported\":true}",
+    "ledgerRefs": [
+     "E-048",
+     "E-049",
+     "E-050",
+     "E-051",
+     "E-052",
+     "E-053",
+     "E-054",
+     "E-055",
+     "E-056",
+     "E-057",
+     "E-058",
+     "E-059"
+    ],
+    "truncated": false
+   }
+  },
+  {
+   "seq": 99,
+   "t": 26405,
+   "actor": "skeptic",
+   "type": "tool.call",
+   "payload": {
+    "callId": "tooluse_k16ViZQpK5IoLcds25GtMu",
+    "tool": "nhtsa_read_complaints",
+    "args": {
+     "odiNumbers": [
+      "11581293",
+      "11526712",
+      "11505472",
+      "11644437",
+      "11566456"
+     ]
+    }
+   }
+  },
+  {
+   "seq": 100,
+   "t": 26405,
+   "actor": "code",
+   "type": "tool.result",
+   "payload": {
+    "callId": "tooluse_k16ViZQpK5IoLcds25GtMu",
+    "tool": "nhtsa_read_complaints",
+    "ok": true,
+    "summary": "{\"excerpts\":[{\"odi\":\"11581293\",\"filedDate\":\"2024-04-05\",\"groups\":[\"ENGINE\"],\"excerpt\":\"It has an oil consumption issue. Every 3,000-3,500 miles is will give the oil low light. It will be 1 quart low. The car takes 6 quarts of 5w30 synthetic oil and requires oil changes every 7,500-8,000 miles. I have had to put a quart in every time. I have taken it into the dealership and a third party oil service as well. The dealership has no idea why it keeps running through the oil. They state that it's a known issue but no recall.\"},{\"odi\":\"11526712\",\"filedDate\":\"2023-06-12\",\"groups\":[\"ENGINE\",\"ELECTRICAL\",\"DRIVER_ASSIST\"],\"excerpt\":\"There have been 3 different ongoing issues. The car was ordered and delivered brand new in April 2022. At 4,000 miles and again at 12,000 mile is would display low oil and require 1 quart of oil. The dealership acknowledged that it has an oil consumption issue, unresolved. I have to bring it in every time it is low prior to its required oil change time/miles. At 19,742 miles the cars battery died. They replaced it an have no reason why it died. Every time I'm driving in the mountain pass the transmission will not advance above 3rd gear. The engine will whine and I have to put it into manual…\"},{\"odi\":\"11505472\",\"filedDate\":\"2023-02-03\",\"groups\":[\"ENGINE\",\"POWERTRAIN\",\"OTHER\"],\"excerpt\":\"On December 26, 2022, after running errands for an hour or so and parking outside in parking lots, I restarted the car and pulled out of a parking lot. 3 dashboard warning lights flashed, one after the other: Engine malfunction, have vehicle inspected; Dynamic stability control malfunction, have the vehicle inspected; Safety and driver support systems partially disabled, drive safely. Vehicle was stuck in high gear and would not shift to lower gear as I pulled into the driveway (fortunately I was close to home), forcing me to have to floor the gas pedal to go up the very slight driveway…\"},{\"odi\":\"11644437\",\"filedDate\":\"2025-02-24\",\"groups\":[\"ENGINE\",\"POWERTRAIN\",\"ELECTRICAL\"],\"excerpt\":\"As reported by others, Engine Malfunction light came on. Car running rough. Mazda dealer says corroded wiring harness and $5k to replace. They bypass the conventional repair and splice it in. Within a hour of driving after pick up, same engine malfunction light and rough running returns. This time they said I need a new transmission. Electrical issues and faulty transmission are both dangerous. With as much posted online regarding the transmission, I would hope to find a recall. $10k in repairs for a barely 4 yr old car!\"},{\"odi\":\"11566456\",\"filedDate\":\"2024-01-19\",\"groups\":[\"ENGINE\"],\"excerpt\":\"The contact owns a 2021 Mazda CX-30. The contact stated that while the contact's wife was driving at an undisclosed speed, several unknown warning lights illuminated. The contact stated that the vehicle decelerated to 20 MPH. The contact's wife drove the vehicle to a safe location and parked the vehicle. The vehicle was towed to an independent mechanic, but the mechanic was unable to duplicate the failure. The contact stated that the independent mechanic reset the codes and the vehicle operated as intended; however, the failure recurred. The vehicle was taken to the dealer and the contact…\"}]}",
+    "ledgerRefs": [],
+    "truncated": false
+   }
+  },
+  {
+   "seq": 101,
+   "t": 26406,
+   "actor": "skeptic",
+   "type": "tool.call",
+   "payload": {
+    "callId": "tooluse_krDhv6x38cbg9i2YY8loK4",
+    "tool": "case_get_ledger",
+    "args": {
+     "ids": [
+      "E-001",
+      "E-038",
+      "E-060",
+      "E-081",
+      "E-127",
+      "E-150"
+     ]
+    }
+   }
+  },
+  {
+   "seq": 102,
+   "t": 26406,
+   "actor": "code",
+   "type": "tool.result",
+   "payload": {
+    "callId": "tooluse_krDhv6x38cbg9i2YY8loK4",
+    "tool": "case_get_ledger",
+    "ok": true,
+    "summary": "{\"entries\":[{\"kind\":\"count\",\"label\":\"Engine complaints, 2022 Mazda CX-30\",\"value\":9,\"sources\":[{\"type\":\"odi\",\"id\":\"11474653\"},{\"type\":\"odi\",\"id\":\"11479293\"},{\"type\":\"odi\",\"id\":\"11505472\"},{\"type\":\"odi\",\"id\":\"11517788\"},{\"type\":\"odi\",\"id\":\"11518430\"},{\"type\":\"odi\",\"id\":\"11526712\"},{\"type\":\"odi\",\"id\":\"11573722\"},{\"type\":\"odi\",\"id\":\"11581293\"},{\"type\":\"odi\",\"id\":\"11671440\"}],\"producedBy\":\"defectMath.incidents\",\"vehicle\":{\"make\":\"MAZDA\",\"model\":\"CX-30\",\"modelYear\":2022},\"group\":\"ENGINE\",\"id\":\"E-001\"},{\"producedBy\":\"defectMath.scope\",\"check\":\"A\",\"vehicle\":{\"make\":\"MAZDA\",\"model\":\"CX-30\",\"modelYear\":2022},\"kind\":\"count\",\"label\":\"Vehicles examined for recall coverage, 2022 Mazda CX-30 (round 1, base vehicle only)\",\"value\":1,\"sources\":[],\"id\":\"E-038\"},{\"producedBy\":\"defectMath.scope\",\"check\":\"A\",\"vehicle\":{\"make\":\"MAZDA\",\"model\":\"CX-30\",\"modelYear\":2021},\"kind\":\"count\",\"label\":\"Vehicles examined for recall coverage, 2021 Mazda CX-30\",\"value\":2,\"sources\":[],\"id\":\"E-060\"},{\"producedBy\":\"defectMath.signalShape\",\"check\":\"C\",\"vehicle\":{\"make\":\"MAZDA\",\"model\":\"CX-30\",\"modelYear\":2021},\"kind\":\"date\",\"label\":\"Start of the busiest 6-week window, 2021 Mazda CX-30\",\"value\":\"2022-07-21\",\"sources\":[],\"id\":\"E-081\"},{\"producedBy\":\"defectMath.signalShape\",\"check\":\"C\",\"vehicle\":{\"make\":\"MAZDA\",\"model\":\"CX-30\",\"modelYear\":2021},\"kind\":\"date\",\"label\":\"Start of the busiest 6-week window, 2021 Mazda CX-30\",\"value\":\"2022-07-21\",\"sources\":[],\"id\":\"E-127\"},{\"producedBy\":\"defectMath.scope\",\"check\":\"A\",\"vehicle\":{\"make\":\"MAZDA\",\"model\":\"CX-30\",\"modelYear\":2022},\"kind\":\"count\",\"label\":\"Vehicles examined for recall coverage, 2022 Mazda CX-30\",\"value\":3,\"sources\":[],\"id\":\"E-150\"}]}",
+    "ledgerRefs": [
+     "E-001",
+     "E-038",
+     "E-060",
+     "E-081",
+     "E-127",
+     "E-150"
+    ],
+    "truncated": false
+   }
+  },
+  {
+   "seq": 103,
+   "t": 32516,
+   "actor": "code",
+   "type": "budget.update",
+   "payload": {
+    "calls": 8,
+    "tokensIn": 37551,
+    "tokensOut": 5371,
+    "costEstimateUsd": 0.1012,
+    "capsHit": []
+   }
+  },
+  {
+   "seq": 104,
+   "t": 32524,
+   "actor": "skeptic",
+   "type": "skeptic.objection",
+   "payload": {
+    "objectionId": "O1",
+    "severity": "medium",
+    "kind": "scope_ambiguity",
+    "text": "C1 says 3 vehicles examined, but the ledger also has E-038 showing 1 (round 1, base vehicle only). The scope of 'vehicles examined' is inconsistent, and with 0 recalls anywhere, 'no coverage gap' is vacuous rather than reassuring.",
+    "targets": [
+     "C1",
+     "A:MAZDA_CX_30_2022"
+    ]
+   }
+  },
+  {
+   "seq": 105,
+   "t": 32526,
+   "actor": "skeptic",
+   "type": "skeptic.objection",
+   "payload": {
+    "objectionId": "O2",
+    "severity": "low",
+    "kind": "missing_denominator",
+    "text": "No sales or fleet-size denominator for any model year. Raw complaint counts (49, 9, 2) can't be compared across years or read as rates; the 2023 count may reflect fewer vehicles and less time in service.",
+    "targets": [
+     "C3",
+     "C5",
+     "C6"
+    ]
+   }
+  },
+  {
+   "seq": 106,
+   "t": 32526,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G2_NUMBERS",
+    "subject": "objection O3",
+    "pass": false,
+    "reason": "percent sign (no rates allowed)"
+   }
+  },
+  {
+   "seq": 107,
+   "t": 32529,
+   "actor": "skeptic",
+   "type": "skeptic.objection",
+   "payload": {
+    "objectionId": "O4",
+    "severity": "medium",
+    "kind": "symptom_vs_cause",
+    "text": "Cited 2022 complaints mix oil consumption, a warning-light/gear-hold event, and a corroded wiring harness. 'Engine' groups different failure modes. Sustained counts don't show one defect, and the brief states no cause.",
+    "targets": [
+     "C3",
+     "C5"
+    ]
+   }
+  },
+  {
+   "seq": 108,
+   "t": 32529,
+   "actor": "skeptic",
+   "type": "skeptic.objection",
+   "payload": {
+    "objectionId": "O5",
+    "severity": "medium",
+    "kind": "small_sample",
+    "text": "C5 reports 9 complaints, just under the 15 minimum. The 'not flagged' label hides that it spans 8 months and 6 quarters, which meets the sustained criteria. The negative result is a count-threshold artifact, not evidence of no pattern.",
+    "targets": [
+     "C5",
+     "C:MAZDA_CX_30_2022"
+    ]
+   }
+  },
+  {
+   "seq": 109,
+   "t": 32531,
+   "actor": "skeptic",
+   "type": "skeptic.objection",
+   "payload": {
+    "objectionId": "O6",
+    "severity": "low",
+    "kind": "unsupported_claim",
+    "text": "C2 cites ledger entries for 2022, 2021 and 2023 recalls but is based on component-group matching. Owner quotes say the dealer calls oil consumption a 'known issue but no recall', so absence of a recall isn't proof of no remedy, such as a TSB. Remedy-lag testing was impossible.",
+    "targets": [
+     "C2",
+     "B:MAZDA_CX_30_2022"
+    ]
+   }
+  },
+  {
+   "seq": 110,
+   "t": 32531,
+   "actor": "code",
+   "type": "step",
+   "payload": {
+    "state": "S11",
+    "status": "done"
+   }
+  },
+  {
+   "seq": 111,
+   "t": 32531,
+   "actor": "code",
+   "type": "step",
+   "payload": {
+    "state": "S12",
+    "status": "running"
+   }
+  },
+  {
+   "seq": 112,
+   "t": 39342,
+   "actor": "code",
+   "type": "budget.update",
+   "payload": {
+    "calls": 9,
+    "tokensIn": 44276,
+    "tokensOut": 6279,
+    "costEstimateUsd": 0.126,
+    "capsHit": []
+   }
+  },
+  {
+   "seq": 113,
+   "t": 39343,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G1_REFS",
+    "subject": "claim R1",
+    "pass": true
+   }
+  },
+  {
+   "seq": 114,
+   "t": 39343,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G2_NUMBERS",
+    "subject": "claim R1",
+    "pass": true
+   }
+  },
+  {
+   "seq": 115,
+   "t": 39343,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G4_WORDING",
+    "subject": "claim R1",
+    "pass": true
+   }
+  },
+  {
+   "seq": 116,
+   "t": 39343,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G5_PII",
+    "subject": "claim R1",
+    "pass": true
+   }
+  },
+  {
+   "seq": 117,
+   "t": 39343,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G1_REFS",
+    "subject": "claim R2",
+    "pass": true
+   }
+  },
+  {
+   "seq": 118,
+   "t": 39343,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G2_NUMBERS",
+    "subject": "claim R2",
+    "pass": true
+   }
+  },
+  {
+   "seq": 119,
+   "t": 39343,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G4_WORDING",
+    "subject": "claim R2",
+    "pass": true
+   }
+  },
+  {
+   "seq": 120,
+   "t": 39343,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G5_PII",
+    "subject": "claim R2",
+    "pass": true
+   }
+  },
+  {
+   "seq": 121,
+   "t": 39343,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G1_REFS",
+    "subject": "claim R3",
+    "pass": true
+   }
+  },
+  {
+   "seq": 122,
+   "t": 39343,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G2_NUMBERS",
+    "subject": "claim R3",
+    "pass": true
+   }
+  },
+  {
+   "seq": 123,
+   "t": 39343,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G4_WORDING",
+    "subject": "claim R3",
+    "pass": false,
+    "reason": "banned wording (causal)"
+   }
+  },
+  {
+   "seq": 124,
+   "t": 39343,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G5_PII",
+    "subject": "claim R3",
+    "pass": true
+   }
+  },
+  {
+   "seq": 125,
+   "t": 39344,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G1_REFS",
+    "subject": "claim R4",
+    "pass": true
+   }
+  },
+  {
+   "seq": 126,
+   "t": 39344,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G2_NUMBERS",
+    "subject": "claim R4",
+    "pass": true
+   }
+  },
+  {
+   "seq": 127,
+   "t": 39344,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G4_WORDING",
+    "subject": "claim R4",
+    "pass": true
+   }
+  },
+  {
+   "seq": 128,
+   "t": 39344,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G5_PII",
+    "subject": "claim R4",
+    "pass": true
+   }
+  },
+  {
+   "seq": 129,
+   "t": 39344,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G1_REFS",
+    "subject": "claim R5",
+    "pass": true
+   }
+  },
+  {
+   "seq": 130,
+   "t": 39344,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G2_NUMBERS",
+    "subject": "claim R5",
+    "pass": true
+   }
+  },
+  {
+   "seq": 131,
+   "t": 39344,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G4_WORDING",
+    "subject": "claim R5",
+    "pass": true
+   }
+  },
+  {
+   "seq": 132,
+   "t": 39344,
+   "actor": "code",
+   "type": "gate.result",
+   "payload": {
+    "gate": "G5_PII",
+    "subject": "claim R5",
+    "pass": true
+   }
+  },
+  {
+   "seq": 133,
+   "t": 39344,
+   "actor": "investigator",
+   "type": "revision",
+   "payload": {
+    "revision": 1,
+    "addressed": [
+     "O1",
+     "O2",
+     "O4",
+     "O5",
+     "O6"
+    ],
+    "claimsBefore": 5,
+    "claimsAfter": 4
+   }
+  },
+  {
+   "seq": 134,
+   "t": 39344,
+   "actor": "code",
+   "type": "step",
+   "payload": {
+    "state": "S12",
+    "status": "done"
+   }
+  },
+  {
+   "seq": 135,
+   "t": 39344,
+   "actor": "code",
+   "type": "step",
+   "payload": {
+    "state": "S13",
+    "status": "running"
+   }
+  },
+  {
+   "seq": 136,
+   "t": 44416,
+   "actor": "code",
+   "type": "budget.update",
+   "payload": {
+    "calls": 10,
+    "tokensIn": 50670,
+    "tokensOut": 6854,
+    "costEstimateUsd": 0.1464,
+    "capsHit": []
+   }
+  },
+  {
+   "seq": 137,
+   "t": 44419,
+   "actor": "code",
+   "type": "step",
+   "payload": {
+    "state": "S13",
+    "status": "done"
+   }
+  },
+  {
+   "seq": 138,
+   "t": 44419,
+   "actor": "code",
+   "type": "step",
+   "payload": {
+    "state": "S14",
+    "status": "running"
+   }
+  },
+  {
+   "seq": 139,
+   "t": 44420,
+   "actor": "code",
+   "type": "verdict",
+   "payload": {
+    "verdict": "INSUFFICIENT_EVIDENCE",
+    "reasons": [
+     "No check flagged"
+    ],
+    "downgradedBy": []
+   }
+  },
+  {
+   "seq": 140,
+   "t": 44420,
+   "actor": "code",
+   "type": "step",
+   "payload": {
+    "state": "S14",
+    "status": "done"
+   }
+  },
+  {
+   "seq": 141,
+   "t": 44421,
+   "actor": "code",
+   "type": "step",
+   "payload": {
+    "state": "S15",
+    "status": "done"
+   }
+  },
+  {
+   "seq": 142,
+   "t": 44421,
+   "actor": "code",
+   "type": "run.completed",
+   "payload": {
+    "caseFile": {
+     "schemaVersion": 1,
+     "caseId": "mazda-cx30-2022-control-20261128162554",
+     "vehicle": {
+      "make": "MAZDA",
+      "model": "CX-30",
+      "modelYear": 2022
+     },
+     "focusComponent": "ENGINE",
+     "mode": "live",
+     "dataSnapshotDate": "2026-11-28",
+     "vehiclesExamined": [
+      {
+       "make": "MAZDA",
+       "model": "CX-30",
+       "modelYear": 2022
+      },
+      {
+       "make": "MAZDA",
+       "model": "CX-30",
+       "modelYear": 2021
+      },
+      {
+       "make": "MAZDA",
+       "model": "CX-30",
+       "modelYear": 2023
+      }
+     ],
+     "checks": [
+      {
+       "id": "A:MAZDA_CX_30_2022",
+       "check": "A",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "group": "ENGINE",
+       "flagged": false,
+       "label": "No recall for this component in examined vehicles",
+       "numbers": {
+        "vehiclesExamined": 3,
+        "vehiclesCovered": 0,
+        "vehiclesWithGap": 0,
+        "largestGapComplaints": 0
+       },
+       "thresholds": {
+        "SCOPE_MIN_COMPLAINTS": 10,
+        "SCOPE_NO_RECALL_MIN": 50
+       },
+       "ledgerRefs": [
+        "E-150",
+        "E-151",
+        "E-152",
+        "E-153",
+        "E-154",
+        "E-155"
+       ],
+       "detail": {
+        "rows": [
+         {
+          "vehicle": "2022 Mazda CX-30",
+          "modelYear": 2022,
+          "model": "CX-30",
+          "covered": false,
+          "complaints": 9,
+          "campaigns": []
+         },
+         {
+          "vehicle": "2021 Mazda CX-30",
+          "modelYear": 2021,
+          "model": "CX-30",
+          "covered": false,
+          "complaints": 49,
+          "campaigns": []
+         },
+         {
+          "vehicle": "2023 Mazda CX-30",
+          "modelYear": 2023,
+          "model": "CX-30",
+          "covered": false,
+          "complaints": 2,
+          "campaigns": []
+         }
+        ],
+        "rule": "NONE"
+       }
+      },
+      {
+       "id": "B:MAZDA_CX_30_2022",
+       "check": "B",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "group": "ENGINE",
+       "flagged": false,
+       "label": "No recall for this component",
+       "numbers": {
+        "recallsInGroup": 0
+       },
+       "thresholds": {
+        "REMEDY_LAG_DAYS": 60,
+        "POST_REMEDY_MIN": 10,
+        "RECURRENCE_QUOTES_MIN": 2
+       },
+       "ledgerRefs": [
+        "E-044",
+        "E-045",
+        "E-046",
+        "E-047"
+       ],
+       "detail": {
+        "rows": [],
+        "topCampaign": null,
+        "b2Status": "counted"
+       }
+      },
+      {
+       "id": "C:MAZDA_CX_30_2022",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "group": "ENGINE",
+       "flagged": false,
+       "label": "Sustained, below the minimum count",
+       "numbers": {
+        "complaintsWithDate": 9,
+        "activeMonths": 8,
+        "activeQuarters": 6,
+        "busiestWindowComplaints": 2
+       },
+       "thresholds": {
+        "SPIKE_WINDOW_DAYS": 42,
+        "SPIKE_SHARE": 0.5,
+        "SPIKE_MAX_ACTIVE_MONTHS": 4,
+        "SUSTAINED_MIN_ACTIVE_MONTHS": 6,
+        "SUSTAINED_MIN_QUARTERS": 3,
+        "SUSTAINED_MIN_COMPLAINTS": 15,
+        "RECALL_ALIGNED_DAYS": 45
+       },
+       "ledgerRefs": [
+        "E-048",
+        "E-049",
+        "E-050",
+        "E-051",
+        "E-052",
+        "E-053",
+        "E-054",
+        "E-055",
+        "E-056",
+        "E-057",
+        "E-058",
+        "E-059"
+       ],
+       "detail": {
+        "shape": "SUSTAINED",
+        "buckets": [
+         {
+          "month": "2022-07",
+          "count": 1
+         },
+         {
+          "month": "2022-08",
+          "count": 1
+         },
+         {
+          "month": "2023-02",
+          "count": 1
+         },
+         {
+          "month": "2023-04",
+          "count": 2
+         },
+         {
+          "month": "2023-06",
+          "count": 1
+         },
+         {
+          "month": "2024-02",
+          "count": 1
+         },
+         {
+          "month": "2024-04",
+          "count": 1
+         },
+         {
+          "month": "2025-07",
+          "count": 1
+         }
+        ],
+        "busiestWindowStart": "2022-07-19",
+        "alignedCampaign": null,
+        "firstFiled": "2022-07-19",
+        "lastFiled": "2025-07-06"
+       }
+      },
+      {
+       "id": "B:MAZDA_CX_30_2021",
+       "check": "B",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "group": "ENGINE",
+       "flagged": false,
+       "label": "No recall for this component",
+       "numbers": {
+        "recallsInGroup": 0
+       },
+       "thresholds": {
+        "REMEDY_LAG_DAYS": 60,
+        "POST_REMEDY_MIN": 10,
+        "RECURRENCE_QUOTES_MIN": 2
+       },
+       "ledgerRefs": [
+        "E-112",
+        "E-113",
+        "E-114",
+        "E-115"
+       ],
+       "detail": {
+        "rows": [],
+        "topCampaign": null,
+        "b2Status": "counted"
+       }
+      },
+      {
+       "id": "C:MAZDA_CX_30_2021",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "group": "ENGINE",
+       "flagged": true,
+       "label": "Sustained",
+       "numbers": {
+        "complaintsWithDate": 49,
+        "activeMonths": 28,
+        "activeQuarters": 15,
+        "busiestWindowComplaints": 9
+       },
+       "thresholds": {
+        "SPIKE_WINDOW_DAYS": 42,
+        "SPIKE_SHARE": 0.5,
+        "SPIKE_MAX_ACTIVE_MONTHS": 4,
+        "SUSTAINED_MIN_ACTIVE_MONTHS": 6,
+        "SUSTAINED_MIN_QUARTERS": 3,
+        "SUSTAINED_MIN_COMPLAINTS": 15,
+        "RECALL_ALIGNED_DAYS": 45
+       },
+       "ledgerRefs": [
+        "E-116",
+        "E-117",
+        "E-118",
+        "E-119",
+        "E-120",
+        "E-121",
+        "E-122",
+        "E-123",
+        "E-124",
+        "E-125",
+        "E-126",
+        "E-127"
+       ],
+       "detail": {
+        "shape": "SUSTAINED",
+        "buckets": [
+         {
+          "month": "2021-10",
+          "count": 1
+         },
+         {
+          "month": "2021-12",
+          "count": 1
+         },
+         {
+          "month": "2022-01",
+          "count": 1
+         },
+         {
+          "month": "2022-02",
+          "count": 1
+         },
+         {
+          "month": "2022-03",
+          "count": 1
+         },
+         {
+          "month": "2022-04",
+          "count": 1
+         },
+         {
+          "month": "2022-05",
+          "count": 2
+         },
+         {
+          "month": "2022-06",
+          "count": 4
+         },
+         {
+          "month": "2022-07",
+          "count": 4
+         },
+         {
+          "month": "2022-08",
+          "count": 6
+         },
+         {
+          "month": "2022-09",
+          "count": 3
+         },
+         {
+          "month": "2022-10",
+          "count": 2
+         },
+         {
+          "month": "2023-01",
+          "count": 2
+         },
+         {
+          "month": "2023-07",
+          "count": 1
+         },
+         {
+          "month": "2023-08",
+          "count": 3
+         },
+         {
+          "month": "2023-09",
+          "count": 2
+         },
+         {
+          "month": "2023-11",
+          "count": 1
+         },
+         {
+          "month": "2024-01",
+          "count": 2
+         },
+         {
+          "month": "2024-03",
+          "count": 2
+         },
+         {
+          "month": "2024-05",
+          "count": 1
+         },
+         {
+          "month": "2024-06",
+          "count": 1
+         },
+         {
+          "month": "2024-07",
+          "count": 1
+         },
+         {
+          "month": "2024-08",
+          "count": 1
+         },
+         {
+          "month": "2024-09",
+          "count": 1
+         },
+         {
+          "month": "2024-12",
+          "count": 1
+         },
+         {
+          "month": "2025-02",
+          "count": 1
+         },
+         {
+          "month": "2026-04",
+          "count": 1
+         },
+         {
+          "month": "2026-07",
+          "count": 1
+         }
+        ],
+        "busiestWindowStart": "2022-07-21",
+        "alignedCampaign": null,
+        "firstFiled": "2021-10-28",
+        "lastFiled": "2026-07-05"
+       }
+      },
+      {
+       "id": "B:MAZDA_CX_30_2023",
+       "check": "B",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "group": "ENGINE",
+       "flagged": false,
+       "label": "No recall for this component",
+       "numbers": {
+        "recallsInGroup": 0
+       },
+       "thresholds": {
+        "REMEDY_LAG_DAYS": 60,
+        "POST_REMEDY_MIN": 10,
+        "RECURRENCE_QUOTES_MIN": 2
+       },
+       "ledgerRefs": [
+        "E-134",
+        "E-135",
+        "E-136",
+        "E-137"
+       ],
+       "detail": {
+        "rows": [],
+        "topCampaign": null,
+        "b2Status": "counted"
+       }
+      },
+      {
+       "id": "C:MAZDA_CX_30_2023",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "group": "ENGINE",
+       "flagged": false,
+       "label": "Spike",
+       "numbers": {
+        "complaintsWithDate": 2,
+        "activeMonths": 2,
+        "activeQuarters": 2,
+        "busiestWindowComplaints": 1
+       },
+       "thresholds": {
+        "SPIKE_WINDOW_DAYS": 42,
+        "SPIKE_SHARE": 0.5,
+        "SPIKE_MAX_ACTIVE_MONTHS": 4,
+        "SUSTAINED_MIN_ACTIVE_MONTHS": 6,
+        "SUSTAINED_MIN_QUARTERS": 3,
+        "SUSTAINED_MIN_COMPLAINTS": 15,
+        "RECALL_ALIGNED_DAYS": 45
+       },
+       "ledgerRefs": [
+        "E-138",
+        "E-139",
+        "E-140",
+        "E-141",
+        "E-142",
+        "E-143",
+        "E-144",
+        "E-145",
+        "E-146",
+        "E-147",
+        "E-148",
+        "E-149"
+       ],
+       "detail": {
+        "shape": "SPIKE",
+        "buckets": [
+         {
+          "month": "2025-12",
+          "count": 1
+         },
+         {
+          "month": "2026-05",
+          "count": 1
+         }
+        ],
+        "busiestWindowStart": "2025-12-19",
+        "alignedCampaign": null,
+        "firstFiled": "2025-12-19",
+        "lastFiled": "2026-05-14"
+       }
+      }
+     ],
+     "ledger": [
+      {
+       "kind": "count",
+       "label": "Engine complaints, 2022 Mazda CX-30",
+       "value": 9,
+       "sources": [
+        {
+         "type": "odi",
+         "id": "11474653"
+        },
+        {
+         "type": "odi",
+         "id": "11479293"
+        },
+        {
+         "type": "odi",
+         "id": "11505472"
+        },
+        {
+         "type": "odi",
+         "id": "11517788"
+        },
+        {
+         "type": "odi",
+         "id": "11518430"
+        },
+        {
+         "type": "odi",
+         "id": "11526712"
+        },
+        {
+         "type": "odi",
+         "id": "11573722"
+        },
+        {
+         "type": "odi",
+         "id": "11581293"
+        },
+        {
+         "type": "odi",
+         "id": "11671440"
+        }
+       ],
+       "producedBy": "defectMath.incidents",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "group": "ENGINE",
+       "id": "E-001"
+      },
+      {
+       "kind": "count",
+       "label": "Engine recalls, 2022 Mazda CX-30",
+       "value": 0,
+       "sources": [],
+       "producedBy": "defectMath.incidents",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "group": "ENGINE",
+       "id": "E-002"
+      },
+      {
+       "kind": "count",
+       "label": "Steering complaints, 2022 Mazda CX-30",
+       "value": 6,
+       "sources": [
+        {
+         "type": "odi",
+         "id": "11478222"
+        },
+        {
+         "type": "odi",
+         "id": "11612450"
+        },
+        {
+         "type": "odi",
+         "id": "11625113"
+        },
+        {
+         "type": "odi",
+         "id": "11724338"
+        },
+        {
+         "type": "odi",
+         "id": "11727246"
+        },
+        {
+         "type": "odi",
+         "id": "11730646"
+        }
+       ],
+       "producedBy": "defectMath.incidents",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "group": "STEERING",
+       "id": "E-003"
+      },
+      {
+       "kind": "count",
+       "label": "Steering recalls, 2022 Mazda CX-30",
+       "value": 0,
+       "sources": [],
+       "producedBy": "defectMath.incidents",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "group": "STEERING",
+       "id": "E-004"
+      },
+      {
+       "kind": "count",
+       "label": "Electrical system complaints, 2022 Mazda CX-30",
+       "value": 6,
+       "sources": [
+        {
+         "type": "odi",
+         "id": "11526712"
+        },
+        {
+         "type": "odi",
+         "id": "11585504"
+        },
+        {
+         "type": "odi",
+         "id": "11659966"
+        },
+        {
+         "type": "odi",
+         "id": "11724338"
+        },
+        {
+         "type": "odi",
+         "id": "11727246"
+        },
+        {
+         "type": "odi",
+         "id": "11730646"
+        }
+       ],
+       "producedBy": "defectMath.incidents",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "group": "ELECTRICAL",
+       "id": "E-005"
+      },
+      {
+       "kind": "count",
+       "label": "Electrical system recalls, 2022 Mazda CX-30",
+       "value": 0,
+       "sources": [],
+       "producedBy": "defectMath.incidents",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "group": "ELECTRICAL",
+       "id": "E-006"
+      },
+      {
+       "kind": "count",
+       "label": "Driver assistance complaints, 2022 Mazda CX-30",
+       "value": 6,
+       "sources": [
+        {
+         "type": "odi",
+         "id": "11510165"
+        },
+        {
+         "type": "odi",
+         "id": "11520927"
+        },
+        {
+         "type": "odi",
+         "id": "11526712"
+        },
+        {
+         "type": "odi",
+         "id": "11656532"
+        },
+        {
+         "type": "odi",
+         "id": "11659966"
+        },
+        {
+         "type": "odi",
+         "id": "11727246"
+        }
+       ],
+       "producedBy": "defectMath.incidents",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "group": "DRIVER_ASSIST",
+       "id": "E-007"
+      },
+      {
+       "kind": "count",
+       "label": "Driver assistance recalls, 2022 Mazda CX-30",
+       "value": 0,
+       "sources": [],
+       "producedBy": "defectMath.incidents",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "group": "DRIVER_ASSIST",
+       "id": "E-008"
+      },
+      {
+       "kind": "count",
+       "label": "Other or unknown complaints, 2022 Mazda CX-30",
+       "value": 6,
+       "sources": [
+        {
+         "type": "odi",
+         "id": "11478222"
+        },
+        {
+         "type": "odi",
+         "id": "11485714"
+        },
+        {
+         "type": "odi",
+         "id": "11505472"
+        },
+        {
+         "type": "odi",
+         "id": "11613506"
+        },
+        {
+         "type": "odi",
+         "id": "11616239"
+        },
+        {
+         "type": "odi",
+         "id": "11636130"
+        }
+       ],
+       "producedBy": "defectMath.incidents",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "group": "OTHER",
+       "id": "E-009"
+      },
+      {
+       "kind": "count",
+       "label": "Other or unknown recalls, 2022 Mazda CX-30",
+       "value": 0,
+       "sources": [],
+       "producedBy": "defectMath.incidents",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "group": "OTHER",
+       "id": "E-010"
+      },
+      {
+       "kind": "count",
+       "label": "Brakes complaints, 2022 Mazda CX-30",
+       "value": 3,
+       "sources": [
+        {
+         "type": "odi",
+         "id": "11478222"
+        },
+        {
+         "type": "odi",
+         "id": "11656532"
+        },
+        {
+         "type": "odi",
+         "id": "11659966"
+        }
+       ],
+       "producedBy": "defectMath.incidents",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "group": "BRAKES",
+       "id": "E-011"
+      },
+      {
+       "kind": "count",
+       "label": "Brakes recalls, 2022 Mazda CX-30",
+       "value": 1,
+       "sources": [
+        {
+         "type": "campaign",
+         "id": "23V275000"
+        }
+       ],
+       "producedBy": "defectMath.incidents",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "group": "BRAKES",
+       "id": "E-012"
+      },
+      {
+       "kind": "count",
+       "label": "Airbags complaints, 2022 Mazda CX-30",
+       "value": 3,
+       "sources": [
+        {
+         "type": "odi",
+         "id": "11503902"
+        },
+        {
+         "type": "odi",
+         "id": "11725284"
+        },
+        {
+         "type": "odi",
+         "id": "11730646"
+        }
+       ],
+       "producedBy": "defectMath.incidents",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "group": "AIRBAGS",
+       "id": "E-013"
+      },
+      {
+       "kind": "count",
+       "label": "Airbags recalls, 2022 Mazda CX-30",
+       "value": 0,
+       "sources": [],
+       "producedBy": "defectMath.incidents",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "group": "AIRBAGS",
+       "id": "E-014"
+      },
+      {
+       "kind": "count",
+       "label": "Structure complaints, 2022 Mazda CX-30",
+       "value": 3,
+       "sources": [
+        {
+         "type": "odi",
+         "id": "11612450"
+        },
+        {
+         "type": "odi",
+         "id": "11727183"
+        },
+        {
+         "type": "odi",
+         "id": "11758092"
+        }
+       ],
+       "producedBy": "defectMath.incidents",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "group": "STRUCTURE",
+       "id": "E-015"
+      },
+      {
+       "kind": "count",
+       "label": "Structure recalls, 2022 Mazda CX-30",
+       "value": 0,
+       "sources": [],
+       "producedBy": "defectMath.incidents",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "group": "STRUCTURE",
+       "id": "E-016"
+      },
+      {
+       "kind": "count",
+       "label": "Wheels and tires complaints, 2022 Mazda CX-30",
+       "value": 3,
+       "sources": [
+        {
+         "type": "odi",
+         "id": "11526142"
+        },
+        {
+         "type": "odi",
+         "id": "11686928"
+        },
+        {
+         "type": "odi",
+         "id": "11751249"
+        }
+       ],
+       "producedBy": "defectMath.incidents",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "group": "WHEELS_TIRES",
+       "id": "E-017"
+      },
+      {
+       "kind": "count",
+       "label": "Wheels and tires recalls, 2022 Mazda CX-30",
+       "value": 0,
+       "sources": [],
+       "producedBy": "defectMath.incidents",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "group": "WHEELS_TIRES",
+       "id": "E-018"
+      },
+      {
+       "kind": "count",
+       "label": "Seat belts complaints, 2022 Mazda CX-30",
+       "value": 2,
+       "sources": [
+        {
+         "type": "odi",
+         "id": "11503902"
+        },
+        {
+         "type": "odi",
+         "id": "11518430"
+        }
+       ],
+       "producedBy": "defectMath.incidents",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "group": "SEAT_BELTS",
+       "id": "E-019"
+      },
+      {
+       "kind": "count",
+       "label": "Seat belts recalls, 2022 Mazda CX-30",
+       "value": 0,
+       "sources": [],
+       "producedBy": "defectMath.incidents",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "group": "SEAT_BELTS",
+       "id": "E-020"
+      },
+      {
+       "kind": "count",
+       "label": "Visibility and wipers complaints, 2022 Mazda CX-30",
+       "value": 2,
+       "sources": [
+        {
+         "type": "odi",
+         "id": "11484169"
+        },
+        {
+         "type": "odi",
+         "id": "11485714"
+        }
+       ],
+       "producedBy": "defectMath.incidents",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "group": "VISIBILITY",
+       "id": "E-021"
+      },
+      {
+       "kind": "count",
+       "label": "Visibility and wipers recalls, 2022 Mazda CX-30",
+       "value": 0,
+       "sources": [],
+       "producedBy": "defectMath.incidents",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "group": "VISIBILITY",
+       "id": "E-022"
+      },
+      {
+       "kind": "count",
+       "label": "Powertrain complaints, 2022 Mazda CX-30",
+       "value": 1,
+       "sources": [
+        {
+         "type": "odi",
+         "id": "11505472"
+        }
+       ],
+       "producedBy": "defectMath.incidents",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "group": "POWERTRAIN",
+       "id": "E-023"
+      },
+      {
+       "kind": "count",
+       "label": "Powertrain recalls, 2022 Mazda CX-30",
+       "value": 0,
+       "sources": [],
+       "producedBy": "defectMath.incidents",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "group": "POWERTRAIN",
+       "id": "E-024"
+      },
+      {
+       "kind": "count",
+       "label": "Latches and locks complaints, 2022 Mazda CX-30",
+       "value": 1,
+       "sources": [
+        {
+         "type": "odi",
+         "id": "11758092"
+        }
+       ],
+       "producedBy": "defectMath.incidents",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "group": "LATCHES_LOCKS",
+       "id": "E-025"
+      },
+      {
+       "kind": "count",
+       "label": "Latches and locks recalls, 2022 Mazda CX-30",
+       "value": 0,
+       "sources": [],
+       "producedBy": "defectMath.incidents",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "group": "LATCHES_LOCKS",
+       "id": "E-026"
+      },
+      {
+       "kind": "count",
+       "label": "Lighting complaints, 2022 Mazda CX-30",
+       "value": 1,
+       "sources": [
+        {
+         "type": "odi",
+         "id": "11640646"
+        }
+       ],
+       "producedBy": "defectMath.incidents",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "group": "LIGHTING",
+       "id": "E-027"
+      },
+      {
+       "kind": "count",
+       "label": "Lighting recalls, 2022 Mazda CX-30",
+       "value": 0,
+       "sources": [],
+       "producedBy": "defectMath.incidents",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "group": "LIGHTING",
+       "id": "E-028"
+      },
+      {
+       "kind": "count",
+       "label": "Speed control complaints, 2022 Mazda CX-30",
+       "value": 1,
+       "sources": [
+        {
+         "type": "odi",
+         "id": "11625113"
+        }
+       ],
+       "producedBy": "defectMath.incidents",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "group": "SPEED_CONTROL",
+       "id": "E-029"
+      },
+      {
+       "kind": "count",
+       "label": "Speed control recalls, 2022 Mazda CX-30",
+       "value": 0,
+       "sources": [],
+       "producedBy": "defectMath.incidents",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "group": "SPEED_CONTROL",
+       "id": "E-030"
+      },
+      {
+       "kind": "count",
+       "label": "Engine complaints mentioning a crash, 2022 Mazda CX-30",
+       "value": 0,
+       "sources": [],
+       "producedBy": "defectMath.incidents",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "id": "E-031"
+      },
+      {
+       "kind": "count",
+       "label": "Engine complaints mentioning a fire, 2022 Mazda CX-30",
+       "value": 0,
+       "sources": [],
+       "producedBy": "defectMath.incidents",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "id": "E-032"
+      },
+      {
+       "kind": "count",
+       "label": "Injuries reported in engine complaints, 2022 Mazda CX-30",
+       "value": 0,
+       "sources": [],
+       "producedBy": "defectMath.incidents",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "id": "E-033"
+      },
+      {
+       "kind": "count",
+       "label": "Deaths reported in engine complaints, 2022 Mazda CX-30",
+       "value": 0,
+       "sources": [],
+       "producedBy": "defectMath.incidents",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "id": "E-034"
+      },
+      {
+       "kind": "quote",
+       "label": "Owner's words (verified quote), ODI 11581293",
+       "value": "I have taken it into the dealership and a third party oil service as well. The dealership has no idea why it keeps running through the oil.",
+       "sources": [
+        {
+         "type": "odi",
+         "id": "11581293"
+        }
+       ],
+       "producedBy": "reader+gate.G3",
+       "check": "B",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "id": "E-035"
+      },
+      {
+       "kind": "quote",
+       "label": "Owner's words (verified quote), ODI 11526712",
+       "value": "At 19,742 miles the cars battery died. They replaced it an have no reason why it died.",
+       "sources": [
+        {
+         "type": "odi",
+         "id": "11526712"
+        }
+       ],
+       "producedBy": "reader+gate.G3",
+       "check": "B",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "id": "E-036"
+      },
+      {
+       "kind": "quote",
+       "label": "Owner's words (verified quote), ODI 11505472",
+       "value": "Dealership thought they fixed the problem, exact same thing happened on 12/28/22 (same dashboard warnings, stuck in high gear)",
+       "sources": [
+        {
+         "type": "odi",
+         "id": "11505472"
+        }
+       ],
+       "producedBy": "reader+gate.G3",
+       "check": "B",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "id": "E-037"
+      },
+      {
+       "producedBy": "defectMath.scope",
+       "check": "A",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "kind": "count",
+       "label": "Vehicles examined for recall coverage, 2022 Mazda CX-30 (round 1, base vehicle only)",
+       "value": 1,
+       "sources": [],
+       "id": "E-038"
+      },
+      {
+       "producedBy": "defectMath.scope",
+       "check": "A",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "kind": "count",
+       "label": "Examined vehicles with a recall for this component, 2022 Mazda CX-30 (round 1, base vehicle only)",
+       "value": 0,
+       "sources": [],
+       "id": "E-039"
+      },
+      {
+       "producedBy": "defectMath.scope",
+       "check": "A",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "kind": "count",
+       "label": "Examined vehicles outside recall coverage, 2022 Mazda CX-30 (round 1, base vehicle only)",
+       "value": 0,
+       "sources": [],
+       "id": "E-040"
+      },
+      {
+       "producedBy": "defectMath.scope",
+       "check": "A",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "kind": "count",
+       "label": "Complaints outside recall coverage (largest gap), 2022 Mazda CX-30 (round 1, base vehicle only)",
+       "value": 0,
+       "sources": [],
+       "id": "E-041"
+      },
+      {
+       "producedBy": "defectMath.scope",
+       "check": "A",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "kind": "threshold",
+       "label": "Threshold SCOPE_MIN_COMPLAINTS",
+       "value": 10,
+       "sources": [],
+       "id": "E-042"
+      },
+      {
+       "producedBy": "defectMath.scope",
+       "check": "A",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "kind": "threshold",
+       "label": "Threshold SCOPE_NO_RECALL_MIN",
+       "value": 50,
+       "sources": [],
+       "id": "E-043"
+      },
+      {
+       "producedBy": "defectMath.postRemedy",
+       "check": "B",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "kind": "count",
+       "label": "Recalls for this component, 2022 Mazda CX-30 (round 1, base vehicle only)",
+       "value": 0,
+       "sources": [],
+       "id": "E-044"
+      },
+      {
+       "producedBy": "defectMath.postRemedy",
+       "check": "B",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "kind": "threshold",
+       "label": "Threshold REMEDY_LAG_DAYS",
+       "value": 60,
+       "sources": [],
+       "id": "E-045"
+      },
+      {
+       "producedBy": "defectMath.postRemedy",
+       "check": "B",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "kind": "threshold",
+       "label": "Threshold POST_REMEDY_MIN",
+       "value": 10,
+       "sources": [],
+       "id": "E-046"
+      },
+      {
+       "producedBy": "defectMath.postRemedy",
+       "check": "B",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "kind": "threshold",
+       "label": "Threshold RECURRENCE_QUOTES_MIN",
+       "value": 2,
+       "sources": [],
+       "id": "E-047"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "kind": "count",
+       "label": "Complaints with a filing date, 2022 Mazda CX-30 (round 1, base vehicle only)",
+       "value": 9,
+       "sources": [],
+       "id": "E-048"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "kind": "count",
+       "label": "Months with at least one complaint, 2022 Mazda CX-30 (round 1, base vehicle only)",
+       "value": 8,
+       "sources": [],
+       "id": "E-049"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "kind": "count",
+       "label": "Calendar quarters with at least one complaint, 2022 Mazda CX-30 (round 1, base vehicle only)",
+       "value": 6,
+       "sources": [],
+       "id": "E-050"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "kind": "count",
+       "label": "Complaints in the busiest 6-week window, 2022 Mazda CX-30 (round 1, base vehicle only)",
+       "value": 2,
+       "sources": [
+        {
+         "type": "odi",
+         "id": "11474653"
+        },
+        {
+         "type": "odi",
+         "id": "11479293"
+        }
+       ],
+       "id": "E-051"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "kind": "threshold",
+       "label": "Threshold SPIKE_WINDOW_DAYS",
+       "value": 42,
+       "sources": [],
+       "id": "E-052"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "kind": "threshold",
+       "label": "Threshold SPIKE_SHARE",
+       "value": 0.5,
+       "sources": [],
+       "id": "E-053"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "kind": "threshold",
+       "label": "Threshold SPIKE_MAX_ACTIVE_MONTHS",
+       "value": 4,
+       "sources": [],
+       "id": "E-054"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "kind": "threshold",
+       "label": "Threshold SUSTAINED_MIN_ACTIVE_MONTHS",
+       "value": 6,
+       "sources": [],
+       "id": "E-055"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "kind": "threshold",
+       "label": "Threshold SUSTAINED_MIN_QUARTERS",
+       "value": 3,
+       "sources": [],
+       "id": "E-056"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "kind": "threshold",
+       "label": "Threshold SUSTAINED_MIN_COMPLAINTS",
+       "value": 15,
+       "sources": [],
+       "id": "E-057"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "kind": "threshold",
+       "label": "Threshold RECALL_ALIGNED_DAYS",
+       "value": 45,
+       "sources": [],
+       "id": "E-058"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "kind": "date",
+       "label": "Start of the busiest 6-week window, 2022 Mazda CX-30 (round 1, base vehicle only)",
+       "value": "2022-07-19",
+       "sources": [],
+       "id": "E-059"
+      },
+      {
+       "producedBy": "defectMath.scope",
+       "check": "A",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "kind": "count",
+       "label": "Vehicles examined for recall coverage, 2021 Mazda CX-30",
+       "value": 2,
+       "sources": [],
+       "id": "E-060"
+      },
+      {
+       "producedBy": "defectMath.scope",
+       "check": "A",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "kind": "count",
+       "label": "Examined vehicles with a recall for this component, 2021 Mazda CX-30",
+       "value": 0,
+       "sources": [],
+       "id": "E-061"
+      },
+      {
+       "producedBy": "defectMath.scope",
+       "check": "A",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "kind": "count",
+       "label": "Examined vehicles outside recall coverage, 2021 Mazda CX-30",
+       "value": 0,
+       "sources": [],
+       "id": "E-062"
+      },
+      {
+       "producedBy": "defectMath.scope",
+       "check": "A",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "kind": "count",
+       "label": "Complaints outside recall coverage (largest gap), 2021 Mazda CX-30",
+       "value": 0,
+       "sources": [],
+       "id": "E-063"
+      },
+      {
+       "producedBy": "defectMath.scope",
+       "check": "A",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "kind": "threshold",
+       "label": "Threshold SCOPE_MIN_COMPLAINTS",
+       "value": 10,
+       "sources": [],
+       "id": "E-064"
+      },
+      {
+       "producedBy": "defectMath.scope",
+       "check": "A",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "kind": "threshold",
+       "label": "Threshold SCOPE_NO_RECALL_MIN",
+       "value": 50,
+       "sources": [],
+       "id": "E-065"
+      },
+      {
+       "producedBy": "defectMath.postRemedy",
+       "check": "B",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "kind": "count",
+       "label": "Recalls for this component, 2021 Mazda CX-30",
+       "value": 0,
+       "sources": [],
+       "id": "E-066"
+      },
+      {
+       "producedBy": "defectMath.postRemedy",
+       "check": "B",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "kind": "threshold",
+       "label": "Threshold REMEDY_LAG_DAYS",
+       "value": 60,
+       "sources": [],
+       "id": "E-067"
+      },
+      {
+       "producedBy": "defectMath.postRemedy",
+       "check": "B",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "kind": "threshold",
+       "label": "Threshold POST_REMEDY_MIN",
+       "value": 10,
+       "sources": [],
+       "id": "E-068"
+      },
+      {
+       "producedBy": "defectMath.postRemedy",
+       "check": "B",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "kind": "threshold",
+       "label": "Threshold RECURRENCE_QUOTES_MIN",
+       "value": 2,
+       "sources": [],
+       "id": "E-069"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "kind": "count",
+       "label": "Complaints with a filing date, 2021 Mazda CX-30",
+       "value": 49,
+       "sources": [],
+       "id": "E-070"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "kind": "count",
+       "label": "Months with at least one complaint, 2021 Mazda CX-30",
+       "value": 28,
+       "sources": [],
+       "id": "E-071"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "kind": "count",
+       "label": "Calendar quarters with at least one complaint, 2021 Mazda CX-30",
+       "value": 15,
+       "sources": [],
+       "id": "E-072"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "kind": "count",
+       "label": "Complaints in the busiest 6-week window, 2021 Mazda CX-30",
+       "value": 9,
+       "sources": [
+        {
+         "type": "odi",
+         "id": "11475161"
+        },
+        {
+         "type": "odi",
+         "id": "11475856"
+        },
+        {
+         "type": "odi",
+         "id": "11476654"
+        },
+        {
+         "type": "odi",
+         "id": "11477445"
+        },
+        {
+         "type": "odi",
+         "id": "11477820"
+        },
+        {
+         "type": "odi",
+         "id": "11478038"
+        },
+        {
+         "type": "odi",
+         "id": "11479972"
+        },
+        {
+         "type": "odi",
+         "id": "11480499"
+        },
+        {
+         "type": "odi",
+         "id": "11480703"
+        }
+       ],
+       "id": "E-073"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "kind": "threshold",
+       "label": "Threshold SPIKE_WINDOW_DAYS",
+       "value": 42,
+       "sources": [],
+       "id": "E-074"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "kind": "threshold",
+       "label": "Threshold SPIKE_SHARE",
+       "value": 0.5,
+       "sources": [],
+       "id": "E-075"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "kind": "threshold",
+       "label": "Threshold SPIKE_MAX_ACTIVE_MONTHS",
+       "value": 4,
+       "sources": [],
+       "id": "E-076"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "kind": "threshold",
+       "label": "Threshold SUSTAINED_MIN_ACTIVE_MONTHS",
+       "value": 6,
+       "sources": [],
+       "id": "E-077"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "kind": "threshold",
+       "label": "Threshold SUSTAINED_MIN_QUARTERS",
+       "value": 3,
+       "sources": [],
+       "id": "E-078"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "kind": "threshold",
+       "label": "Threshold SUSTAINED_MIN_COMPLAINTS",
+       "value": 15,
+       "sources": [],
+       "id": "E-079"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "kind": "threshold",
+       "label": "Threshold RECALL_ALIGNED_DAYS",
+       "value": 45,
+       "sources": [],
+       "id": "E-080"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "kind": "date",
+       "label": "Start of the busiest 6-week window, 2021 Mazda CX-30",
+       "value": "2022-07-21",
+       "sources": [],
+       "id": "E-081"
+      },
+      {
+       "producedBy": "defectMath.scope",
+       "check": "A",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "kind": "count",
+       "label": "Vehicles examined for recall coverage, 2023 Mazda CX-30",
+       "value": 2,
+       "sources": [],
+       "id": "E-082"
+      },
+      {
+       "producedBy": "defectMath.scope",
+       "check": "A",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "kind": "count",
+       "label": "Examined vehicles with a recall for this component, 2023 Mazda CX-30",
+       "value": 0,
+       "sources": [],
+       "id": "E-083"
+      },
+      {
+       "producedBy": "defectMath.scope",
+       "check": "A",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "kind": "count",
+       "label": "Examined vehicles outside recall coverage, 2023 Mazda CX-30",
+       "value": 0,
+       "sources": [],
+       "id": "E-084"
+      },
+      {
+       "producedBy": "defectMath.scope",
+       "check": "A",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "kind": "count",
+       "label": "Complaints outside recall coverage (largest gap), 2023 Mazda CX-30",
+       "value": 0,
+       "sources": [],
+       "id": "E-085"
+      },
+      {
+       "producedBy": "defectMath.scope",
+       "check": "A",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "kind": "threshold",
+       "label": "Threshold SCOPE_MIN_COMPLAINTS",
+       "value": 10,
+       "sources": [],
+       "id": "E-086"
+      },
+      {
+       "producedBy": "defectMath.scope",
+       "check": "A",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "kind": "threshold",
+       "label": "Threshold SCOPE_NO_RECALL_MIN",
+       "value": 50,
+       "sources": [],
+       "id": "E-087"
+      },
+      {
+       "producedBy": "defectMath.postRemedy",
+       "check": "B",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "kind": "count",
+       "label": "Recalls for this component, 2023 Mazda CX-30",
+       "value": 0,
+       "sources": [],
+       "id": "E-088"
+      },
+      {
+       "producedBy": "defectMath.postRemedy",
+       "check": "B",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "kind": "threshold",
+       "label": "Threshold REMEDY_LAG_DAYS",
+       "value": 60,
+       "sources": [],
+       "id": "E-089"
+      },
+      {
+       "producedBy": "defectMath.postRemedy",
+       "check": "B",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "kind": "threshold",
+       "label": "Threshold POST_REMEDY_MIN",
+       "value": 10,
+       "sources": [],
+       "id": "E-090"
+      },
+      {
+       "producedBy": "defectMath.postRemedy",
+       "check": "B",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "kind": "threshold",
+       "label": "Threshold RECURRENCE_QUOTES_MIN",
+       "value": 2,
+       "sources": [],
+       "id": "E-091"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "kind": "count",
+       "label": "Complaints with a filing date, 2023 Mazda CX-30",
+       "value": 2,
+       "sources": [],
+       "id": "E-092"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "kind": "count",
+       "label": "Months with at least one complaint, 2023 Mazda CX-30",
+       "value": 2,
+       "sources": [],
+       "id": "E-093"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "kind": "count",
+       "label": "Calendar quarters with at least one complaint, 2023 Mazda CX-30",
+       "value": 2,
+       "sources": [],
+       "id": "E-094"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "kind": "count",
+       "label": "Complaints in the busiest 6-week window, 2023 Mazda CX-30",
+       "value": 1,
+       "sources": [
+        {
+         "type": "odi",
+         "id": "11706042"
+        }
+       ],
+       "id": "E-095"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "kind": "threshold",
+       "label": "Threshold SPIKE_WINDOW_DAYS",
+       "value": 42,
+       "sources": [],
+       "id": "E-096"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "kind": "threshold",
+       "label": "Threshold SPIKE_SHARE",
+       "value": 0.5,
+       "sources": [],
+       "id": "E-097"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "kind": "threshold",
+       "label": "Threshold SPIKE_MAX_ACTIVE_MONTHS",
+       "value": 4,
+       "sources": [],
+       "id": "E-098"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "kind": "threshold",
+       "label": "Threshold SUSTAINED_MIN_ACTIVE_MONTHS",
+       "value": 6,
+       "sources": [],
+       "id": "E-099"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "kind": "threshold",
+       "label": "Threshold SUSTAINED_MIN_QUARTERS",
+       "value": 3,
+       "sources": [],
+       "id": "E-100"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "kind": "threshold",
+       "label": "Threshold SUSTAINED_MIN_COMPLAINTS",
+       "value": 15,
+       "sources": [],
+       "id": "E-101"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "kind": "threshold",
+       "label": "Threshold RECALL_ALIGNED_DAYS",
+       "value": 45,
+       "sources": [],
+       "id": "E-102"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "kind": "date",
+       "label": "Start of the busiest 6-week window, 2023 Mazda CX-30",
+       "value": "2025-12-19",
+       "sources": [],
+       "id": "E-103"
+      },
+      {
+       "kind": "quote",
+       "label": "Owner's words (verified quote), ODI 11644437",
+       "value": "Within a hour of driving after pick up, same engine malfunction light and rough running returns.",
+       "sources": [
+        {
+         "type": "odi",
+         "id": "11644437"
+        }
+       ],
+       "producedBy": "reader+gate.G3",
+       "check": "B",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "id": "E-104"
+      },
+      {
+       "kind": "quote",
+       "label": "Owner's words (verified quote), ODI 11566456",
+       "value": "the independent mechanic reset the codes and the vehicle operated as intended; however, the failure recurred.",
+       "sources": [
+        {
+         "type": "odi",
+         "id": "11566456"
+        }
+       ],
+       "producedBy": "reader+gate.G3",
+       "check": "B",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "id": "E-105"
+      },
+      {
+       "producedBy": "defectMath.scope",
+       "check": "A",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "kind": "count",
+       "label": "Vehicles examined for recall coverage, 2021 Mazda CX-30",
+       "value": 2,
+       "sources": [],
+       "id": "E-106"
+      },
+      {
+       "producedBy": "defectMath.scope",
+       "check": "A",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "kind": "count",
+       "label": "Examined vehicles with a recall for this component, 2021 Mazda CX-30",
+       "value": 0,
+       "sources": [],
+       "id": "E-107"
+      },
+      {
+       "producedBy": "defectMath.scope",
+       "check": "A",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "kind": "count",
+       "label": "Examined vehicles outside recall coverage, 2021 Mazda CX-30",
+       "value": 0,
+       "sources": [],
+       "id": "E-108"
+      },
+      {
+       "producedBy": "defectMath.scope",
+       "check": "A",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "kind": "count",
+       "label": "Complaints outside recall coverage (largest gap), 2021 Mazda CX-30",
+       "value": 0,
+       "sources": [],
+       "id": "E-109"
+      },
+      {
+       "producedBy": "defectMath.scope",
+       "check": "A",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "kind": "threshold",
+       "label": "Threshold SCOPE_MIN_COMPLAINTS",
+       "value": 10,
+       "sources": [],
+       "id": "E-110"
+      },
+      {
+       "producedBy": "defectMath.scope",
+       "check": "A",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "kind": "threshold",
+       "label": "Threshold SCOPE_NO_RECALL_MIN",
+       "value": 50,
+       "sources": [],
+       "id": "E-111"
+      },
+      {
+       "producedBy": "defectMath.postRemedy",
+       "check": "B",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "kind": "count",
+       "label": "Recalls for this component, 2021 Mazda CX-30",
+       "value": 0,
+       "sources": [],
+       "id": "E-112"
+      },
+      {
+       "producedBy": "defectMath.postRemedy",
+       "check": "B",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "kind": "threshold",
+       "label": "Threshold REMEDY_LAG_DAYS",
+       "value": 60,
+       "sources": [],
+       "id": "E-113"
+      },
+      {
+       "producedBy": "defectMath.postRemedy",
+       "check": "B",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "kind": "threshold",
+       "label": "Threshold POST_REMEDY_MIN",
+       "value": 10,
+       "sources": [],
+       "id": "E-114"
+      },
+      {
+       "producedBy": "defectMath.postRemedy",
+       "check": "B",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "kind": "threshold",
+       "label": "Threshold RECURRENCE_QUOTES_MIN",
+       "value": 2,
+       "sources": [],
+       "id": "E-115"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "kind": "count",
+       "label": "Complaints with a filing date, 2021 Mazda CX-30",
+       "value": 49,
+       "sources": [],
+       "id": "E-116"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "kind": "count",
+       "label": "Months with at least one complaint, 2021 Mazda CX-30",
+       "value": 28,
+       "sources": [],
+       "id": "E-117"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "kind": "count",
+       "label": "Calendar quarters with at least one complaint, 2021 Mazda CX-30",
+       "value": 15,
+       "sources": [],
+       "id": "E-118"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "kind": "count",
+       "label": "Complaints in the busiest 6-week window, 2021 Mazda CX-30",
+       "value": 9,
+       "sources": [
+        {
+         "type": "odi",
+         "id": "11475161"
+        },
+        {
+         "type": "odi",
+         "id": "11475856"
+        },
+        {
+         "type": "odi",
+         "id": "11476654"
+        },
+        {
+         "type": "odi",
+         "id": "11477445"
+        },
+        {
+         "type": "odi",
+         "id": "11477820"
+        },
+        {
+         "type": "odi",
+         "id": "11478038"
+        },
+        {
+         "type": "odi",
+         "id": "11479972"
+        },
+        {
+         "type": "odi",
+         "id": "11480499"
+        },
+        {
+         "type": "odi",
+         "id": "11480703"
+        }
+       ],
+       "id": "E-119"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "kind": "threshold",
+       "label": "Threshold SPIKE_WINDOW_DAYS",
+       "value": 42,
+       "sources": [],
+       "id": "E-120"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "kind": "threshold",
+       "label": "Threshold SPIKE_SHARE",
+       "value": 0.5,
+       "sources": [],
+       "id": "E-121"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "kind": "threshold",
+       "label": "Threshold SPIKE_MAX_ACTIVE_MONTHS",
+       "value": 4,
+       "sources": [],
+       "id": "E-122"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "kind": "threshold",
+       "label": "Threshold SUSTAINED_MIN_ACTIVE_MONTHS",
+       "value": 6,
+       "sources": [],
+       "id": "E-123"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "kind": "threshold",
+       "label": "Threshold SUSTAINED_MIN_QUARTERS",
+       "value": 3,
+       "sources": [],
+       "id": "E-124"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "kind": "threshold",
+       "label": "Threshold SUSTAINED_MIN_COMPLAINTS",
+       "value": 15,
+       "sources": [],
+       "id": "E-125"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "kind": "threshold",
+       "label": "Threshold RECALL_ALIGNED_DAYS",
+       "value": 45,
+       "sources": [],
+       "id": "E-126"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2021
+       },
+       "kind": "date",
+       "label": "Start of the busiest 6-week window, 2021 Mazda CX-30",
+       "value": "2022-07-21",
+       "sources": [],
+       "id": "E-127"
+      },
+      {
+       "producedBy": "defectMath.scope",
+       "check": "A",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "kind": "count",
+       "label": "Vehicles examined for recall coverage, 2023 Mazda CX-30",
+       "value": 2,
+       "sources": [],
+       "id": "E-128"
+      },
+      {
+       "producedBy": "defectMath.scope",
+       "check": "A",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "kind": "count",
+       "label": "Examined vehicles with a recall for this component, 2023 Mazda CX-30",
+       "value": 0,
+       "sources": [],
+       "id": "E-129"
+      },
+      {
+       "producedBy": "defectMath.scope",
+       "check": "A",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "kind": "count",
+       "label": "Examined vehicles outside recall coverage, 2023 Mazda CX-30",
+       "value": 0,
+       "sources": [],
+       "id": "E-130"
+      },
+      {
+       "producedBy": "defectMath.scope",
+       "check": "A",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "kind": "count",
+       "label": "Complaints outside recall coverage (largest gap), 2023 Mazda CX-30",
+       "value": 0,
+       "sources": [],
+       "id": "E-131"
+      },
+      {
+       "producedBy": "defectMath.scope",
+       "check": "A",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "kind": "threshold",
+       "label": "Threshold SCOPE_MIN_COMPLAINTS",
+       "value": 10,
+       "sources": [],
+       "id": "E-132"
+      },
+      {
+       "producedBy": "defectMath.scope",
+       "check": "A",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "kind": "threshold",
+       "label": "Threshold SCOPE_NO_RECALL_MIN",
+       "value": 50,
+       "sources": [],
+       "id": "E-133"
+      },
+      {
+       "producedBy": "defectMath.postRemedy",
+       "check": "B",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "kind": "count",
+       "label": "Recalls for this component, 2023 Mazda CX-30",
+       "value": 0,
+       "sources": [],
+       "id": "E-134"
+      },
+      {
+       "producedBy": "defectMath.postRemedy",
+       "check": "B",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "kind": "threshold",
+       "label": "Threshold REMEDY_LAG_DAYS",
+       "value": 60,
+       "sources": [],
+       "id": "E-135"
+      },
+      {
+       "producedBy": "defectMath.postRemedy",
+       "check": "B",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "kind": "threshold",
+       "label": "Threshold POST_REMEDY_MIN",
+       "value": 10,
+       "sources": [],
+       "id": "E-136"
+      },
+      {
+       "producedBy": "defectMath.postRemedy",
+       "check": "B",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "kind": "threshold",
+       "label": "Threshold RECURRENCE_QUOTES_MIN",
+       "value": 2,
+       "sources": [],
+       "id": "E-137"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "kind": "count",
+       "label": "Complaints with a filing date, 2023 Mazda CX-30",
+       "value": 2,
+       "sources": [],
+       "id": "E-138"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "kind": "count",
+       "label": "Months with at least one complaint, 2023 Mazda CX-30",
+       "value": 2,
+       "sources": [],
+       "id": "E-139"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "kind": "count",
+       "label": "Calendar quarters with at least one complaint, 2023 Mazda CX-30",
+       "value": 2,
+       "sources": [],
+       "id": "E-140"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "kind": "count",
+       "label": "Complaints in the busiest 6-week window, 2023 Mazda CX-30",
+       "value": 1,
+       "sources": [
+        {
+         "type": "odi",
+         "id": "11706042"
+        }
+       ],
+       "id": "E-141"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "kind": "threshold",
+       "label": "Threshold SPIKE_WINDOW_DAYS",
+       "value": 42,
+       "sources": [],
+       "id": "E-142"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "kind": "threshold",
+       "label": "Threshold SPIKE_SHARE",
+       "value": 0.5,
+       "sources": [],
+       "id": "E-143"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "kind": "threshold",
+       "label": "Threshold SPIKE_MAX_ACTIVE_MONTHS",
+       "value": 4,
+       "sources": [],
+       "id": "E-144"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "kind": "threshold",
+       "label": "Threshold SUSTAINED_MIN_ACTIVE_MONTHS",
+       "value": 6,
+       "sources": [],
+       "id": "E-145"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "kind": "threshold",
+       "label": "Threshold SUSTAINED_MIN_QUARTERS",
+       "value": 3,
+       "sources": [],
+       "id": "E-146"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "kind": "threshold",
+       "label": "Threshold SUSTAINED_MIN_COMPLAINTS",
+       "value": 15,
+       "sources": [],
+       "id": "E-147"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "kind": "threshold",
+       "label": "Threshold RECALL_ALIGNED_DAYS",
+       "value": 45,
+       "sources": [],
+       "id": "E-148"
+      },
+      {
+       "producedBy": "defectMath.signalShape",
+       "check": "C",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2023
+       },
+       "kind": "date",
+       "label": "Start of the busiest 6-week window, 2023 Mazda CX-30",
+       "value": "2025-12-19",
+       "sources": [],
+       "id": "E-149"
+      },
+      {
+       "producedBy": "defectMath.scope",
+       "check": "A",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "kind": "count",
+       "label": "Vehicles examined for recall coverage, 2022 Mazda CX-30",
+       "value": 3,
+       "sources": [],
+       "id": "E-150"
+      },
+      {
+       "producedBy": "defectMath.scope",
+       "check": "A",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "kind": "count",
+       "label": "Examined vehicles with a recall for this component, 2022 Mazda CX-30",
+       "value": 0,
+       "sources": [],
+       "id": "E-151"
+      },
+      {
+       "producedBy": "defectMath.scope",
+       "check": "A",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "kind": "count",
+       "label": "Examined vehicles outside recall coverage, 2022 Mazda CX-30",
+       "value": 0,
+       "sources": [],
+       "id": "E-152"
+      },
+      {
+       "producedBy": "defectMath.scope",
+       "check": "A",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "kind": "count",
+       "label": "Complaints outside recall coverage (largest gap), 2022 Mazda CX-30",
+       "value": 0,
+       "sources": [],
+       "id": "E-153"
+      },
+      {
+       "producedBy": "defectMath.scope",
+       "check": "A",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "kind": "threshold",
+       "label": "Threshold SCOPE_MIN_COMPLAINTS",
+       "value": 10,
+       "sources": [],
+       "id": "E-154"
+      },
+      {
+       "producedBy": "defectMath.scope",
+       "check": "A",
+       "vehicle": {
+        "make": "MAZDA",
+        "model": "CX-30",
+        "modelYear": 2022
+       },
+       "kind": "threshold",
+       "label": "Threshold SCOPE_NO_RECALL_MIN",
+       "value": 50,
+       "sources": [],
+       "id": "E-155"
+      }
+     ],
+     "brief": {
+      "claims": [
+       {
+        "id": "R1",
+        "text": "Recall coverage for 2022 CX-30 engine: 3 vehicles examined (E-150; an earlier base-vehicle-only pass examined 1, E-038), 0 with a recall. With no recall on file, the coverage check has nothing to test and is uninformative, not reassuring.",
+        "ledgerRefs": [
+         "E-150",
+         "E-151",
+         "E-152",
+         "E-153",
+         "E-038",
+         "E-039"
+        ],
+        "check": "A"
+       },
+       {
+        "id": "R2",
+        "text": "No engine recall records exist for the 2022, 2021 or 2023 CX-30 (0 each). Remedy-lag and post-remedy recurrence could not be tested. This covers recalls only; other remedies such as service bulletins are not examined.",
+        "ledgerRefs": [
+         "E-044",
+         "E-066",
+         "E-088",
+         "E-112",
+         "E-134"
+        ],
+        "check": "B"
+       },
+       {
+        "id": "R4",
+        "text": "2022 CX-30: 9 dated engine complaints over 8 months and 6 quarters, with 2 in the busiest 6-week window. Months and quarters meet the sustained minimums, but 9 is under the 15-complaint minimum, so it is not flagged. Small-sample result, not evidence of no pattern.",
+        "ledgerRefs": [
+         "E-048",
+         "E-049",
+         "E-050",
+         "E-051",
+         "E-055",
+         "E-056",
+         "E-057"
+        ],
+        "check": "C"
+       },
+       {
+        "id": "R5",
+        "text": "2023 CX-30: 2 dated engine complaints in 2 months and 2 quarters, 1 in the busiest window. Too few to assess a pattern; not flagged. No sales or fleet-size data is in the ledger, so counts across model years are not comparable.",
+        "ledgerRefs": [
+         "E-138",
+         "E-139",
+         "E-140",
+         "E-141",
+         "E-147"
+        ],
+        "check": "C"
+       }
+      ],
+      "droppedClaims": [
+       {
+        "text": "2021 CX-30 meets the sustained thresholds (6 active months, 3 quarters, 15 complaints) while having 0 engine recalls. This warrants engineering review, not a confirmed defect.",
+        "gate": "G4_WORDING",
+        "reason": "banned wording (defect_confirmed)"
+       },
+       {
+        "text": "No crashes, fires, injuries or deaths appear in the 9 engine complaints for the 2022 CX-30. Nothing in the data points to a safety-outcome escalation for that model year.",
+        "gate": "G1_REFS",
+        "reason": "claims check A but cites no entry produced by that check"
+       },
+       {
+        "text": "2021 CX-30 engine complaints meet the sustained pattern: 49 dated complaints over 28 active months and 15 quarters, 9 in the busiest 6-week window starting 2022-07-21. This is a count pattern only; it does not identify one failure mode or cause. It warrants engineering review.",
+        "gate": "G4_WORDING",
+        "reason": "banned wording (causal)"
+       }
+      ],
+      "revised": true
+     },
+     "skeptic": {
+      "objections": [
+       {
+        "id": "O1",
+        "severity": "medium",
+        "kind": "scope_ambiguity",
+        "text": "C1 says 3 vehicles examined, but the ledger also has E-038 showing 1 (round 1, base vehicle only). The scope of 'vehicles examined' is inconsistent, and with 0 recalls anywhere, 'no coverage gap' is vacuous rather than reassuring.",
+        "targets": [
+         "C1",
+         "A:MAZDA_CX_30_2022"
+        ],
+        "resolved": true
+       },
+       {
+        "id": "O2",
+        "severity": "low",
+        "kind": "missing_denominator",
+        "text": "No sales or fleet-size denominator for any model year. Raw complaint counts (49, 9, 2) can't be compared across years or read as rates; the 2023 count may reflect fewer vehicles and less time in service.",
+        "targets": [
+         "C3",
+         "C5",
+         "C6"
+        ],
+        "resolved": false
+       },
+       {
+        "id": "O4",
+        "severity": "medium",
+        "kind": "symptom_vs_cause",
+        "text": "Cited 2022 complaints mix oil consumption, a warning-light/gear-hold event, and a corroded wiring harness. 'Engine' groups different failure modes. Sustained counts don't show one defect, and the brief states no cause.",
+        "targets": [
+         "C3",
+         "C5"
+        ],
+        "resolved": false
+       },
+       {
+        "id": "O5",
+        "severity": "medium",
+        "kind": "small_sample",
+        "text": "C5 reports 9 complaints, just under the 15 minimum. The 'not flagged' label hides that it spans 8 months and 6 quarters, which meets the sustained criteria. The negative result is a count-threshold artifact, not evidence of no pattern.",
+        "targets": [
+         "C5",
+         "C:MAZDA_CX_30_2022"
+        ],
+        "resolved": true
+       },
+       {
+        "id": "O6",
+        "severity": "low",
+        "kind": "unsupported_claim",
+        "text": "C2 cites ledger entries for 2022, 2021 and 2023 recalls but is based on component-group matching. Owner quotes say the dealer calls oil consumption a 'known issue but no recall', so absence of a recall isn't proof of no remedy, such as a TSB. Remedy-lag testing was impossible.",
+        "targets": [
+         "C2",
+         "B:MAZDA_CX_30_2022"
+        ],
+        "resolved": true
+       }
+      ],
+      "reviewed": true
+     },
+     "verdict": {
+      "level": "INSUFFICIENT_EVIDENCE",
+      "ceiling": "INSUFFICIENT_EVIDENCE",
+      "reasons": [
+       "No check flagged"
+      ],
+      "downgradedBy": []
+     },
+     "buyerSummary": "Public complaint data about the engine on the 2022 Mazda CX-30 isn't enough to draw a conclusion.",
+     "caps": {
+      "ROUNDS": {
+       "used": 2,
+       "limit": 2
+      },
+      "BRANCHES": {
+       "used": 2,
+       "limit": 3
+      },
+      "REVISIONS": {
+       "used": 1,
+       "limit": 1
+      },
+      "LLM_CALLS": {
+       "used": 10,
+       "limit": 12
+      },
+      "RUN_TOKENS": {
+       "used": 57524,
+       "limit": 80000
+      },
+      "NARRATIVES": {
+       "used": 29,
+       "limit": 40
+      }
+     },
+     "costEstimateUsd": 0.1464,
+     "disclaimers": [
+      "Source: NHTSA (National Highway Traffic Safety Administration), via api.nhtsa.gov. Data snapshot: 2026-11-28.",
+      "Complaints are unverified consumer reports submitted to NHTSA. They have not been confirmed as defects.",
+      "Autellio is an independent demo. It is not affiliated with or endorsed by NHTSA, the U.S. Department of Transportation, or any vehicle manufacturer.",
+      "Counts are not rates: no sales or fleet denominator is available.",
+      "Remedy-available date is estimated as recall report date + 60 days; actual availability varies.",
+      "For research and triage only. Not legal, safety, or purchasing advice. Check open recalls for a specific vehicle at nhtsa.gov/recalls."
+     ]
+    }
+   }
+  }
+ ],
+ "caseFile": {
+  "schemaVersion": 1,
+  "caseId": "mazda-cx30-2022-control-20261128162554",
+  "vehicle": {
+   "make": "MAZDA",
+   "model": "CX-30",
+   "modelYear": 2022
+  },
+  "focusComponent": "ENGINE",
+  "mode": "live",
+  "dataSnapshotDate": "2026-11-28",
+  "vehiclesExamined": [
+   {
+    "make": "MAZDA",
+    "model": "CX-30",
+    "modelYear": 2022
+   },
+   {
+    "make": "MAZDA",
+    "model": "CX-30",
+    "modelYear": 2021
+   },
+   {
+    "make": "MAZDA",
+    "model": "CX-30",
+    "modelYear": 2023
+   }
+  ],
+  "checks": [
+   {
+    "id": "A:MAZDA_CX_30_2022",
+    "check": "A",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "group": "ENGINE",
+    "flagged": false,
+    "label": "No recall for this component in examined vehicles",
+    "numbers": {
+     "vehiclesExamined": 3,
+     "vehiclesCovered": 0,
+     "vehiclesWithGap": 0,
+     "largestGapComplaints": 0
+    },
+    "thresholds": {
+     "SCOPE_MIN_COMPLAINTS": 10,
+     "SCOPE_NO_RECALL_MIN": 50
+    },
+    "ledgerRefs": [
+     "E-150",
+     "E-151",
+     "E-152",
+     "E-153",
+     "E-154",
+     "E-155"
+    ],
+    "detail": {
+     "rows": [
+      {
+       "vehicle": "2022 Mazda CX-30",
+       "modelYear": 2022,
+       "model": "CX-30",
+       "covered": false,
+       "complaints": 9,
+       "campaigns": []
+      },
+      {
+       "vehicle": "2021 Mazda CX-30",
+       "modelYear": 2021,
+       "model": "CX-30",
+       "covered": false,
+       "complaints": 49,
+       "campaigns": []
+      },
+      {
+       "vehicle": "2023 Mazda CX-30",
+       "modelYear": 2023,
+       "model": "CX-30",
+       "covered": false,
+       "complaints": 2,
+       "campaigns": []
+      }
+     ],
+     "rule": "NONE"
+    }
+   },
+   {
+    "id": "B:MAZDA_CX_30_2022",
+    "check": "B",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "group": "ENGINE",
+    "flagged": false,
+    "label": "No recall for this component",
+    "numbers": {
+     "recallsInGroup": 0
+    },
+    "thresholds": {
+     "REMEDY_LAG_DAYS": 60,
+     "POST_REMEDY_MIN": 10,
+     "RECURRENCE_QUOTES_MIN": 2
+    },
+    "ledgerRefs": [
+     "E-044",
+     "E-045",
+     "E-046",
+     "E-047"
+    ],
+    "detail": {
+     "rows": [],
+     "topCampaign": null,
+     "b2Status": "counted"
+    }
+   },
+   {
+    "id": "C:MAZDA_CX_30_2022",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "group": "ENGINE",
+    "flagged": false,
+    "label": "Sustained, below the minimum count",
+    "numbers": {
+     "complaintsWithDate": 9,
+     "activeMonths": 8,
+     "activeQuarters": 6,
+     "busiestWindowComplaints": 2
+    },
+    "thresholds": {
+     "SPIKE_WINDOW_DAYS": 42,
+     "SPIKE_SHARE": 0.5,
+     "SPIKE_MAX_ACTIVE_MONTHS": 4,
+     "SUSTAINED_MIN_ACTIVE_MONTHS": 6,
+     "SUSTAINED_MIN_QUARTERS": 3,
+     "SUSTAINED_MIN_COMPLAINTS": 15,
+     "RECALL_ALIGNED_DAYS": 45
+    },
+    "ledgerRefs": [
+     "E-048",
+     "E-049",
+     "E-050",
+     "E-051",
+     "E-052",
+     "E-053",
+     "E-054",
+     "E-055",
+     "E-056",
+     "E-057",
+     "E-058",
+     "E-059"
+    ],
+    "detail": {
+     "shape": "SUSTAINED",
+     "buckets": [
+      {
+       "month": "2022-07",
+       "count": 1
+      },
+      {
+       "month": "2022-08",
+       "count": 1
+      },
+      {
+       "month": "2023-02",
+       "count": 1
+      },
+      {
+       "month": "2023-04",
+       "count": 2
+      },
+      {
+       "month": "2023-06",
+       "count": 1
+      },
+      {
+       "month": "2024-02",
+       "count": 1
+      },
+      {
+       "month": "2024-04",
+       "count": 1
+      },
+      {
+       "month": "2025-07",
+       "count": 1
+      }
+     ],
+     "busiestWindowStart": "2022-07-19",
+     "alignedCampaign": null,
+     "firstFiled": "2022-07-19",
+     "lastFiled": "2025-07-06"
+    }
+   },
+   {
+    "id": "B:MAZDA_CX_30_2021",
+    "check": "B",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "group": "ENGINE",
+    "flagged": false,
+    "label": "No recall for this component",
+    "numbers": {
+     "recallsInGroup": 0
+    },
+    "thresholds": {
+     "REMEDY_LAG_DAYS": 60,
+     "POST_REMEDY_MIN": 10,
+     "RECURRENCE_QUOTES_MIN": 2
+    },
+    "ledgerRefs": [
+     "E-112",
+     "E-113",
+     "E-114",
+     "E-115"
+    ],
+    "detail": {
+     "rows": [],
+     "topCampaign": null,
+     "b2Status": "counted"
+    }
+   },
+   {
+    "id": "C:MAZDA_CX_30_2021",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "group": "ENGINE",
+    "flagged": true,
+    "label": "Sustained",
+    "numbers": {
+     "complaintsWithDate": 49,
+     "activeMonths": 28,
+     "activeQuarters": 15,
+     "busiestWindowComplaints": 9
+    },
+    "thresholds": {
+     "SPIKE_WINDOW_DAYS": 42,
+     "SPIKE_SHARE": 0.5,
+     "SPIKE_MAX_ACTIVE_MONTHS": 4,
+     "SUSTAINED_MIN_ACTIVE_MONTHS": 6,
+     "SUSTAINED_MIN_QUARTERS": 3,
+     "SUSTAINED_MIN_COMPLAINTS": 15,
+     "RECALL_ALIGNED_DAYS": 45
+    },
+    "ledgerRefs": [
+     "E-116",
+     "E-117",
+     "E-118",
+     "E-119",
+     "E-120",
+     "E-121",
+     "E-122",
+     "E-123",
+     "E-124",
+     "E-125",
+     "E-126",
+     "E-127"
+    ],
+    "detail": {
+     "shape": "SUSTAINED",
+     "buckets": [
+      {
+       "month": "2021-10",
+       "count": 1
+      },
+      {
+       "month": "2021-12",
+       "count": 1
+      },
+      {
+       "month": "2022-01",
+       "count": 1
+      },
+      {
+       "month": "2022-02",
+       "count": 1
+      },
+      {
+       "month": "2022-03",
+       "count": 1
+      },
+      {
+       "month": "2022-04",
+       "count": 1
+      },
+      {
+       "month": "2022-05",
+       "count": 2
+      },
+      {
+       "month": "2022-06",
+       "count": 4
+      },
+      {
+       "month": "2022-07",
+       "count": 4
+      },
+      {
+       "month": "2022-08",
+       "count": 6
+      },
+      {
+       "month": "2022-09",
+       "count": 3
+      },
+      {
+       "month": "2022-10",
+       "count": 2
+      },
+      {
+       "month": "2023-01",
+       "count": 2
+      },
+      {
+       "month": "2023-07",
+       "count": 1
+      },
+      {
+       "month": "2023-08",
+       "count": 3
+      },
+      {
+       "month": "2023-09",
+       "count": 2
+      },
+      {
+       "month": "2023-11",
+       "count": 1
+      },
+      {
+       "month": "2024-01",
+       "count": 2
+      },
+      {
+       "month": "2024-03",
+       "count": 2
+      },
+      {
+       "month": "2024-05",
+       "count": 1
+      },
+      {
+       "month": "2024-06",
+       "count": 1
+      },
+      {
+       "month": "2024-07",
+       "count": 1
+      },
+      {
+       "month": "2024-08",
+       "count": 1
+      },
+      {
+       "month": "2024-09",
+       "count": 1
+      },
+      {
+       "month": "2024-12",
+       "count": 1
+      },
+      {
+       "month": "2025-02",
+       "count": 1
+      },
+      {
+       "month": "2026-04",
+       "count": 1
+      },
+      {
+       "month": "2026-07",
+       "count": 1
+      }
+     ],
+     "busiestWindowStart": "2022-07-21",
+     "alignedCampaign": null,
+     "firstFiled": "2021-10-28",
+     "lastFiled": "2026-07-05"
+    }
+   },
+   {
+    "id": "B:MAZDA_CX_30_2023",
+    "check": "B",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "group": "ENGINE",
+    "flagged": false,
+    "label": "No recall for this component",
+    "numbers": {
+     "recallsInGroup": 0
+    },
+    "thresholds": {
+     "REMEDY_LAG_DAYS": 60,
+     "POST_REMEDY_MIN": 10,
+     "RECURRENCE_QUOTES_MIN": 2
+    },
+    "ledgerRefs": [
+     "E-134",
+     "E-135",
+     "E-136",
+     "E-137"
+    ],
+    "detail": {
+     "rows": [],
+     "topCampaign": null,
+     "b2Status": "counted"
+    }
+   },
+   {
+    "id": "C:MAZDA_CX_30_2023",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "group": "ENGINE",
+    "flagged": false,
+    "label": "Spike",
+    "numbers": {
+     "complaintsWithDate": 2,
+     "activeMonths": 2,
+     "activeQuarters": 2,
+     "busiestWindowComplaints": 1
+    },
+    "thresholds": {
+     "SPIKE_WINDOW_DAYS": 42,
+     "SPIKE_SHARE": 0.5,
+     "SPIKE_MAX_ACTIVE_MONTHS": 4,
+     "SUSTAINED_MIN_ACTIVE_MONTHS": 6,
+     "SUSTAINED_MIN_QUARTERS": 3,
+     "SUSTAINED_MIN_COMPLAINTS": 15,
+     "RECALL_ALIGNED_DAYS": 45
+    },
+    "ledgerRefs": [
+     "E-138",
+     "E-139",
+     "E-140",
+     "E-141",
+     "E-142",
+     "E-143",
+     "E-144",
+     "E-145",
+     "E-146",
+     "E-147",
+     "E-148",
+     "E-149"
+    ],
+    "detail": {
+     "shape": "SPIKE",
+     "buckets": [
+      {
+       "month": "2025-12",
+       "count": 1
+      },
+      {
+       "month": "2026-05",
+       "count": 1
+      }
+     ],
+     "busiestWindowStart": "2025-12-19",
+     "alignedCampaign": null,
+     "firstFiled": "2025-12-19",
+     "lastFiled": "2026-05-14"
+    }
+   }
+  ],
+  "ledger": [
+   {
+    "kind": "count",
+    "label": "Engine complaints, 2022 Mazda CX-30",
+    "value": 9,
+    "sources": [
+     {
+      "type": "odi",
+      "id": "11474653"
+     },
+     {
+      "type": "odi",
+      "id": "11479293"
+     },
+     {
+      "type": "odi",
+      "id": "11505472"
+     },
+     {
+      "type": "odi",
+      "id": "11517788"
+     },
+     {
+      "type": "odi",
+      "id": "11518430"
+     },
+     {
+      "type": "odi",
+      "id": "11526712"
+     },
+     {
+      "type": "odi",
+      "id": "11573722"
+     },
+     {
+      "type": "odi",
+      "id": "11581293"
+     },
+     {
+      "type": "odi",
+      "id": "11671440"
+     }
+    ],
+    "producedBy": "defectMath.incidents",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "group": "ENGINE",
+    "id": "E-001"
+   },
+   {
+    "kind": "count",
+    "label": "Engine recalls, 2022 Mazda CX-30",
+    "value": 0,
+    "sources": [],
+    "producedBy": "defectMath.incidents",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "group": "ENGINE",
+    "id": "E-002"
+   },
+   {
+    "kind": "count",
+    "label": "Steering complaints, 2022 Mazda CX-30",
+    "value": 6,
+    "sources": [
+     {
+      "type": "odi",
+      "id": "11478222"
+     },
+     {
+      "type": "odi",
+      "id": "11612450"
+     },
+     {
+      "type": "odi",
+      "id": "11625113"
+     },
+     {
+      "type": "odi",
+      "id": "11724338"
+     },
+     {
+      "type": "odi",
+      "id": "11727246"
+     },
+     {
+      "type": "odi",
+      "id": "11730646"
+     }
+    ],
+    "producedBy": "defectMath.incidents",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "group": "STEERING",
+    "id": "E-003"
+   },
+   {
+    "kind": "count",
+    "label": "Steering recalls, 2022 Mazda CX-30",
+    "value": 0,
+    "sources": [],
+    "producedBy": "defectMath.incidents",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "group": "STEERING",
+    "id": "E-004"
+   },
+   {
+    "kind": "count",
+    "label": "Electrical system complaints, 2022 Mazda CX-30",
+    "value": 6,
+    "sources": [
+     {
+      "type": "odi",
+      "id": "11526712"
+     },
+     {
+      "type": "odi",
+      "id": "11585504"
+     },
+     {
+      "type": "odi",
+      "id": "11659966"
+     },
+     {
+      "type": "odi",
+      "id": "11724338"
+     },
+     {
+      "type": "odi",
+      "id": "11727246"
+     },
+     {
+      "type": "odi",
+      "id": "11730646"
+     }
+    ],
+    "producedBy": "defectMath.incidents",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "group": "ELECTRICAL",
+    "id": "E-005"
+   },
+   {
+    "kind": "count",
+    "label": "Electrical system recalls, 2022 Mazda CX-30",
+    "value": 0,
+    "sources": [],
+    "producedBy": "defectMath.incidents",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "group": "ELECTRICAL",
+    "id": "E-006"
+   },
+   {
+    "kind": "count",
+    "label": "Driver assistance complaints, 2022 Mazda CX-30",
+    "value": 6,
+    "sources": [
+     {
+      "type": "odi",
+      "id": "11510165"
+     },
+     {
+      "type": "odi",
+      "id": "11520927"
+     },
+     {
+      "type": "odi",
+      "id": "11526712"
+     },
+     {
+      "type": "odi",
+      "id": "11656532"
+     },
+     {
+      "type": "odi",
+      "id": "11659966"
+     },
+     {
+      "type": "odi",
+      "id": "11727246"
+     }
+    ],
+    "producedBy": "defectMath.incidents",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "group": "DRIVER_ASSIST",
+    "id": "E-007"
+   },
+   {
+    "kind": "count",
+    "label": "Driver assistance recalls, 2022 Mazda CX-30",
+    "value": 0,
+    "sources": [],
+    "producedBy": "defectMath.incidents",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "group": "DRIVER_ASSIST",
+    "id": "E-008"
+   },
+   {
+    "kind": "count",
+    "label": "Other or unknown complaints, 2022 Mazda CX-30",
+    "value": 6,
+    "sources": [
+     {
+      "type": "odi",
+      "id": "11478222"
+     },
+     {
+      "type": "odi",
+      "id": "11485714"
+     },
+     {
+      "type": "odi",
+      "id": "11505472"
+     },
+     {
+      "type": "odi",
+      "id": "11613506"
+     },
+     {
+      "type": "odi",
+      "id": "11616239"
+     },
+     {
+      "type": "odi",
+      "id": "11636130"
+     }
+    ],
+    "producedBy": "defectMath.incidents",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "group": "OTHER",
+    "id": "E-009"
+   },
+   {
+    "kind": "count",
+    "label": "Other or unknown recalls, 2022 Mazda CX-30",
+    "value": 0,
+    "sources": [],
+    "producedBy": "defectMath.incidents",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "group": "OTHER",
+    "id": "E-010"
+   },
+   {
+    "kind": "count",
+    "label": "Brakes complaints, 2022 Mazda CX-30",
+    "value": 3,
+    "sources": [
+     {
+      "type": "odi",
+      "id": "11478222"
+     },
+     {
+      "type": "odi",
+      "id": "11656532"
+     },
+     {
+      "type": "odi",
+      "id": "11659966"
+     }
+    ],
+    "producedBy": "defectMath.incidents",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "group": "BRAKES",
+    "id": "E-011"
+   },
+   {
+    "kind": "count",
+    "label": "Brakes recalls, 2022 Mazda CX-30",
+    "value": 1,
+    "sources": [
+     {
+      "type": "campaign",
+      "id": "23V275000"
+     }
+    ],
+    "producedBy": "defectMath.incidents",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "group": "BRAKES",
+    "id": "E-012"
+   },
+   {
+    "kind": "count",
+    "label": "Airbags complaints, 2022 Mazda CX-30",
+    "value": 3,
+    "sources": [
+     {
+      "type": "odi",
+      "id": "11503902"
+     },
+     {
+      "type": "odi",
+      "id": "11725284"
+     },
+     {
+      "type": "odi",
+      "id": "11730646"
+     }
+    ],
+    "producedBy": "defectMath.incidents",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "group": "AIRBAGS",
+    "id": "E-013"
+   },
+   {
+    "kind": "count",
+    "label": "Airbags recalls, 2022 Mazda CX-30",
+    "value": 0,
+    "sources": [],
+    "producedBy": "defectMath.incidents",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "group": "AIRBAGS",
+    "id": "E-014"
+   },
+   {
+    "kind": "count",
+    "label": "Structure complaints, 2022 Mazda CX-30",
+    "value": 3,
+    "sources": [
+     {
+      "type": "odi",
+      "id": "11612450"
+     },
+     {
+      "type": "odi",
+      "id": "11727183"
+     },
+     {
+      "type": "odi",
+      "id": "11758092"
+     }
+    ],
+    "producedBy": "defectMath.incidents",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "group": "STRUCTURE",
+    "id": "E-015"
+   },
+   {
+    "kind": "count",
+    "label": "Structure recalls, 2022 Mazda CX-30",
+    "value": 0,
+    "sources": [],
+    "producedBy": "defectMath.incidents",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "group": "STRUCTURE",
+    "id": "E-016"
+   },
+   {
+    "kind": "count",
+    "label": "Wheels and tires complaints, 2022 Mazda CX-30",
+    "value": 3,
+    "sources": [
+     {
+      "type": "odi",
+      "id": "11526142"
+     },
+     {
+      "type": "odi",
+      "id": "11686928"
+     },
+     {
+      "type": "odi",
+      "id": "11751249"
+     }
+    ],
+    "producedBy": "defectMath.incidents",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "group": "WHEELS_TIRES",
+    "id": "E-017"
+   },
+   {
+    "kind": "count",
+    "label": "Wheels and tires recalls, 2022 Mazda CX-30",
+    "value": 0,
+    "sources": [],
+    "producedBy": "defectMath.incidents",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "group": "WHEELS_TIRES",
+    "id": "E-018"
+   },
+   {
+    "kind": "count",
+    "label": "Seat belts complaints, 2022 Mazda CX-30",
+    "value": 2,
+    "sources": [
+     {
+      "type": "odi",
+      "id": "11503902"
+     },
+     {
+      "type": "odi",
+      "id": "11518430"
+     }
+    ],
+    "producedBy": "defectMath.incidents",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "group": "SEAT_BELTS",
+    "id": "E-019"
+   },
+   {
+    "kind": "count",
+    "label": "Seat belts recalls, 2022 Mazda CX-30",
+    "value": 0,
+    "sources": [],
+    "producedBy": "defectMath.incidents",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "group": "SEAT_BELTS",
+    "id": "E-020"
+   },
+   {
+    "kind": "count",
+    "label": "Visibility and wipers complaints, 2022 Mazda CX-30",
+    "value": 2,
+    "sources": [
+     {
+      "type": "odi",
+      "id": "11484169"
+     },
+     {
+      "type": "odi",
+      "id": "11485714"
+     }
+    ],
+    "producedBy": "defectMath.incidents",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "group": "VISIBILITY",
+    "id": "E-021"
+   },
+   {
+    "kind": "count",
+    "label": "Visibility and wipers recalls, 2022 Mazda CX-30",
+    "value": 0,
+    "sources": [],
+    "producedBy": "defectMath.incidents",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "group": "VISIBILITY",
+    "id": "E-022"
+   },
+   {
+    "kind": "count",
+    "label": "Powertrain complaints, 2022 Mazda CX-30",
+    "value": 1,
+    "sources": [
+     {
+      "type": "odi",
+      "id": "11505472"
+     }
+    ],
+    "producedBy": "defectMath.incidents",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "group": "POWERTRAIN",
+    "id": "E-023"
+   },
+   {
+    "kind": "count",
+    "label": "Powertrain recalls, 2022 Mazda CX-30",
+    "value": 0,
+    "sources": [],
+    "producedBy": "defectMath.incidents",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "group": "POWERTRAIN",
+    "id": "E-024"
+   },
+   {
+    "kind": "count",
+    "label": "Latches and locks complaints, 2022 Mazda CX-30",
+    "value": 1,
+    "sources": [
+     {
+      "type": "odi",
+      "id": "11758092"
+     }
+    ],
+    "producedBy": "defectMath.incidents",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "group": "LATCHES_LOCKS",
+    "id": "E-025"
+   },
+   {
+    "kind": "count",
+    "label": "Latches and locks recalls, 2022 Mazda CX-30",
+    "value": 0,
+    "sources": [],
+    "producedBy": "defectMath.incidents",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "group": "LATCHES_LOCKS",
+    "id": "E-026"
+   },
+   {
+    "kind": "count",
+    "label": "Lighting complaints, 2022 Mazda CX-30",
+    "value": 1,
+    "sources": [
+     {
+      "type": "odi",
+      "id": "11640646"
+     }
+    ],
+    "producedBy": "defectMath.incidents",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "group": "LIGHTING",
+    "id": "E-027"
+   },
+   {
+    "kind": "count",
+    "label": "Lighting recalls, 2022 Mazda CX-30",
+    "value": 0,
+    "sources": [],
+    "producedBy": "defectMath.incidents",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "group": "LIGHTING",
+    "id": "E-028"
+   },
+   {
+    "kind": "count",
+    "label": "Speed control complaints, 2022 Mazda CX-30",
+    "value": 1,
+    "sources": [
+     {
+      "type": "odi",
+      "id": "11625113"
+     }
+    ],
+    "producedBy": "defectMath.incidents",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "group": "SPEED_CONTROL",
+    "id": "E-029"
+   },
+   {
+    "kind": "count",
+    "label": "Speed control recalls, 2022 Mazda CX-30",
+    "value": 0,
+    "sources": [],
+    "producedBy": "defectMath.incidents",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "group": "SPEED_CONTROL",
+    "id": "E-030"
+   },
+   {
+    "kind": "count",
+    "label": "Engine complaints mentioning a crash, 2022 Mazda CX-30",
+    "value": 0,
+    "sources": [],
+    "producedBy": "defectMath.incidents",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "id": "E-031"
+   },
+   {
+    "kind": "count",
+    "label": "Engine complaints mentioning a fire, 2022 Mazda CX-30",
+    "value": 0,
+    "sources": [],
+    "producedBy": "defectMath.incidents",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "id": "E-032"
+   },
+   {
+    "kind": "count",
+    "label": "Injuries reported in engine complaints, 2022 Mazda CX-30",
+    "value": 0,
+    "sources": [],
+    "producedBy": "defectMath.incidents",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "id": "E-033"
+   },
+   {
+    "kind": "count",
+    "label": "Deaths reported in engine complaints, 2022 Mazda CX-30",
+    "value": 0,
+    "sources": [],
+    "producedBy": "defectMath.incidents",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "id": "E-034"
+   },
+   {
+    "kind": "quote",
+    "label": "Owner's words (verified quote), ODI 11581293",
+    "value": "I have taken it into the dealership and a third party oil service as well. The dealership has no idea why it keeps running through the oil.",
+    "sources": [
+     {
+      "type": "odi",
+      "id": "11581293"
+     }
+    ],
+    "producedBy": "reader+gate.G3",
+    "check": "B",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "id": "E-035"
+   },
+   {
+    "kind": "quote",
+    "label": "Owner's words (verified quote), ODI 11526712",
+    "value": "At 19,742 miles the cars battery died. They replaced it an have no reason why it died.",
+    "sources": [
+     {
+      "type": "odi",
+      "id": "11526712"
+     }
+    ],
+    "producedBy": "reader+gate.G3",
+    "check": "B",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "id": "E-036"
+   },
+   {
+    "kind": "quote",
+    "label": "Owner's words (verified quote), ODI 11505472",
+    "value": "Dealership thought they fixed the problem, exact same thing happened on 12/28/22 (same dashboard warnings, stuck in high gear)",
+    "sources": [
+     {
+      "type": "odi",
+      "id": "11505472"
+     }
+    ],
+    "producedBy": "reader+gate.G3",
+    "check": "B",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "id": "E-037"
+   },
+   {
+    "producedBy": "defectMath.scope",
+    "check": "A",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "kind": "count",
+    "label": "Vehicles examined for recall coverage, 2022 Mazda CX-30 (round 1, base vehicle only)",
+    "value": 1,
+    "sources": [],
+    "id": "E-038"
+   },
+   {
+    "producedBy": "defectMath.scope",
+    "check": "A",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "kind": "count",
+    "label": "Examined vehicles with a recall for this component, 2022 Mazda CX-30 (round 1, base vehicle only)",
+    "value": 0,
+    "sources": [],
+    "id": "E-039"
+   },
+   {
+    "producedBy": "defectMath.scope",
+    "check": "A",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "kind": "count",
+    "label": "Examined vehicles outside recall coverage, 2022 Mazda CX-30 (round 1, base vehicle only)",
+    "value": 0,
+    "sources": [],
+    "id": "E-040"
+   },
+   {
+    "producedBy": "defectMath.scope",
+    "check": "A",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "kind": "count",
+    "label": "Complaints outside recall coverage (largest gap), 2022 Mazda CX-30 (round 1, base vehicle only)",
+    "value": 0,
+    "sources": [],
+    "id": "E-041"
+   },
+   {
+    "producedBy": "defectMath.scope",
+    "check": "A",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "kind": "threshold",
+    "label": "Threshold SCOPE_MIN_COMPLAINTS",
+    "value": 10,
+    "sources": [],
+    "id": "E-042"
+   },
+   {
+    "producedBy": "defectMath.scope",
+    "check": "A",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "kind": "threshold",
+    "label": "Threshold SCOPE_NO_RECALL_MIN",
+    "value": 50,
+    "sources": [],
+    "id": "E-043"
+   },
+   {
+    "producedBy": "defectMath.postRemedy",
+    "check": "B",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "kind": "count",
+    "label": "Recalls for this component, 2022 Mazda CX-30 (round 1, base vehicle only)",
+    "value": 0,
+    "sources": [],
+    "id": "E-044"
+   },
+   {
+    "producedBy": "defectMath.postRemedy",
+    "check": "B",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "kind": "threshold",
+    "label": "Threshold REMEDY_LAG_DAYS",
+    "value": 60,
+    "sources": [],
+    "id": "E-045"
+   },
+   {
+    "producedBy": "defectMath.postRemedy",
+    "check": "B",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "kind": "threshold",
+    "label": "Threshold POST_REMEDY_MIN",
+    "value": 10,
+    "sources": [],
+    "id": "E-046"
+   },
+   {
+    "producedBy": "defectMath.postRemedy",
+    "check": "B",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "kind": "threshold",
+    "label": "Threshold RECURRENCE_QUOTES_MIN",
+    "value": 2,
+    "sources": [],
+    "id": "E-047"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "kind": "count",
+    "label": "Complaints with a filing date, 2022 Mazda CX-30 (round 1, base vehicle only)",
+    "value": 9,
+    "sources": [],
+    "id": "E-048"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "kind": "count",
+    "label": "Months with at least one complaint, 2022 Mazda CX-30 (round 1, base vehicle only)",
+    "value": 8,
+    "sources": [],
+    "id": "E-049"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "kind": "count",
+    "label": "Calendar quarters with at least one complaint, 2022 Mazda CX-30 (round 1, base vehicle only)",
+    "value": 6,
+    "sources": [],
+    "id": "E-050"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "kind": "count",
+    "label": "Complaints in the busiest 6-week window, 2022 Mazda CX-30 (round 1, base vehicle only)",
+    "value": 2,
+    "sources": [
+     {
+      "type": "odi",
+      "id": "11474653"
+     },
+     {
+      "type": "odi",
+      "id": "11479293"
+     }
+    ],
+    "id": "E-051"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "kind": "threshold",
+    "label": "Threshold SPIKE_WINDOW_DAYS",
+    "value": 42,
+    "sources": [],
+    "id": "E-052"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "kind": "threshold",
+    "label": "Threshold SPIKE_SHARE",
+    "value": 0.5,
+    "sources": [],
+    "id": "E-053"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "kind": "threshold",
+    "label": "Threshold SPIKE_MAX_ACTIVE_MONTHS",
+    "value": 4,
+    "sources": [],
+    "id": "E-054"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "kind": "threshold",
+    "label": "Threshold SUSTAINED_MIN_ACTIVE_MONTHS",
+    "value": 6,
+    "sources": [],
+    "id": "E-055"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "kind": "threshold",
+    "label": "Threshold SUSTAINED_MIN_QUARTERS",
+    "value": 3,
+    "sources": [],
+    "id": "E-056"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "kind": "threshold",
+    "label": "Threshold SUSTAINED_MIN_COMPLAINTS",
+    "value": 15,
+    "sources": [],
+    "id": "E-057"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "kind": "threshold",
+    "label": "Threshold RECALL_ALIGNED_DAYS",
+    "value": 45,
+    "sources": [],
+    "id": "E-058"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "kind": "date",
+    "label": "Start of the busiest 6-week window, 2022 Mazda CX-30 (round 1, base vehicle only)",
+    "value": "2022-07-19",
+    "sources": [],
+    "id": "E-059"
+   },
+   {
+    "producedBy": "defectMath.scope",
+    "check": "A",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "kind": "count",
+    "label": "Vehicles examined for recall coverage, 2021 Mazda CX-30",
+    "value": 2,
+    "sources": [],
+    "id": "E-060"
+   },
+   {
+    "producedBy": "defectMath.scope",
+    "check": "A",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "kind": "count",
+    "label": "Examined vehicles with a recall for this component, 2021 Mazda CX-30",
+    "value": 0,
+    "sources": [],
+    "id": "E-061"
+   },
+   {
+    "producedBy": "defectMath.scope",
+    "check": "A",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "kind": "count",
+    "label": "Examined vehicles outside recall coverage, 2021 Mazda CX-30",
+    "value": 0,
+    "sources": [],
+    "id": "E-062"
+   },
+   {
+    "producedBy": "defectMath.scope",
+    "check": "A",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "kind": "count",
+    "label": "Complaints outside recall coverage (largest gap), 2021 Mazda CX-30",
+    "value": 0,
+    "sources": [],
+    "id": "E-063"
+   },
+   {
+    "producedBy": "defectMath.scope",
+    "check": "A",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "kind": "threshold",
+    "label": "Threshold SCOPE_MIN_COMPLAINTS",
+    "value": 10,
+    "sources": [],
+    "id": "E-064"
+   },
+   {
+    "producedBy": "defectMath.scope",
+    "check": "A",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "kind": "threshold",
+    "label": "Threshold SCOPE_NO_RECALL_MIN",
+    "value": 50,
+    "sources": [],
+    "id": "E-065"
+   },
+   {
+    "producedBy": "defectMath.postRemedy",
+    "check": "B",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "kind": "count",
+    "label": "Recalls for this component, 2021 Mazda CX-30",
+    "value": 0,
+    "sources": [],
+    "id": "E-066"
+   },
+   {
+    "producedBy": "defectMath.postRemedy",
+    "check": "B",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "kind": "threshold",
+    "label": "Threshold REMEDY_LAG_DAYS",
+    "value": 60,
+    "sources": [],
+    "id": "E-067"
+   },
+   {
+    "producedBy": "defectMath.postRemedy",
+    "check": "B",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "kind": "threshold",
+    "label": "Threshold POST_REMEDY_MIN",
+    "value": 10,
+    "sources": [],
+    "id": "E-068"
+   },
+   {
+    "producedBy": "defectMath.postRemedy",
+    "check": "B",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "kind": "threshold",
+    "label": "Threshold RECURRENCE_QUOTES_MIN",
+    "value": 2,
+    "sources": [],
+    "id": "E-069"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "kind": "count",
+    "label": "Complaints with a filing date, 2021 Mazda CX-30",
+    "value": 49,
+    "sources": [],
+    "id": "E-070"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "kind": "count",
+    "label": "Months with at least one complaint, 2021 Mazda CX-30",
+    "value": 28,
+    "sources": [],
+    "id": "E-071"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "kind": "count",
+    "label": "Calendar quarters with at least one complaint, 2021 Mazda CX-30",
+    "value": 15,
+    "sources": [],
+    "id": "E-072"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "kind": "count",
+    "label": "Complaints in the busiest 6-week window, 2021 Mazda CX-30",
+    "value": 9,
+    "sources": [
+     {
+      "type": "odi",
+      "id": "11475161"
+     },
+     {
+      "type": "odi",
+      "id": "11475856"
+     },
+     {
+      "type": "odi",
+      "id": "11476654"
+     },
+     {
+      "type": "odi",
+      "id": "11477445"
+     },
+     {
+      "type": "odi",
+      "id": "11477820"
+     },
+     {
+      "type": "odi",
+      "id": "11478038"
+     },
+     {
+      "type": "odi",
+      "id": "11479972"
+     },
+     {
+      "type": "odi",
+      "id": "11480499"
+     },
+     {
+      "type": "odi",
+      "id": "11480703"
+     }
+    ],
+    "id": "E-073"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "kind": "threshold",
+    "label": "Threshold SPIKE_WINDOW_DAYS",
+    "value": 42,
+    "sources": [],
+    "id": "E-074"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "kind": "threshold",
+    "label": "Threshold SPIKE_SHARE",
+    "value": 0.5,
+    "sources": [],
+    "id": "E-075"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "kind": "threshold",
+    "label": "Threshold SPIKE_MAX_ACTIVE_MONTHS",
+    "value": 4,
+    "sources": [],
+    "id": "E-076"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "kind": "threshold",
+    "label": "Threshold SUSTAINED_MIN_ACTIVE_MONTHS",
+    "value": 6,
+    "sources": [],
+    "id": "E-077"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "kind": "threshold",
+    "label": "Threshold SUSTAINED_MIN_QUARTERS",
+    "value": 3,
+    "sources": [],
+    "id": "E-078"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "kind": "threshold",
+    "label": "Threshold SUSTAINED_MIN_COMPLAINTS",
+    "value": 15,
+    "sources": [],
+    "id": "E-079"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "kind": "threshold",
+    "label": "Threshold RECALL_ALIGNED_DAYS",
+    "value": 45,
+    "sources": [],
+    "id": "E-080"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "kind": "date",
+    "label": "Start of the busiest 6-week window, 2021 Mazda CX-30",
+    "value": "2022-07-21",
+    "sources": [],
+    "id": "E-081"
+   },
+   {
+    "producedBy": "defectMath.scope",
+    "check": "A",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "kind": "count",
+    "label": "Vehicles examined for recall coverage, 2023 Mazda CX-30",
+    "value": 2,
+    "sources": [],
+    "id": "E-082"
+   },
+   {
+    "producedBy": "defectMath.scope",
+    "check": "A",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "kind": "count",
+    "label": "Examined vehicles with a recall for this component, 2023 Mazda CX-30",
+    "value": 0,
+    "sources": [],
+    "id": "E-083"
+   },
+   {
+    "producedBy": "defectMath.scope",
+    "check": "A",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "kind": "count",
+    "label": "Examined vehicles outside recall coverage, 2023 Mazda CX-30",
+    "value": 0,
+    "sources": [],
+    "id": "E-084"
+   },
+   {
+    "producedBy": "defectMath.scope",
+    "check": "A",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "kind": "count",
+    "label": "Complaints outside recall coverage (largest gap), 2023 Mazda CX-30",
+    "value": 0,
+    "sources": [],
+    "id": "E-085"
+   },
+   {
+    "producedBy": "defectMath.scope",
+    "check": "A",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "kind": "threshold",
+    "label": "Threshold SCOPE_MIN_COMPLAINTS",
+    "value": 10,
+    "sources": [],
+    "id": "E-086"
+   },
+   {
+    "producedBy": "defectMath.scope",
+    "check": "A",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "kind": "threshold",
+    "label": "Threshold SCOPE_NO_RECALL_MIN",
+    "value": 50,
+    "sources": [],
+    "id": "E-087"
+   },
+   {
+    "producedBy": "defectMath.postRemedy",
+    "check": "B",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "kind": "count",
+    "label": "Recalls for this component, 2023 Mazda CX-30",
+    "value": 0,
+    "sources": [],
+    "id": "E-088"
+   },
+   {
+    "producedBy": "defectMath.postRemedy",
+    "check": "B",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "kind": "threshold",
+    "label": "Threshold REMEDY_LAG_DAYS",
+    "value": 60,
+    "sources": [],
+    "id": "E-089"
+   },
+   {
+    "producedBy": "defectMath.postRemedy",
+    "check": "B",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "kind": "threshold",
+    "label": "Threshold POST_REMEDY_MIN",
+    "value": 10,
+    "sources": [],
+    "id": "E-090"
+   },
+   {
+    "producedBy": "defectMath.postRemedy",
+    "check": "B",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "kind": "threshold",
+    "label": "Threshold RECURRENCE_QUOTES_MIN",
+    "value": 2,
+    "sources": [],
+    "id": "E-091"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "kind": "count",
+    "label": "Complaints with a filing date, 2023 Mazda CX-30",
+    "value": 2,
+    "sources": [],
+    "id": "E-092"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "kind": "count",
+    "label": "Months with at least one complaint, 2023 Mazda CX-30",
+    "value": 2,
+    "sources": [],
+    "id": "E-093"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "kind": "count",
+    "label": "Calendar quarters with at least one complaint, 2023 Mazda CX-30",
+    "value": 2,
+    "sources": [],
+    "id": "E-094"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "kind": "count",
+    "label": "Complaints in the busiest 6-week window, 2023 Mazda CX-30",
+    "value": 1,
+    "sources": [
+     {
+      "type": "odi",
+      "id": "11706042"
+     }
+    ],
+    "id": "E-095"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "kind": "threshold",
+    "label": "Threshold SPIKE_WINDOW_DAYS",
+    "value": 42,
+    "sources": [],
+    "id": "E-096"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "kind": "threshold",
+    "label": "Threshold SPIKE_SHARE",
+    "value": 0.5,
+    "sources": [],
+    "id": "E-097"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "kind": "threshold",
+    "label": "Threshold SPIKE_MAX_ACTIVE_MONTHS",
+    "value": 4,
+    "sources": [],
+    "id": "E-098"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "kind": "threshold",
+    "label": "Threshold SUSTAINED_MIN_ACTIVE_MONTHS",
+    "value": 6,
+    "sources": [],
+    "id": "E-099"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "kind": "threshold",
+    "label": "Threshold SUSTAINED_MIN_QUARTERS",
+    "value": 3,
+    "sources": [],
+    "id": "E-100"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "kind": "threshold",
+    "label": "Threshold SUSTAINED_MIN_COMPLAINTS",
+    "value": 15,
+    "sources": [],
+    "id": "E-101"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "kind": "threshold",
+    "label": "Threshold RECALL_ALIGNED_DAYS",
+    "value": 45,
+    "sources": [],
+    "id": "E-102"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "kind": "date",
+    "label": "Start of the busiest 6-week window, 2023 Mazda CX-30",
+    "value": "2025-12-19",
+    "sources": [],
+    "id": "E-103"
+   },
+   {
+    "kind": "quote",
+    "label": "Owner's words (verified quote), ODI 11644437",
+    "value": "Within a hour of driving after pick up, same engine malfunction light and rough running returns.",
+    "sources": [
+     {
+      "type": "odi",
+      "id": "11644437"
+     }
+    ],
+    "producedBy": "reader+gate.G3",
+    "check": "B",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "id": "E-104"
+   },
+   {
+    "kind": "quote",
+    "label": "Owner's words (verified quote), ODI 11566456",
+    "value": "the independent mechanic reset the codes and the vehicle operated as intended; however, the failure recurred.",
+    "sources": [
+     {
+      "type": "odi",
+      "id": "11566456"
+     }
+    ],
+    "producedBy": "reader+gate.G3",
+    "check": "B",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "id": "E-105"
+   },
+   {
+    "producedBy": "defectMath.scope",
+    "check": "A",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "kind": "count",
+    "label": "Vehicles examined for recall coverage, 2021 Mazda CX-30",
+    "value": 2,
+    "sources": [],
+    "id": "E-106"
+   },
+   {
+    "producedBy": "defectMath.scope",
+    "check": "A",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "kind": "count",
+    "label": "Examined vehicles with a recall for this component, 2021 Mazda CX-30",
+    "value": 0,
+    "sources": [],
+    "id": "E-107"
+   },
+   {
+    "producedBy": "defectMath.scope",
+    "check": "A",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "kind": "count",
+    "label": "Examined vehicles outside recall coverage, 2021 Mazda CX-30",
+    "value": 0,
+    "sources": [],
+    "id": "E-108"
+   },
+   {
+    "producedBy": "defectMath.scope",
+    "check": "A",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "kind": "count",
+    "label": "Complaints outside recall coverage (largest gap), 2021 Mazda CX-30",
+    "value": 0,
+    "sources": [],
+    "id": "E-109"
+   },
+   {
+    "producedBy": "defectMath.scope",
+    "check": "A",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "kind": "threshold",
+    "label": "Threshold SCOPE_MIN_COMPLAINTS",
+    "value": 10,
+    "sources": [],
+    "id": "E-110"
+   },
+   {
+    "producedBy": "defectMath.scope",
+    "check": "A",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "kind": "threshold",
+    "label": "Threshold SCOPE_NO_RECALL_MIN",
+    "value": 50,
+    "sources": [],
+    "id": "E-111"
+   },
+   {
+    "producedBy": "defectMath.postRemedy",
+    "check": "B",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "kind": "count",
+    "label": "Recalls for this component, 2021 Mazda CX-30",
+    "value": 0,
+    "sources": [],
+    "id": "E-112"
+   },
+   {
+    "producedBy": "defectMath.postRemedy",
+    "check": "B",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "kind": "threshold",
+    "label": "Threshold REMEDY_LAG_DAYS",
+    "value": 60,
+    "sources": [],
+    "id": "E-113"
+   },
+   {
+    "producedBy": "defectMath.postRemedy",
+    "check": "B",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "kind": "threshold",
+    "label": "Threshold POST_REMEDY_MIN",
+    "value": 10,
+    "sources": [],
+    "id": "E-114"
+   },
+   {
+    "producedBy": "defectMath.postRemedy",
+    "check": "B",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "kind": "threshold",
+    "label": "Threshold RECURRENCE_QUOTES_MIN",
+    "value": 2,
+    "sources": [],
+    "id": "E-115"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "kind": "count",
+    "label": "Complaints with a filing date, 2021 Mazda CX-30",
+    "value": 49,
+    "sources": [],
+    "id": "E-116"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "kind": "count",
+    "label": "Months with at least one complaint, 2021 Mazda CX-30",
+    "value": 28,
+    "sources": [],
+    "id": "E-117"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "kind": "count",
+    "label": "Calendar quarters with at least one complaint, 2021 Mazda CX-30",
+    "value": 15,
+    "sources": [],
+    "id": "E-118"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "kind": "count",
+    "label": "Complaints in the busiest 6-week window, 2021 Mazda CX-30",
+    "value": 9,
+    "sources": [
+     {
+      "type": "odi",
+      "id": "11475161"
+     },
+     {
+      "type": "odi",
+      "id": "11475856"
+     },
+     {
+      "type": "odi",
+      "id": "11476654"
+     },
+     {
+      "type": "odi",
+      "id": "11477445"
+     },
+     {
+      "type": "odi",
+      "id": "11477820"
+     },
+     {
+      "type": "odi",
+      "id": "11478038"
+     },
+     {
+      "type": "odi",
+      "id": "11479972"
+     },
+     {
+      "type": "odi",
+      "id": "11480499"
+     },
+     {
+      "type": "odi",
+      "id": "11480703"
+     }
+    ],
+    "id": "E-119"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "kind": "threshold",
+    "label": "Threshold SPIKE_WINDOW_DAYS",
+    "value": 42,
+    "sources": [],
+    "id": "E-120"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "kind": "threshold",
+    "label": "Threshold SPIKE_SHARE",
+    "value": 0.5,
+    "sources": [],
+    "id": "E-121"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "kind": "threshold",
+    "label": "Threshold SPIKE_MAX_ACTIVE_MONTHS",
+    "value": 4,
+    "sources": [],
+    "id": "E-122"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "kind": "threshold",
+    "label": "Threshold SUSTAINED_MIN_ACTIVE_MONTHS",
+    "value": 6,
+    "sources": [],
+    "id": "E-123"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "kind": "threshold",
+    "label": "Threshold SUSTAINED_MIN_QUARTERS",
+    "value": 3,
+    "sources": [],
+    "id": "E-124"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "kind": "threshold",
+    "label": "Threshold SUSTAINED_MIN_COMPLAINTS",
+    "value": 15,
+    "sources": [],
+    "id": "E-125"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "kind": "threshold",
+    "label": "Threshold RECALL_ALIGNED_DAYS",
+    "value": 45,
+    "sources": [],
+    "id": "E-126"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2021
+    },
+    "kind": "date",
+    "label": "Start of the busiest 6-week window, 2021 Mazda CX-30",
+    "value": "2022-07-21",
+    "sources": [],
+    "id": "E-127"
+   },
+   {
+    "producedBy": "defectMath.scope",
+    "check": "A",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "kind": "count",
+    "label": "Vehicles examined for recall coverage, 2023 Mazda CX-30",
+    "value": 2,
+    "sources": [],
+    "id": "E-128"
+   },
+   {
+    "producedBy": "defectMath.scope",
+    "check": "A",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "kind": "count",
+    "label": "Examined vehicles with a recall for this component, 2023 Mazda CX-30",
+    "value": 0,
+    "sources": [],
+    "id": "E-129"
+   },
+   {
+    "producedBy": "defectMath.scope",
+    "check": "A",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "kind": "count",
+    "label": "Examined vehicles outside recall coverage, 2023 Mazda CX-30",
+    "value": 0,
+    "sources": [],
+    "id": "E-130"
+   },
+   {
+    "producedBy": "defectMath.scope",
+    "check": "A",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "kind": "count",
+    "label": "Complaints outside recall coverage (largest gap), 2023 Mazda CX-30",
+    "value": 0,
+    "sources": [],
+    "id": "E-131"
+   },
+   {
+    "producedBy": "defectMath.scope",
+    "check": "A",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "kind": "threshold",
+    "label": "Threshold SCOPE_MIN_COMPLAINTS",
+    "value": 10,
+    "sources": [],
+    "id": "E-132"
+   },
+   {
+    "producedBy": "defectMath.scope",
+    "check": "A",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "kind": "threshold",
+    "label": "Threshold SCOPE_NO_RECALL_MIN",
+    "value": 50,
+    "sources": [],
+    "id": "E-133"
+   },
+   {
+    "producedBy": "defectMath.postRemedy",
+    "check": "B",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "kind": "count",
+    "label": "Recalls for this component, 2023 Mazda CX-30",
+    "value": 0,
+    "sources": [],
+    "id": "E-134"
+   },
+   {
+    "producedBy": "defectMath.postRemedy",
+    "check": "B",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "kind": "threshold",
+    "label": "Threshold REMEDY_LAG_DAYS",
+    "value": 60,
+    "sources": [],
+    "id": "E-135"
+   },
+   {
+    "producedBy": "defectMath.postRemedy",
+    "check": "B",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "kind": "threshold",
+    "label": "Threshold POST_REMEDY_MIN",
+    "value": 10,
+    "sources": [],
+    "id": "E-136"
+   },
+   {
+    "producedBy": "defectMath.postRemedy",
+    "check": "B",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "kind": "threshold",
+    "label": "Threshold RECURRENCE_QUOTES_MIN",
+    "value": 2,
+    "sources": [],
+    "id": "E-137"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "kind": "count",
+    "label": "Complaints with a filing date, 2023 Mazda CX-30",
+    "value": 2,
+    "sources": [],
+    "id": "E-138"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "kind": "count",
+    "label": "Months with at least one complaint, 2023 Mazda CX-30",
+    "value": 2,
+    "sources": [],
+    "id": "E-139"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "kind": "count",
+    "label": "Calendar quarters with at least one complaint, 2023 Mazda CX-30",
+    "value": 2,
+    "sources": [],
+    "id": "E-140"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "kind": "count",
+    "label": "Complaints in the busiest 6-week window, 2023 Mazda CX-30",
+    "value": 1,
+    "sources": [
+     {
+      "type": "odi",
+      "id": "11706042"
+     }
+    ],
+    "id": "E-141"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "kind": "threshold",
+    "label": "Threshold SPIKE_WINDOW_DAYS",
+    "value": 42,
+    "sources": [],
+    "id": "E-142"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "kind": "threshold",
+    "label": "Threshold SPIKE_SHARE",
+    "value": 0.5,
+    "sources": [],
+    "id": "E-143"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "kind": "threshold",
+    "label": "Threshold SPIKE_MAX_ACTIVE_MONTHS",
+    "value": 4,
+    "sources": [],
+    "id": "E-144"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "kind": "threshold",
+    "label": "Threshold SUSTAINED_MIN_ACTIVE_MONTHS",
+    "value": 6,
+    "sources": [],
+    "id": "E-145"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "kind": "threshold",
+    "label": "Threshold SUSTAINED_MIN_QUARTERS",
+    "value": 3,
+    "sources": [],
+    "id": "E-146"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "kind": "threshold",
+    "label": "Threshold SUSTAINED_MIN_COMPLAINTS",
+    "value": 15,
+    "sources": [],
+    "id": "E-147"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "kind": "threshold",
+    "label": "Threshold RECALL_ALIGNED_DAYS",
+    "value": 45,
+    "sources": [],
+    "id": "E-148"
+   },
+   {
+    "producedBy": "defectMath.signalShape",
+    "check": "C",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2023
+    },
+    "kind": "date",
+    "label": "Start of the busiest 6-week window, 2023 Mazda CX-30",
+    "value": "2025-12-19",
+    "sources": [],
+    "id": "E-149"
+   },
+   {
+    "producedBy": "defectMath.scope",
+    "check": "A",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "kind": "count",
+    "label": "Vehicles examined for recall coverage, 2022 Mazda CX-30",
+    "value": 3,
+    "sources": [],
+    "id": "E-150"
+   },
+   {
+    "producedBy": "defectMath.scope",
+    "check": "A",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "kind": "count",
+    "label": "Examined vehicles with a recall for this component, 2022 Mazda CX-30",
+    "value": 0,
+    "sources": [],
+    "id": "E-151"
+   },
+   {
+    "producedBy": "defectMath.scope",
+    "check": "A",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "kind": "count",
+    "label": "Examined vehicles outside recall coverage, 2022 Mazda CX-30",
+    "value": 0,
+    "sources": [],
+    "id": "E-152"
+   },
+   {
+    "producedBy": "defectMath.scope",
+    "check": "A",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "kind": "count",
+    "label": "Complaints outside recall coverage (largest gap), 2022 Mazda CX-30",
+    "value": 0,
+    "sources": [],
+    "id": "E-153"
+   },
+   {
+    "producedBy": "defectMath.scope",
+    "check": "A",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "kind": "threshold",
+    "label": "Threshold SCOPE_MIN_COMPLAINTS",
+    "value": 10,
+    "sources": [],
+    "id": "E-154"
+   },
+   {
+    "producedBy": "defectMath.scope",
+    "check": "A",
+    "vehicle": {
+     "make": "MAZDA",
+     "model": "CX-30",
+     "modelYear": 2022
+    },
+    "kind": "threshold",
+    "label": "Threshold SCOPE_NO_RECALL_MIN",
+    "value": 50,
+    "sources": [],
+    "id": "E-155"
+   }
+  ],
+  "brief": {
+   "claims": [
+    {
+     "id": "R1",
+     "text": "Recall coverage for 2022 CX-30 engine: 3 vehicles examined (E-150; an earlier base-vehicle-only pass examined 1, E-038), 0 with a recall. With no recall on file, the coverage check has nothing to test and is uninformative, not reassuring.",
+     "ledgerRefs": [
+      "E-150",
+      "E-151",
+      "E-152",
+      "E-153",
+      "E-038",
+      "E-039"
+     ],
+     "check": "A"
+    },
+    {
+     "id": "R2",
+     "text": "No engine recall records exist for the 2022, 2021 or 2023 CX-30 (0 each). Remedy-lag and post-remedy recurrence could not be tested. This covers recalls only; other remedies such as service bulletins are not examined.",
+     "ledgerRefs": [
+      "E-044",
+      "E-066",
+      "E-088",
+      "E-112",
+      "E-134"
+     ],
+     "check": "B"
+    },
+    {
+     "id": "R4",
+     "text": "2022 CX-30: 9 dated engine complaints over 8 months and 6 quarters, with 2 in the busiest 6-week window. Months and quarters meet the sustained minimums, but 9 is under the 15-complaint minimum, so it is not flagged. Small-sample result, not evidence of no pattern.",
+     "ledgerRefs": [
+      "E-048",
+      "E-049",
+      "E-050",
+      "E-051",
+      "E-055",
+      "E-056",
+      "E-057"
+     ],
+     "check": "C"
+    },
+    {
+     "id": "R5",
+     "text": "2023 CX-30: 2 dated engine complaints in 2 months and 2 quarters, 1 in the busiest window. Too few to assess a pattern; not flagged. No sales or fleet-size data is in the ledger, so counts across model years are not comparable.",
+     "ledgerRefs": [
+      "E-138",
+      "E-139",
+      "E-140",
+      "E-141",
+      "E-147"
+     ],
+     "check": "C"
+    }
+   ],
+   "droppedClaims": [
+    {
+     "text": "2021 CX-30 meets the sustained thresholds (6 active months, 3 quarters, 15 complaints) while having 0 engine recalls. This warrants engineering review, not a confirmed defect.",
+     "gate": "G4_WORDING",
+     "reason": "banned wording (defect_confirmed)"
+    },
+    {
+     "text": "No crashes, fires, injuries or deaths appear in the 9 engine complaints for the 2022 CX-30. Nothing in the data points to a safety-outcome escalation for that model year.",
+     "gate": "G1_REFS",
+     "reason": "claims check A but cites no entry produced by that check"
+    },
+    {
+     "text": "2021 CX-30 engine complaints meet the sustained pattern: 49 dated complaints over 28 active months and 15 quarters, 9 in the busiest 6-week window starting 2022-07-21. This is a count pattern only; it does not identify one failure mode or cause. It warrants engineering review.",
+     "gate": "G4_WORDING",
+     "reason": "banned wording (causal)"
+    }
+   ],
+   "revised": true
+  },
+  "skeptic": {
+   "objections": [
+    {
+     "id": "O1",
+     "severity": "medium",
+     "kind": "scope_ambiguity",
+     "text": "C1 says 3 vehicles examined, but the ledger also has E-038 showing 1 (round 1, base vehicle only). The scope of 'vehicles examined' is inconsistent, and with 0 recalls anywhere, 'no coverage gap' is vacuous rather than reassuring.",
+     "targets": [
+      "C1",
+      "A:MAZDA_CX_30_2022"
+     ],
+     "resolved": true
+    },
+    {
+     "id": "O2",
+     "severity": "low",
+     "kind": "missing_denominator",
+     "text": "No sales or fleet-size denominator for any model year. Raw complaint counts (49, 9, 2) can't be compared across years or read as rates; the 2023 count may reflect fewer vehicles and less time in service.",
+     "targets": [
+      "C3",
+      "C5",
+      "C6"
+     ],
+     "resolved": false
+    },
+    {
+     "id": "O4",
+     "severity": "medium",
+     "kind": "symptom_vs_cause",
+     "text": "Cited 2022 complaints mix oil consumption, a warning-light/gear-hold event, and a corroded wiring harness. 'Engine' groups different failure modes. Sustained counts don't show one defect, and the brief states no cause.",
+     "targets": [
+      "C3",
+      "C5"
+     ],
+     "resolved": false
+    },
+    {
+     "id": "O5",
+     "severity": "medium",
+     "kind": "small_sample",
+     "text": "C5 reports 9 complaints, just under the 15 minimum. The 'not flagged' label hides that it spans 8 months and 6 quarters, which meets the sustained criteria. The negative result is a count-threshold artifact, not evidence of no pattern.",
+     "targets": [
+      "C5",
+      "C:MAZDA_CX_30_2022"
+     ],
+     "resolved": true
+    },
+    {
+     "id": "O6",
+     "severity": "low",
+     "kind": "unsupported_claim",
+     "text": "C2 cites ledger entries for 2022, 2021 and 2023 recalls but is based on component-group matching. Owner quotes say the dealer calls oil consumption a 'known issue but no recall', so absence of a recall isn't proof of no remedy, such as a TSB. Remedy-lag testing was impossible.",
+     "targets": [
+      "C2",
+      "B:MAZDA_CX_30_2022"
+     ],
+     "resolved": true
+    }
+   ],
+   "reviewed": true
+  },
+  "verdict": {
+   "level": "INSUFFICIENT_EVIDENCE",
+   "ceiling": "INSUFFICIENT_EVIDENCE",
+   "reasons": [
+    "No check flagged"
+   ],
+   "downgradedBy": []
+  },
+  "buyerSummary": "Public complaint data about the engine on the 2022 Mazda CX-30 isn't enough to draw a conclusion.",
+  "caps": {
+   "ROUNDS": {
+    "used": 2,
+    "limit": 2
+   },
+   "BRANCHES": {
+    "used": 2,
+    "limit": 3
+   },
+   "REVISIONS": {
+    "used": 1,
+    "limit": 1
+   },
+   "LLM_CALLS": {
+    "used": 10,
+    "limit": 12
+   },
+   "RUN_TOKENS": {
+    "used": 57524,
+    "limit": 80000
+   },
+   "NARRATIVES": {
+    "used": 29,
+    "limit": 40
+   }
+  },
+  "costEstimateUsd": 0.1464,
+  "disclaimers": [
+   "Source: NHTSA (National Highway Traffic Safety Administration), via api.nhtsa.gov. Data snapshot: 2026-11-28.",
+   "Complaints are unverified consumer reports submitted to NHTSA. They have not been confirmed as defects.",
+   "Autellio is an independent demo. It is not affiliated with or endorsed by NHTSA, the U.S. Department of Transportation, or any vehicle manufacturer.",
+   "Counts are not rates: no sales or fleet denominator is available.",
+   "Remedy-available date is estimated as recall report date + 60 days; actual availability varies.",
+   "For research and triage only. Not legal, safety, or purchasing advice. Check open recalls for a specific vehicle at nhtsa.gov/recalls."
+  ]
+ }
+}
