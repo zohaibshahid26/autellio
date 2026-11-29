@@ -113,7 +113,7 @@ export function HeroDemo({
         ) : null}
       </div>
 
-      <div className="min-h-[15rem] px-5 pb-5 pt-1">
+      <div className="min-h-[12rem] px-5 pb-5 pt-1">
         {finished && timeline.verdict ? (
           <div className="mt-3 grid gap-4">
             <div className="grid items-center gap-4 sm:grid-cols-[minmax(0,14rem)_minmax(0,1fr)]">
@@ -153,7 +153,7 @@ export function HeroDemo({
                 <p className="line-clamp-3">{newest.text}</p>
               </li>
             ) : (
-              <li className="text-small text-graphite">The agents start in a moment.</li>
+              <li className="text-small text-graphite">{current ? "Code is gathering and counting the public record. The AI agents start next." : "The AI agents start in a moment."}</li>
             )}
           </ol>
         )}

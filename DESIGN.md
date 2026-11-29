@@ -693,6 +693,15 @@ Supersedes §6.25's middle sections and §6.27's bundled list on `/check`.
 - **Link preview:** `app/opengraph-image.tsx` renders the wordmark, headline and one line. The Open Graph and Twitter metadata use the same title and description.
 - **Footer on searched-car pages:** "Data snapshot: live, fetched from NHTSA when you search."
 
+### 6.31 Hero search, simplified (2026-11-30)
+Supersedes the hero layout in §6.29. An end-to-end Playwright review found the search area cluttered: five stacked pieces, a greyed-out button that looked broken, and a duplicate link.
+
+- **One search bar:** white, with a magnifier, the input, and the **Check car** button inside it, plus a focus ring on the whole bar. The label is for screen readers only.
+- **The button is never disabled:** an empty or unclear entry gets one plain note under the bar.
+- **Try:** one-click example cars, taken from the recorded cases (so they open instantly), under the bar.
+- **Recorded case link:** one play-button link, "Watch the AI agents investigate a real case". The "pick from lists" link is gone; the header's **Check any car** covers it.
+- **Demo panel:** tighter (`min-h` 12rem), and its opening line says code is gathering the record before the agents start.
+
 ## 7. Motion
 
 **One orchestrated moment:** the investigation itself, driven by real events. There are no decorative entrances, no scroll reveals, and no hover lifts.

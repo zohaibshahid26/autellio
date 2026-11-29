@@ -50,3 +50,6 @@ node_modules/
 .claude/
 .agents/
 skills-lock.json
+
+# Playwright MCP screenshots, logs and downloads (local testing only)
+.playwright-mcp/

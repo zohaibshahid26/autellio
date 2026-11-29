@@ -168,19 +168,19 @@ export default function Home() {
                 Type any car. Three AI agents read its public <Term term="complaint">complaints</Term> and recalls, check each other&apos;s work, and give you a verdict with the evidence for every claim.
               </p>
               <div className="mt-8">
-                <QuickCarInput bundledKeys={bundledKeys} tone="dark" />
+                <QuickCarInput bundledKeys={bundledKeys} tone="dark" examples={presets.map((p) => vehicleLabel(p.vehicle))} />
               </div>
-              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
-                {sample ? (
-                  <Link href={`/case/${sample.id}?play=1`} className="btn btn-on-dark">
-                    Watch the AI agents investigate a real case
-                  </Link>
-                ) : null}
-                <Link href="/check" className="text-small text-night-link underline-offset-2 hover:underline">
-                  Or pick a car from lists
+              {sample ? (
+                <Link href={`/case/${sample.id}?play=1`} className="group mt-6 inline-flex items-center gap-3 text-white">
+                  <span aria-hidden="true" className="grid size-9 place-items-center rounded-full border border-white/30 transition-colors duration-100 group-hover:border-white group-hover:bg-white/10">
+                    <svg viewBox="0 0 12 12" className="ml-0.5 size-3" fill="currentColor">
+                      <path d="M2 1.2v9.6L10.5 6Z" />
+                    </svg>
+                  </span>
+                  <span className="font-medium underline-offset-4 group-hover:underline">Watch the AI agents investigate a real case</span>
                 </Link>
-              </div>
-              <p className="prose-measure mt-6 text-small text-night-muted">
+              ) : null}
+              <p className="prose-measure mt-5 text-small text-night-muted">
                 AI agents built on Claude. Data live from <Term term="NHTSA">NHTSA</Term>. No sign-in. Watching a recorded investigation is free{avgCost ? `; a live one uses about ${money(avgCost)} of AI` : ""}.
               </p>
             </div>
