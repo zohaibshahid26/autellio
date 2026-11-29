@@ -1,54 +1,51 @@
-import Link from "next/link";
-import { CarPicker, type PickerCar } from "@/components/CarPicker";
+import { CarIndex, type CarRow } from "@/components/CarIndex";
+import { PageHeader } from "@/components/PageHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { listSnapshotVehicles, snapshotDate } from "@/lib/data/snapshots";
+import { listSnapshotVehicles, loadPresets, loadVehicle, snapshotDate } from "@/lib/data/snapshots";
+import { groupOverview } from "@/lib/defectMath/incidents";
 import { vehicleLabel } from "@/lib/defectMath/types";
+import { COMPONENT_GROUP_NAMES } from "@/lib/ingest/components";
 
 export const metadata = { title: "Check a car — Autellio" };
 
-/** Display make and model from the shared label, so "CR-V" and "CX-30" keep their casing. */
-function pickerCar(key: string, v: { make: string; model: string; modelYear: number }): PickerCar {
-  const [, make, ...model] = vehicleLabel(v).split(" ");
-  return { key, make, model: model.join(" "), year: v.modelYear };
-}
-
+/** Pattern 1, List / Index: every car with data, searchable, each opening its free quick check. */
 export default function CheckIndex() {
   const list = listSnapshotVehicles();
-  const cars = list.map((c) => pickerCar(c.key, c.vehicle));
+  const presets = loadPresets();
+  const rows: CarRow[] = list.flatMap(({ key, vehicle }) => {
+    const data = loadVehicle(vehicle);
+    if (!data) return [];
+    const top = groupOverview(data).find((g) => g.group !== "OTHER" && g.complaints > 0);
+    const preset = presets.find((p) => p.vehicle.make === vehicle.make && p.vehicle.model === vehicle.model && p.vehicle.modelYear === vehicle.modelYear);
+    return [
+      {
+        key,
+        label: vehicleLabel(vehicle),
+        complaints: data.complaints.length,
+        recalls: data.recalls.length,
+        topPart: top ? COMPONENT_GROUP_NAMES[top.group] : null,
+        topPartComplaints: top?.complaints ?? 0,
+        recordedCase: preset?.id ?? null,
+      },
+    ];
+  });
   const date = list[0] ? snapshotDate(list[0].vehicle) : "unknown";
+
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto w-full max-w-[1280px] px-4 pb-18 pt-12 sm:px-8">
-        <h1 className="font-display text-display tracking-[-0.01em]">Check a car</h1>
-        <p className="prose-measure mt-4 text-h3 font-normal text-graphite">Free and instant. Code answers three questions from public NHTSA data.</p>
-
-        <section aria-label="Pick a car" className="hairline-shadow mt-8 rounded-[4px] border border-rule bg-sheet p-6">
-          <CarPicker cars={cars} />
-          <p className="mt-3 text-small text-graphite">We have data for {cars.length} cars so far. The agents&apos; full investigations are recorded for three of them.</p>
-        </section>
-
-        <section aria-labelledby="all-cars" className="mt-12">
-          <h2 id="all-cars" className="font-display text-h2">
-            All cars with data
-          </h2>
-          <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            {cars.map((c) => (
-              <li key={c.key}>
-                <Link
-                  href={`/check/${c.key}`}
-                  className="flex items-center justify-between rounded-[4px] border border-rule bg-sheet px-4 py-3 transition-colors duration-100 hover:bg-chassis-tint"
-                >
-                  <span>
-                    {c.year} {c.make} {c.model}
-                  </span>
-                  <span className="text-small text-chassis">Check</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
+      <PageHeader
+        back={{ href: "/", label: "Home" }}
+        title="Check a car"
+        description="Free and instant. Pick a car to see what owners report and whether recalls cover it."
+      />
+      <main className="mx-auto w-full max-w-[1280px] px-4 py-8 sm:px-8">
+        <CarIndex rows={rows} />
+        <p className="mt-3 text-small text-graphite">
+          Counts are all public complaints and recalls for that model year, from NHTSA. A quick check runs code only; the agents&apos; full investigations
+          are recorded for {rows.filter((r) => r.recordedCase).length} of these cars.
+        </p>
       </main>
       <SiteFooter dataSnapshotDate={date} />
     </>

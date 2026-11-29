@@ -2,10 +2,14 @@ import Link from "next/link";
 import { PresetTable, type PresetRow } from "@/components/PresetTable";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { VerdictTag } from "@/components/VerdictTag";
+import { HeroDemo } from "@/components/HeroDemo";
+import { HowItWorks, type Stage } from "@/components/HowItWorks";
 import { complaintsInGroup, recallsInGroup } from "@/lib/defectMath/incidents";
 import { vehicleLabel } from "@/lib/defectMath/types";
-import { loadPresets, loadVehicle, snapshotDate } from "@/lib/data/snapshots";
+import { listSnapshotVehicles, loadPresets, loadVehicle, snapshotDate } from "@/lib/data/snapshots";
+import { dataTotals, demoTimeline } from "@/lib/client/demo";
+import { STEPS, initialRunView, keyMoments, reduceRun } from "@/lib/client/runView";
+import { relabelForReplay } from "@/lib/replay/player";
 import { Term } from "@/components/Term";
 import { plainAnswers } from "@/lib/client/plainAnswers";
 import { COMPONENT_GROUP_NAMES } from "@/lib/ingest/components";
@@ -40,20 +44,17 @@ const AUDIENCE = [
   },
 ];
 
-/** The run, in order (ARCHITECTURE §3), as the routing sheet shows it. */
-const FLOW: { actor: "Investigator" | "Reader" | "Code" | "Skeptic"; step: string; detail: string }[] = [
-  { actor: "Investigator", step: "Plans the case", detail: "Picks the focus and what to test." },
-  { actor: "Reader", step: "Reads complaints", detail: "Tags owner reports; quotes checked word for word." },
-  { actor: "Code", step: "Runs the checks", detail: "Coverage, after the fix, signal shape." },
-  { actor: "Investigator", step: "Chooses what to check next", detail: "Picks nearby years or sister vehicles." },
-  { actor: "Investigator", step: "Writes a cited brief", detail: "Gates drop uncited or invented claims." },
-  { actor: "Skeptic", step: "Challenges it", detail: "Objects without seeing the investigator's reasoning." },
-  { actor: "Code", step: "Sets the verdict", detail: "Objections can lower it, never raise it." },
+/** What each stage does, in plain words. Titles and actors come from the run's own step list. */
+const STAGE_TEXT: { states: string[]; what: string; moment: string[] }[] = [
+  { states: ["S4"], what: "The investigator reads the overview and picks the part to focus on and the ideas to test.", moment: ["plan"] },
+  { states: ["S5"], what: "The reader tags owner complaints. Every quote must match the complaint word for word, or code drops it.", moment: ["read"] },
+  { states: ["S6"], what: "Code answers three questions: does a recall cover it, did the fix work, and is it lasting or a burst.", moment: [] },
+  { states: ["S7", "S8"], what: "The investigator picks neighboring years and sister cars to compare, from a list code builds.", moment: ["pivot"] },
+  { states: ["S9", "S10"], what: "The investigator writes findings that cite evidence. Code removes any finding it can't back up.", moment: ["gates"] },
+  { states: ["S11", "S12", "S13"], what: "A separate agent challenges the findings without seeing how they were made. The findings get revised once.", moment: ["skeptic", "revise"] },
+  { states: ["S14"], what: "Code sets the verdict from the evidence. Doubts can lower it, never raise it.", moment: ["verdict"] },
 ];
-const ACTOR_RULE = { Investigator: "border-ink", Reader: "border-graphite", Code: "border-rule", Skeptic: "border-redpencil" };
 
-const TONE_TEXT = { concern: "text-amber-ink", ok: "", unknown: "text-graphite" } as const;
-const TONE_GLYPH = { concern: "▲", ok: "○", unknown: "–" } as const;
 
 export default function Home() {
   // Only presets with a valid recorded replay are shown (DESIGN §6.1: never shown broken).
@@ -78,81 +79,83 @@ export default function Home() {
   const sampleReplay = sample ? loadReplay(sample.id) : null;
   const cf = sampleReplay?.ok ? sampleReplay.replay.caseFile : null;
   const dataDate = sample ? snapshotDate(sample.vehicle) : "unknown";
-  const lowered = cf ? cf.skeptic.objections.filter((o) => cf.verdict.downgradedBy.includes(o.id)).length : 0;
+  // Proof line: totals over every bundled car, computed from the snapshots.
+  const totals = dataTotals(
+    listSnapshotVehicles()
+      .map((c) => loadVehicle(c.vehicle))
+      .filter((d) => d !== null)
+      .map((d) => ({ complaints: d.complaints.length, recalls: d.recalls.length })),
+  );
+  // Demo and stepper: both come from the recorded run of the first case.
+  const events = sampleReplay?.ok ? sampleReplay.replay.events.map(relabelForReplay) : [];
+  const demo = events.length ? demoTimeline(events) : null;
+  const moments = keyMoments(events.reduce(reduceRun, initialRunView()));
+  const stages: Stage[] = STAGE_TEXT.map((st) => {
+    const first = STEPS.find((x) => x.state === st.states[0])!;
+    const example =
+      st.states[0] === "S6" && cf
+        ? plainAnswers(cf).map((a) => `${a.question} ${a.answer}.`)
+        : moments.filter((m) => st.moment.includes(m.key)).map((m) => m.text);
+    return { title: first.name, actor: first.actor, what: st.what, example: example.length ? example : ["This stage didn't run in this case."] };
+  });
 
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto w-full max-w-[1280px] px-4 pb-18 pt-12 sm:px-8">
-        {/* Hero: the question, who asks it, and a real result. */}
-        <section className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_440px]">
-          <div className="pt-4">
-            <h1 className="font-display text-display tracking-[-0.01em]">
+      <div className="band-night">
+        <div className="mx-auto w-full max-w-[1280px] px-4 py-14 sm:px-8 lg:py-20">
+        {/* Hero: the question, two actions, and a live replay of a real investigation. */}
+        <section className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)]">
+          <div>
+            <h1 className="font-display text-display tracking-[-0.02em] text-white">
               Did the recall
               <br />
               fix hold?
             </h1>
-            <p className="prose-measure mt-6 text-h3 font-normal text-graphite">
+            <p className="prose-measure mt-6 text-h3 font-normal text-night-muted">
               Three agents investigate public vehicle <Term term="complaint">complaints</Term>, and code backs every number.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               {sample ? (
                 <Link
                   href={`/case/${sample.id}?play=1`}
-                  className="hit-control inline-flex items-center rounded-[6px] bg-chassis px-5 py-2.5 font-medium text-white transition-colors duration-100 hover:bg-[color-mix(in_srgb,var(--color-chassis)_86%,black)]"
+                  className="btn btn-primary btn-lg"
                 >
-                  Watch an investigation
+                  Watch the agents investigate
                 </Link>
               ) : null}
-              <Link href="/check" className="text-chassis underline-offset-2 hover:underline">
+              <Link
+                href="/check"
+                className="btn btn-on-dark btn-lg"
+              >
                 Check a car for free
               </Link>
             </div>
-            <p className="mt-3 text-small text-graphite">A recorded run, about 30 seconds. Free, no sign-in.</p>
+            <p className="prose-measure mt-6 text-small text-night-muted">
+              Built on {totals.complaints.toLocaleString("en-US")} public owner complaints and {totals.recalls.toLocaleString("en-US")} recalls across {totals.cars}{" "}
+              cars from <Term term="NHTSA">NHTSA</Term>. No sign-in, and watching costs nothing.
+            </p>
           </div>
-
-          {cf ? (
-            <figure className="hairline-shadow rounded-[4px] border border-rule bg-sheet">
-              <div className="p-6 pb-5">
-                <VerdictTag
-                  id="hero"
-                  level={cf.verdict.level}
-                  vehicle={vehicleLabel(cf.vehicle)}
-                  group={COMPONENT_GROUP_NAMES[cf.focusComponent]}
-                  downgradedBy={cf.verdict.downgradedBy}
-                />
-                <p className="prose-measure mt-4 text-small">{cf.buyerSummary}</p>
-              </div>
-              <dl className="grid grid-cols-2 border-t border-rule text-small">
-                {plainAnswers(cf).map((a, i) => (
-                  <div key={a.check} className={`border-rule px-6 py-3 ${i % 2 === 1 ? "border-l" : ""} ${i >= 2 ? "border-t" : ""}`}>
-                    <dt className="text-graphite">{a.question}</dt>
-                    <dd className={`font-medium ${TONE_TEXT[a.tone]}`}>
-                      {TONE_GLYPH[a.tone]} {a.answer}
-                    </dd>
-                  </div>
-                ))}
-                <div className="border-l border-t border-rule px-6 py-3">
-                  <dt className="text-graphite">Second opinion</dt>
-                  <dd className="font-medium text-redpencil">
-                    {cf.skeptic.objections.length} doubt{cf.skeptic.objections.length === 1 ? "" : "s"} raised
-                  </dd>
-                  <dd className="text-graphite">{lowered > 0 ? `${lowered} lowered the verdict` : "None lowered the verdict"}</dd>
-                </div>
-              </dl>
-              <figcaption className="border-t border-rule px-6 py-3 text-small text-graphite">
-                A real recorded result. Data snapshot {dataDate}.
-              </figcaption>
-            </figure>
-          ) : null}
+          {sample && demo && cf ? <HeroDemo timeline={demo} vehicle={vehicleLabel(cf.vehicle)} group={COMPONENT_GROUP_NAMES[cf.focusComponent]} presetId={sample.id} /> : null}
+        </section>
+        </div>
+      </div>
+      <main className="mx-auto w-full max-w-[1280px] px-4 pb-24 pt-4 sm:px-8">
+        {/* The stages of a run, in order, with what really happened in a recorded case. */}
+        <section id="how-it-works" className="mt-16 scroll-mt-6" aria-labelledby="how-heading">
+          <h2 id="how-heading" className="font-display text-h2">
+            How an investigation runs
+          </h2>
+          <p className="prose-measure mt-2 text-graphite">Three agents hand work to each other, and code checks every handoff. Step through a real run.</p>
+          <div className="mt-6">{cf ? <HowItWorks stages={stages} caseLabel={`${vehicleLabel(cf.vehicle)} ${COMPONENT_GROUP_NAMES[cf.focusComponent].toLowerCase()}`} /> : null}</div>
         </section>
 
         {/* Who it is for, and the decision it supports. */}
-        <section className="mt-20" aria-labelledby="who-heading">
+        <section className="mt-24" aria-labelledby="who-heading">
           <h2 id="who-heading" className="font-display text-h2">
             Who uses the answer
           </h2>
-          <div className="mt-6 overflow-x-auto rounded-[4px] border border-rule bg-sheet">
+          <div className="mt-6 overflow-x-auto rounded-[10px] border border-rule bg-sheet">
             <table className="w-full min-w-[760px] border-collapse text-left">
               <caption className="sr-only">Who uses Autellio and for which decision</caption>
               <thead>
@@ -178,7 +181,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="cases" className="mt-20 scroll-mt-6" aria-labelledby="cases-heading">
+        <section id="cases" className="mt-24 scroll-mt-6" aria-labelledby="cases-heading">
           <h2 id="cases-heading" className="font-display text-h2">
             Open a case
           </h2>
@@ -188,29 +191,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* The agent team, in the order a run executes. */}
-        <section id="how-it-works" className="mt-20 scroll-mt-6" aria-labelledby="how-heading">
-          <h2 id="how-heading" className="font-display text-h2">
-            How an investigation runs
-          </h2>
-          <p className="prose-measure mt-2 text-graphite">Three agents hand work to each other. Code checks every handoff.</p>
-          <ol className="mt-6 grid overflow-hidden rounded-[4px] border border-rule bg-sheet sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
-            {FLOW.map((f, i) => (
-              <li key={i} className="border-b border-rule px-4 py-4 last:border-b-0 sm:border-r xl:border-b-0 xl:last:border-r-0">
-                <div className={`border-l-[3px] pl-3 ${ACTOR_RULE[f.actor]}`}>
-                  <p className="flex items-baseline gap-2 text-small text-graphite">
-                    <span className="tnum">{i + 1}</span>
-                    {f.actor}
-                  </p>
-                  <p className="mt-1 font-medium">{f.step}</p>
-                  <p className="mt-1 text-small text-graphite">{f.detail}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section className="mt-20 grid gap-x-12 gap-y-8 md:grid-cols-2 lg:grid-cols-4" aria-labelledby="trust-heading">
+        <section className="mt-24 grid gap-x-12 gap-y-8 md:grid-cols-2 lg:grid-cols-4" aria-labelledby="trust-heading">
           <h2 id="trust-heading" className="font-display text-h2 md:col-span-2 lg:col-span-4">
             Why trust it
           </h2>

@@ -84,7 +84,7 @@ export function EvidenceLedger({
             <span className="tnum whitespace-nowrap text-small text-graphite">
               {shown.length} of {entries.length} entries
             </span>
-            <div role="radiogroup" aria-label="Ledger entries to show" className="inline-flex overflow-hidden rounded-[6px] border border-rule">
+            <div role="radiogroup" aria-label="Ledger entries to show" className="inline-flex overflow-hidden rounded-[8px] border border-rule">
               {seg("focus", "Focus component")}
               {seg("all", "All entries")}
             </div>

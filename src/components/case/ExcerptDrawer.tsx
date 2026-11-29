@@ -75,7 +75,7 @@ export function ExcerptDrawer({ presetId, source, onClose }: { presetId: string;
           <h2 id="drawer-title" className="font-display text-h2">
             <span className="code text-h3">{title}</span>
           </h2>
-          <button ref={closeBtn} type="button" onClick={onClose} className="rounded-[6px] border border-rule px-3 py-1 text-small transition-colors duration-100 hover:bg-vellum">
+          <button ref={closeBtn} type="button" onClick={onClose} className="btn btn-quiet btn-sm">
             Close
           </button>
         </div>

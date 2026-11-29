@@ -1,17 +1,32 @@
 import Link from "next/link";
+import { PageHeader } from "@/components/PageHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { loadPresets, snapshotDate } from "@/lib/data/snapshots";
 
+/** Not found: what happened, then where to go (DESIGN §6.11), inside the normal page chrome. */
 export default function NotFound() {
+  const first = loadPresets()[0];
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto w-full max-w-[1280px] px-8 py-16">
-        <h1 className="font-display text-h1">There&apos;s no case at this address</h1>
-        <p className="mt-2 text-graphite">Open one of the recorded investigations instead.</p>
-        <Link href="/" className="mt-6 inline-block rounded-[6px] bg-chassis px-4 py-2 text-small font-medium text-white">
-          See all cases
-        </Link>
+      <PageHeader back={{ href: "/", label: "Home" }} title="There's nothing at this address" description="The link may be old or mistyped. These are good places to start." />
+      <main className="mx-auto w-full max-w-[1280px] px-4 py-8 sm:px-8">
+        <div className="panel flex flex-wrap items-center justify-between gap-4 p-6">
+          <p className="prose-measure">Watch a recorded investigation, or check any car we have data for.</p>
+          <div className="flex flex-wrap gap-3">
+            {first ? (
+              <Link href={`/case/${first.id}?play=1`} className="btn btn-primary">
+                Watch an investigation
+              </Link>
+            ) : null}
+            <Link href="/check" className="btn btn-secondary">
+              Check a car
+            </Link>
+          </div>
+        </div>
       </main>
+      {first ? <SiteFooter dataSnapshotDate={snapshotDate(first.vehicle)} /> : null}
     </>
   );
 }

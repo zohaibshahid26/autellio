@@ -42,7 +42,7 @@ export function ConversationFeed({ messages, live, working }: { messages: ChatMe
               <span className="font-medium text-ink">{m.actor}</span>
               <span className="block text-graphite sm:hidden lg:block">{ROLE[m.actor]}</span>
             </p>
-            <div className={`rounded-[4px] border border-rule px-3 py-2 ${m.actor === "Code" ? "bg-vellum/50" : "bg-sheet"}`}>
+            <div className={`rounded-[10px] border border-rule px-3 py-2 ${m.actor === "Code" ? "bg-vellum/50" : "bg-sheet"}`}>
               <p className="prose-measure">{m.text}</p>
               {m.bullets?.length ? (
                 <ol className="mt-1.5 grid list-decimal gap-1 pl-5 text-small text-graphite">

@@ -6,6 +6,7 @@ import { COPY } from "@/lib/config";
 import { ApiError, streamEvents } from "@/lib/client/stream";
 import { STEPS, conversation, initialRunView, keyMoments, progressOf, reduceRun, stopRun, type ChatMessage, type Moment, type RunView } from "@/lib/client/runView";
 import { ConversationFeed } from "./ConversationFeed";
+import { AgentStage } from "../AgentStage";
 import type { AutellioEvent, CaseFile, LedgerSource } from "@/lib/events/types";
 import { VerdictChip } from "../VerdictChip";
 import { VerdictTag, verdictSubLabel } from "../VerdictTag";
@@ -158,6 +159,8 @@ export function CaseWorkspace({ presetId, vehicle, group, dataSnapshotDate, reco
   // Summary (plain answers) is the default; Full investigation shows every section and source.
   const [layout, setLayout] = useState<"summary" | "full">("summary");
   const [scrollTo, setScrollTo] = useState<string | null>(null);
+  // Elapsed time while a run is playing, for the live header.
+  const [elapsed, setElapsed] = useState(0);
   const opener = useRef<HTMLElement | null>(null);
   const abort = useRef<AbortController | null>(null);
   const running = view.phase === "running";
@@ -202,6 +205,17 @@ export function CaseWorkspace({ presetId, vehicle, group, dataSnapshotDate, reco
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, [cf, layout]);
+
+  useEffect(() => {
+    if (view.phase !== "running") return;
+    const started = Date.now();
+    const reset = window.setTimeout(() => setElapsed(0), 0);
+    const tick = window.setInterval(() => setElapsed(Math.floor((Date.now() - started) / 1000)), 1000);
+    return () => {
+      window.clearTimeout(reset);
+      window.clearInterval(tick);
+    };
+  }, [view.phase]);
 
   const openFull = (section: string) => {
     setLayout("full");
@@ -301,6 +315,8 @@ export function CaseWorkspace({ presetId, vehicle, group, dataSnapshotDate, reco
   const chat = conversation(view);
   const working = STEPS.find((st) => st.state === view.current)?.actor ?? null;
   const pct = Math.round((progress.done / progress.total) * 100);
+  const chatCounts = { Investigator: 0, Reader: 0, Code: 0, Skeptic: 0 };
+  for (const m of chat) chatCounts[m.actor]++;
   const statusLine =
     view.phase === "running"
       ? view.mode === "replay"
@@ -323,7 +339,7 @@ export function CaseWorkspace({ presetId, vehicle, group, dataSnapshotDate, reco
           <Link href="/" className="text-small text-chassis underline-offset-2 hover:underline">
             All cases
           </Link>
-          <div className="mt-3 rounded-[4px] border border-ink/70">
+          <div className="mt-3 rounded-[10px] border border-ink/70">
             <dl className="grid grid-cols-2 divide-rule md:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))] md:divide-x">
               <div className="col-span-2 border-b border-rule px-4 py-3 md:col-span-1 md:border-b-0">
                 <dt className="sr-only">Vehicle and component</dt>
@@ -367,7 +383,7 @@ export function CaseWorkspace({ presetId, vehicle, group, dataSnapshotDate, reco
               <div className="flex items-center gap-3">
                 {view.mode === "replay" && recordedAt ? <span className="hidden text-small text-graphite md:inline">Recorded {fmtRecorded(recordedAt)}</span> : null}
                 {running ? (
-                  <button type="button" onClick={stop} className="hit-control rounded-[6px] border border-ink bg-sheet px-5 py-2 font-medium transition-colors duration-100 hover:bg-vellum">
+                  <button type="button" onClick={stop} className="btn btn-quiet btn-lg border-ink">
                     Stop
                   </button>
                 ) : (
@@ -375,7 +391,7 @@ export function CaseWorkspace({ presetId, vehicle, group, dataSnapshotDate, reco
                     type="button"
                     onClick={() => start(mode)}
                     disabled={mode === "live" && liveEnabled === false}
-                    className="hit-control rounded-[6px] bg-chassis px-5 py-2 font-medium text-white transition-colors duration-100 hover:bg-[color-mix(in_srgb,var(--color-chassis)_86%,black)] disabled:cursor-not-allowed disabled:bg-graphite"
+                    className="btn btn-primary btn-lg"
                   >
                     {view.phase === "done" ? `${playLabel} again` : playLabel}
                   </button>
@@ -396,10 +412,10 @@ export function CaseWorkspace({ presetId, vehicle, group, dataSnapshotDate, reco
           ) : null}
 
           {/* The case file: one document, numbered sections separated by rules. */}
-          <article aria-label="Case file" className="hairline-shadow rounded-[4px] border border-rule bg-sheet">
+          <article aria-label="Case file" className="panel">
             {cf ? (
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rule px-4 py-2.5">
-                <div role="radiogroup" aria-label="How much detail to show" className="inline-flex overflow-hidden rounded-[6px] border border-rule">
+                <div role="radiogroup" aria-label="How much detail to show" className="inline-flex overflow-hidden rounded-[8px] border border-rule">
                   {([
                     ["summary", "Summary"],
                     ["full", "Full investigation"],
@@ -430,7 +446,7 @@ export function CaseWorkspace({ presetId, vehicle, group, dataSnapshotDate, reco
                 <div className="grid content-center gap-2">
                   {level ? <p className="font-display text-h3 font-semibold">{verdictSubLabel(level)}</p> : null}
                   {cf ? (
-                    <div className="mt-1 rounded-[4px] border border-rule bg-vellum/50 px-4 py-3">
+                    <div className="mt-1 rounded-[10px] border border-rule bg-vellum/50 px-4 py-3">
                       <h3 className="text-small font-medium text-graphite">What this means for you</h3>
                       <p className="prose-measure mt-1">{cf.buyerSummary}</p>
                       <a href="https://www.nhtsa.gov/recalls" target="_blank" rel="noreferrer" className="mt-1 inline-block text-small text-chassis underline-offset-2 hover:underline">
@@ -489,7 +505,7 @@ export function CaseWorkspace({ presetId, vehicle, group, dataSnapshotDate, reco
                   <button
                     type="button"
                     onClick={exportJson}
-                    className="hit-control rounded-[6px] border border-chassis px-4 py-2 text-small font-medium text-chassis transition-colors duration-100 hover:bg-chassis-tint"
+                    className="btn btn-secondary"
                   >
                     Download case file (JSON)
                   </button>
@@ -500,7 +516,13 @@ export function CaseWorkspace({ presetId, vehicle, group, dataSnapshotDate, reco
               </>
             ) : running || chat.length > 0 ? (
               <div className="border-t border-rule px-6 py-5">
-                <h3 className="text-small font-medium text-graphite">{running ? "The agents, live" : "What the agents said"}</h3>
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="text-small font-medium text-graphite">{running ? "The agents, live" : "What the agents said"}</h3>
+                  {running ? <p className="tnum text-small text-graphite">{elapsed} s elapsed</p> : null}
+                </div>
+                <div className="mt-3">
+                  <AgentStage working={running ? working : null} counts={chatCounts} finished={!running} />
+                </div>
                 <div className="mt-3">
                   <ConversationFeed messages={chat} live={running} working={running ? working : null} />
                 </div>
@@ -520,7 +542,7 @@ export function CaseWorkspace({ presetId, vehicle, group, dataSnapshotDate, reco
                   ))}
                 </ol>
                 <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-rule pt-4">
-                  <button type="button" disabled className="rounded-[6px] border border-rule px-4 py-2 text-small font-medium text-graphite">
+                  <button type="button" disabled className="btn btn-quiet text-graphite">
                     Download case file (JSON)
                   </button>
                   <span className="text-small text-graphite">Available when the investigation finishes.</span>

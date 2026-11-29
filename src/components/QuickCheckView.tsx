@@ -41,7 +41,7 @@ export function QuickCheckView({
   }
 
   return (
-    <article aria-label={`Quick check: ${report.vehicle}`} className="hairline-shadow rounded-[4px] border border-rule bg-sheet">
+    <article aria-label={`Quick check: ${report.vehicle}`} className="panel">
       <section aria-labelledby="part-heading" className="px-6 py-6">
         <h2 id="part-heading" className="font-display text-h2 tracking-[-0.01em]">
           Pick a part
@@ -57,7 +57,7 @@ export function QuickCheckView({
               role="radio"
               aria-checked={p.group === group}
               onClick={() => setGroup(p.group)}
-              className={`hit-control rounded-[6px] border px-3 py-1.5 text-small transition-colors duration-100 ${
+              className={`hit-control rounded-[8px] border px-3 py-1.5 text-small transition-colors duration-100 ${
                 p.group === group ? "border-ink bg-ink text-white" : "border-rule bg-sheet text-ink hover:bg-chassis-tint"
               }`}
             >
@@ -111,14 +111,14 @@ export function QuickCheckView({
               {preset ? (
                 <Link
                   href={`/case/${preset.id}?play=1`}
-                  className="hit-control inline-flex items-center rounded-[6px] bg-chassis px-5 py-2 font-medium text-white transition-colors duration-100 hover:bg-[color-mix(in_srgb,var(--color-chassis)_86%,black)]"
+                  className="btn btn-primary btn-lg"
                 >
                   Watch the agents investigate the {preset.name.toLowerCase()}
                 </Link>
               ) : (
                 <Link
                   href="/#cases"
-                  className="hit-control inline-flex items-center rounded-[6px] bg-chassis px-5 py-2 font-medium text-white transition-colors duration-100 hover:bg-[color-mix(in_srgb,var(--color-chassis)_86%,black)]"
+                  className="btn btn-primary btn-lg"
                 >
                   See the recorded agent investigations
                 </Link>

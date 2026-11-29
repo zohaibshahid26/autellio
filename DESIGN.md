@@ -527,6 +527,87 @@ The audience includes car buyers and non-technical evaluators, so the case page 
   - the header's "Check a car" (the header hides "NHTSA recalls" below 640 px so four links fit);
   - the landing hero's second action, "Check a car for free".
 
+### 6.20 Live demo, how-it-works stepper, agent stage (2026-11-29)
+Where this differs from §6.14, this section wins. Nothing here is typed in by hand: every line, step and number comes from recorded runs or bundled data.
+
+- **Hero:**
+  - The headline, one sentence, and two actions: "Watch the agents investigate" (opens the first case with `?play=1`) and "Check a car for free".
+  - **Proof line:** complaint, recall and car totals summed over every bundled snapshot by `dataTotals()`. It is deliberately a sentence, not a row of stat tiles.
+  - **Live demo panel (`HeroDemo`):** replays the first case's recorded run in miniature from `demoTimeline()` in `src/lib/client/demo.ts`, which folds the real events.
+    - It shows a step counter and progress bar, the agent stage, and the last three conversation lines in final wording, at a steady pace (0.9 s per line).
+    - It ends by stamping the Verdict Tag, with "Open the full case" and "Play again".
+    - It starts when scrolled into view, can be paused, and shows the finished state under reduced motion.
+- **How an investigation runs (`HowItWorks`):** seven stages in run order.
+  - Each title and actor comes from `STEPS`.
+  - Selecting a stage shows a plain description and what happened at that stage in the recorded case: the key moments, and for the checks stage the three plain answers.
+  - ARIA tabs pattern: arrow keys, Home and End, plus Previous and Next stage.
+- **Agent stage (`AgentStage`):**
+  - Four stations (Investigator, Reader, Code, Skeptic), each with its role and a status word ("Waiting", "Working", "Done, n notes").
+  - The working station gets an ink outline, a chassis ring and a pulse dot.
+  - "Handoff: A to B" appears for about 1.8 s when work passes between actors.
+  - It is used in the hero demo and above "The agents, live" on the case page, which also shows "n s elapsed".
+- **Section order:** hero, how it works, who uses the answer, cases, why trust it. The static run list from §6.14 is replaced by the stepper.
+
+### 6.21 Premium theme (2026-11-29)
+Where this differs from §3, §5 and §6, this section wins. The verdict fills (amber, red, steel), the status rules (glyph plus word) and Barlow are unchanged.
+
+- **Palette:** checked with the vectorlab `colour-palette` and `surfaces` guidance; every pair in use meets WCAG AA.
+
+  | Token | Hex | Role |
+  |---|---|---|
+  | `vellum` (canvas) | #F3F5F8 | Page background. The page-wide drafting grid is gone. |
+  | `sheet` | #FFFFFF | Panels |
+  | `rule` | #DFE4EA | Subtle borders |
+  | `field` | #8693A0 | Input borders (3.1:1) |
+  | `ink` | #0F1B26 | Text (17.4:1) |
+  | `graphite` | #4F5E6C | Secondary text (6.7:1) |
+  | `chassis` | #2453C9 | The one accent: buttons, links, focus (6.7:1) |
+  | `chassis-tint` | #EAF0FC | Selected and highlighted fills |
+  | `night` | #0E1925 | The dark band |
+  | `night-muted` | #A9B6C3 | Text on the dark band (8.6:1) |
+  | `night-link` | #9DB8FF | Focus and links on the dark band |
+
+- **Surfaces:** panels are white with a 1px `rule` border and `.hairline-shadow`, which is now a soft layered shadow with ink at 5% and 7% (alpha below 0.08). Radius: 10 px for panels, 8 px for buttons and inputs, 4 px for chips.
+- **The night band (`.band-night`):**
+  - The landing hero sits on night navy, with the drafting grid at 5% white as its texture.
+  - The headline is white, at `clamp(2.75rem, …, 4.25rem)` with tight leading. The secondary action is outlined in white.
+  - The live demo panel sits on it as a white product shot with a diffuse shadow, an allowed exception on a dark canvas.
+- **Header:** white, with text links and a filled "Check a car" button as the main action. On phones it shows only "Cases" and the button.
+- **Footer:** night band, with wordmark, tagline and main links, then the attribution and disclaimers in their exact wording.
+
+### 6.22 One design system across every page (2026-11-29)
+- **Page patterns** (vectorlab `page-patterns`), one per route:
+
+  | Route | Pattern |
+  |---|---|
+  | `/` | Marketing home: composed sections |
+  | `/check` | Pattern 1, List / Index |
+  | `/check/[car]` and `/case/[id]` | Pattern 2, Detail / Record |
+  | 404 and error | States inside the same chrome |
+
+- **Components** (`@layer components` in `globals.css`):
+
+  | Class | Use |
+  |---|---|
+  | `.btn` | Base button. Sizes: `.btn-sm` (32 px), default (40 px), `.btn-lg` (44 px); every size is 44 px on touch screens |
+  | `.btn-primary` | The main action on a page. At most one per view region. |
+  | `.btn-secondary` | Chassis outline |
+  | `.btn-quiet` | Neutral outline |
+  | `.btn-on-dark` | Buttons on the night band |
+  | `.panel` | White, 1px rule border, 10 px radius, soft layered shadow |
+  | `.field` | Inputs: 3:1 field border, 8 px radius |
+
+  Ad-hoc button and panel class strings across all pages were replaced with these.
+- **`PageHeader`:** the header band of app pages, with a way back, the title, one sentence and optional actions. Used by `/check` and the 404.
+- **`/check` as List / Index (`CarIndex`):**
+  - A search field with a magnifier, which filters by make, model or year, plus a count of the results.
+  - A framed table with hairlines: car, complaints (sortable, with `aria-sort`), recalls, most-complained part, whether an agent investigation is recorded, and Check.
+  - Whole rows are clickable, with a hover tint and the car name as a real link.
+  - The empty state stays inside the frame: "No cars match …", with "Clear search".
+  - This replaces the make, model and year picker and the grid of link cards.
+- **404:** the page header plus a panel with "Watch an investigation" and "Check a car", inside the normal header and footer.
+- **Case error boundary and `ErrorCard`:** use `.panel` and `.btn`.
+
 ## 7. Motion
 
 **One orchestrated moment:** the investigation itself, driven by real events. There are no decorative entrances, no scroll reveals, and no hover lifts.

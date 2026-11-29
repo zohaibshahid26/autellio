@@ -20,14 +20,14 @@ export function Term({ term, children }: { term: GlossaryTerm; children: ReactNo
         onFocus={() => setOpen(true)}
         onBlur={() => setOpen(false)}
         onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
-        className="underline decoration-graphite decoration-dotted underline-offset-4 hover:decoration-ink"
+        className="underline decoration-[color-mix(in_srgb,currentColor_55%,transparent)] decoration-dotted underline-offset-4 hover:decoration-current"
       >
         {children}
       </button>
       <span
         id={id}
         role="tooltip"
-        className={`hairline-shadow absolute left-0 top-full z-30 mt-1.5 w-[min(18rem,80vw)] rounded-[4px] border border-rule bg-sheet p-3 text-left text-small font-normal text-ink ${
+        className={`hairline-shadow absolute left-0 top-full z-30 mt-1.5 w-[min(18rem,80vw)] rounded-[10px] border border-rule bg-sheet p-3 text-left text-small font-normal text-ink ${
           open ? "block" : "hidden"
         }`}
       >

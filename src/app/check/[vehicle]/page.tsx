@@ -44,7 +44,7 @@ export default async function QuickCheckPage({ params }: { params: Promise<{ veh
           <Link href="/check" className="text-small text-chassis underline-offset-2 hover:underline">
             Check another car
           </Link>
-          <div className="mt-3 rounded-[4px] border border-ink/70">
+          <div className="mt-3 rounded-[10px] border border-ink/70">
             <dl className="grid grid-cols-2 divide-rule md:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))] md:divide-x">
               <div className="col-span-2 border-b border-rule px-4 py-3 md:col-span-1 md:border-b-0">
                 <dt className="sr-only">Car</dt>

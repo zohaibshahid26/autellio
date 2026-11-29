@@ -12,19 +12,22 @@ export function SiteHeader() {
           </svg>
           Autellio
         </Link>
-        <nav className="flex gap-4 text-small text-graphite sm:gap-6">
-          <Link href="/check" className="hover:text-ink">
-            Check a car
-          </Link>
+        <nav className="flex items-center gap-4 text-small text-graphite sm:gap-6">
           <Link href="/#cases" className="hover:text-ink">
             Cases
           </Link>
-          <Link href="/#how-it-works" className="hover:text-ink">
+          <Link href="/#how-it-works" className="hidden hover:text-ink sm:inline">
             How it works
           </Link>
-          <a href="https://www.nhtsa.gov/recalls" className="hidden hover:text-ink sm:inline" rel="noreferrer" target="_blank">
+          <a href="https://www.nhtsa.gov/recalls" className="hidden hover:text-ink md:inline" rel="noreferrer" target="_blank">
             NHTSA recalls
           </a>
+          <Link
+            href="/check"
+            className="btn btn-primary btn-sm"
+          >
+            Check a car
+          </Link>
         </nav>
       </div>
     </header>

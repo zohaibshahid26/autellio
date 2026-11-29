@@ -52,14 +52,14 @@ export function ModeSwitch({
   return (
     <div className="flex flex-col items-start gap-1.5">
       <div className="flex flex-wrap items-center gap-3">
-        <div role="radiogroup" aria-label="Investigation mode" className="inline-flex overflow-hidden rounded-[6px] border border-rule bg-sheet">
+        <div role="radiogroup" aria-label="Investigation mode" className="inline-flex overflow-hidden rounded-[8px] border border-rule bg-sheet">
           {seg("replay", "Recorded (free)", false)}
           {seg("live", "Live run", liveOff)}
         </div>
         {mode === "replay" ? (
           <div className="flex items-center gap-2 text-small text-graphite">
             <span id="speed-label">Speed</span>
-            <div role="radiogroup" aria-labelledby="speed-label" className="inline-flex overflow-hidden rounded-[6px] border border-rule bg-sheet">
+            <div role="radiogroup" aria-labelledby="speed-label" className="inline-flex overflow-hidden rounded-[8px] border border-rule bg-sheet">
               {[1, 2, 4].map((v) => (
                 <button
                   key={v}
@@ -89,7 +89,7 @@ export function ModeSwitch({
               disabled={disabled}
               aria-invalid={passcodeError}
               aria-describedby="passcode-help"
-              className={`hit-control w-44 rounded-[4px] border bg-sheet px-2 py-1 text-ink ${passcodeError ? "border-redpencil" : "border-rule"}`}
+              className={`hit-control w-44 rounded-[8px] border bg-sheet px-2 py-1 text-ink ${passcodeError ? "border-redpencil" : "border-field"}`}
             />
           </label>
         ) : null}

@@ -17,7 +17,7 @@ export interface PresetRow {
 /** The case docket (DESIGN §6.1): a table, not a card grid. */
 export function PresetTable({ rows }: { rows: PresetRow[] }) {
   return (
-    <div className="overflow-x-auto rounded-[4px] border border-rule bg-sheet">
+    <div className="overflow-x-auto rounded-[10px] border border-rule bg-sheet">
       <table className="w-full min-w-[760px] border-collapse text-left">
         <caption className="sr-only">Recorded investigations you can open</caption>
         <thead>
@@ -49,7 +49,7 @@ export function PresetTable({ rows }: { rows: PresetRow[] }) {
               <td className="px-5 py-4 text-right">
                 <Link
                   href={`/case/${r.id}`}
-                  className="hit-control inline-flex items-center rounded-[6px] bg-chassis px-4 py-2 text-small font-medium text-white transition-colors duration-100 hover:bg-[color-mix(in_srgb,var(--color-chassis)_88%,black)]"
+                  className="btn btn-primary"
                   aria-label={`Open case: ${r.vehicle}, ${r.component.toLowerCase()}`}
                 >
                   Open case

@@ -137,14 +137,14 @@ export function CaseSummary({
           <button
             type="button"
             onClick={() => onFull("verdict")}
-            className="hit-control rounded-[6px] bg-chassis px-4 py-2 text-small font-medium text-white transition-colors duration-100 hover:bg-[color-mix(in_srgb,var(--color-chassis)_86%,black)]"
+            className="btn btn-primary"
           >
             Open the full investigation
           </button>
           <button
             type="button"
             onClick={onExport}
-            className="hit-control rounded-[6px] border border-chassis px-4 py-2 text-small font-medium text-chassis transition-colors duration-100 hover:bg-chassis-tint"
+            className="btn btn-secondary"
           >
             Download case file (JSON)
           </button>

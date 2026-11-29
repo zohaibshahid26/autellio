@@ -143,7 +143,7 @@ export function RoutingSheet({ view, recordedCostUsd }: { view: RunView; recorde
   const [expandedList, setExpandedList] = useState(false);
   const progress = progressOf(view);
   return (
-    <aside aria-label="Investigation steps" className="hairline-shadow rounded-[4px] border border-rule bg-sheet xl:sticky xl:top-4 xl:max-h-[calc(100vh-2rem)] xl:self-start xl:overflow-y-auto">
+    <aside aria-label="Investigation steps" className="panel xl:sticky xl:top-4 xl:max-h-[calc(100vh-2rem)] xl:self-start xl:overflow-y-auto">
       <div className="flex items-baseline justify-between border-b border-rule px-4 py-3">
         <h2 className="font-display text-h3">What the agents did</h2>
         <span className="tnum text-small text-graphite">
