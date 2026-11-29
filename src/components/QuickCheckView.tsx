@@ -118,7 +118,7 @@ export function QuickCheckView({
             <div className="mt-4 flex flex-wrap items-center gap-3">
               {part.group !== "OTHER" ? (
                 <Link href={agentsHref ? agentsHref(part.group) : `/investigate/${carKey}/${partSlug(part.group)}`} className="btn btn-primary btn-lg">
-                  Run the agents on the {partName}
+                  Run the AI agents on the {partName}
                 </Link>
               ) : null}
               {preset && preset.group === part.group ? (

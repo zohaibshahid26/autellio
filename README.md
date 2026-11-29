@@ -1,4 +1,4 @@
-# Autellio
+# Autellio.ai
 
 **Did the recall fix hold?** Autellio is a team of AI agents that investigates public NHTSA complaint and recall data for a car. It finds where a recall missed, whether the fix held, and which signals are real. Every claim comes with its evidence.
 

@@ -26,9 +26,9 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Autellio — vehicle defect investigations from public NHTSA data",
+  title: "Autellio.ai — AI agents that find out if a car's recall fix held",
   description:
-    "Autellio investigates public NHTSA complaint and recall data to show where a recall missed, whether the fix held, and which defect signals are real, with evidence for every claim.",
+    "Autellio.ai: pick any car, and three AI agents investigate its public NHTSA complaints and recalls to show where a recall missed, whether the fix held, and which signals are real, with evidence for every claim.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

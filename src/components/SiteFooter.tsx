@@ -15,9 +15,11 @@ export function SiteFooter({ dataSnapshotDate }: { dataSnapshotDate: string }) {
               <path d="M6 0.5H20.5a1 1 0 0 1 1 1V12.5a1 1 0 0 1-1 1H6L0.5 7Z" fill="var(--color-telltale-amber)" stroke="white" strokeWidth="1" />
               <circle cx="6.5" cy="7" r="1.8" fill="var(--color-night)" stroke="white" strokeWidth="1" />
             </svg>
-            Autellio
+            <span>
+              Autellio<span className="text-night-link">.ai</span>
+            </span>
           </p>
-          <p className="prose-measure mt-2 text-small">Did the recall fix hold? Agents investigate public NHTSA data; code backs every number.</p>
+          <p className="prose-measure mt-2 text-small">AI agents investigate public NHTSA data to find out if a recall fix held. Code backs every number.</p>
         </div>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 text-small">
           <Link href="/check" className="text-white/90 hover:text-white">

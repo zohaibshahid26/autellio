@@ -3,7 +3,7 @@ import { LiveQuickCheck } from "@/components/LiveQuickCheck";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 
-export const metadata = { title: "Quick check — Autellio" };
+export const metadata = { title: "Quick check — Autellio.ai" };
 
 /**
  * The quick check of any searched car (?year=&make=&model=). The page shell is prerendered; the car is

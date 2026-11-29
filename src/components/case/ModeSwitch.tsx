@@ -44,11 +44,11 @@ export function ModeSwitch({
   );
   let helper: string;
   if (!recordedAvailable && liveOff) helper = "Live runs are switched off right now, and this car has no recorded run. Watch one of the recorded cases instead.";
-  else if (!recordedAvailable && !(busy && mode === "live")) helper = "Runs the three agents for real on this car, right now. Takes about a minute.";
+  else if (!recordedAvailable && !(busy && mode === "live")) helper = "Runs the three AI agents for real on this car, right now. Takes about a minute.";
   else if (liveOff) helper = "Live runs are switched off right now. The recorded run shows the same investigation.";
   else if (busy && mode === "live") helper = "Two live runs are already going. Try again in a moment, or watch the recorded run.";
   else if (mode === "replay") helper = "Plays a real investigation that was recorded earlier. Instant and free.";
-  else helper = "Runs the three agents for real, right now. Takes about a minute.";
+  else helper = "Runs the three AI agents for real, right now. Takes about a minute.";
 
   return (
     <div className="flex flex-col items-start gap-1.5">

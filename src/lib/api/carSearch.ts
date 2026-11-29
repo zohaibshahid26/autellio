@@ -31,7 +31,7 @@ export interface CarSearchDeps {
 
 const json = (body: unknown, status = 200, cache = "no-store") => Response.json(body, { status, headers: { "Cache-Control": cache } });
 const err = (status: number, code: ErrorCode, message: string) => json({ code, message }, status);
-const CATALOG_CACHE = "public, s-maxage=86400, stale-while-revalidate=604800";
+const CATALOG_CACHE = "public, max-age=600, s-maxage=86400, stale-while-revalidate=604800";
 
 function gate(request: Request, deps: CarSearchDeps): Response | null {
   if (!deps.isEnabled()) return err(503, "DATA_UNAVAILABLE", "Searching any car is switched off right now. Start from a recorded investigation below.");

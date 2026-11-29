@@ -674,6 +674,18 @@ Supersedes §6.25's middle sections and §6.27's bundled list on `/check`.
 - **`/check`:** search first ("Check any car"). The fixed list of bundled cars is gone: bundled cars still open instantly when searched, and the recorded investigations are offered as starting points.
 - **Navigation:** reads "Check any car".
 
+### 6.29 Autellio.ai: AI made obvious, and type any car (2026-11-30)
+- **Name:** the wordmark reads "Autellio.ai", with ".ai" in the accent color. Page titles and the site description use Autellio.ai. The required disclaimer copy (DATA_AND_SAFETY §4) is unchanged.
+- **Headline:** "Did the recall fix hold? AI agents find out." on two lines. The hook stays, and the first screen now says it is an AI product.
+- **Type any car:** `QuickCarInput` sits on the hero and on `/check`, above the dropdowns.
+  - Free text such as "2020 Toyota Camry" or "honda crv 2017": the year is found anywhere, the make is the longest match, and the model is the closest match (`lib/client/carQuery.ts`, unit-tested).
+  - The make and model are matched against NHTSA's lists, then the car's quick check opens.
+  - Every miss says what to change.
+- **AI badges:** the Investigator, Reader and Skeptic carry an "AI" badge in the orchestration map and an "AI agent" badge in the workflow steps, so agents read apart from code.
+- **Button labels** say AI: "Run the AI agents live", "Play the AI investigation", and "Run the AI agents on the {part}".
+- **Hero proof line:** "AI agents built on Claude. Data live from NHTSA. No sign-in."
+- **Model lists:** NHTSA's models-with-complaints list is incomplete (2017 Honda lacks the CR-V), so it is merged with NHTSA's vPIC catalogue. Browser cache 10 min, CDN 1 day.
+
 ## 7. Motion
 
 **One orchestrated moment:** the investigation itself, driven by real events. There are no decorative entrances, no scroll reveals, and no hover lifts.

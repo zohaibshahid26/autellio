@@ -31,7 +31,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ vehicle: string; part: string }> }) {
   const { vehicle, part } = await params;
   const r = resolve(vehicle, part);
-  return { title: r ? `${vehicleLabel(r.vehicle)}, ${COMPONENT_GROUP_NAMES[r.group].toLowerCase()}: live investigation — Autellio` : "Not found — Autellio" };
+  return { title: r ? `${vehicleLabel(r.vehicle)}, ${COMPONENT_GROUP_NAMES[r.group].toLowerCase()}: live investigation — Autellio.ai` : "Not found — Autellio.ai" };
 }
 
 /**

@@ -117,12 +117,21 @@ export class LiveNhtsa {
     });
   }
 
-  /** Models of a make with complaint data for a model year, sorted. */
+  /**
+   * Models of a make for a model year, sorted. NHTSA's "models with complaints" list is incomplete (for
+   * 2017 Honda it leaves out the CR-V, which has hundreds of complaints), so it is merged with NHTSA's vPIC
+   * catalogue of every model. A model with no complaints still gets a clear "no data" from the quick check.
+   */
   models(year: number, make: string): Promise<string[]> {
     return this.cached(`models:${year}:${make}`, async () => {
       const q = new URLSearchParams({ modelYear: String(year), make, issueType: "c" });
-      const r = (await this.get(`https://api.nhtsa.gov/products/vehicle/models?${q}`)) as { results?: { model?: string }[] };
-      return uniqueNames((r.results ?? []).map((x) => x.model));
+      const vpic = `https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMakeYear/make/${encodeURIComponent(make)}/modelyear/${year}?format=json`;
+      const [complaints, catalogue] = await Promise.all([
+        this.get(`https://api.nhtsa.gov/products/vehicle/models?${q}`).catch(() => null) as Promise<{ results?: { model?: string }[] } | null>,
+        this.get(vpic).catch(() => null) as Promise<{ Results?: { Model_Name?: string }[] } | null>,
+      ]);
+      if (!complaints && !catalogue) throw new Error("NHTSA model lists unavailable");
+      return uniqueNames([...(complaints?.results ?? []).map((x) => x.model), ...(catalogue?.Results ?? []).map((x) => x.Model_Name)]);
     });
   }
 }

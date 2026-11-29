@@ -5,10 +5,12 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { HeroDemo } from "@/components/HeroDemo";
 import { Term } from "@/components/Term";
+import { QuickCarInput } from "@/components/QuickCarInput";
 import { VerdictChip } from "@/components/VerdictChip";
+import { AiBadge } from "@/components/AiBadge";
 import { complaintsInGroup, recallsInGroup } from "@/lib/defectMath/incidents";
 import { vehicleLabel } from "@/lib/defectMath/types";
-import { loadPresets, loadVehicle, snapshotDate } from "@/lib/data/snapshots";
+import { listSnapshotVehicles, loadPresets, loadVehicle, snapshotDate } from "@/lib/data/snapshots";
 import { storyFor } from "@/lib/data/stories";
 import { demoTimeline } from "@/lib/client/demo";
 import { stripRefs, type ActorLabel } from "@/lib/client/runView";
@@ -60,6 +62,7 @@ export default function Home() {
     };
   });
   const sample = presets[0];
+  const bundledKeys = listSnapshotVehicles().map((c) => c.key);
   const sampleReplay = replays[0] ?? null;
   const cf = sampleReplay?.caseFile ?? null;
   const dataDate = sample ? snapshotDate(sample.vehicle) : "unknown";
@@ -153,29 +156,32 @@ export default function Home() {
       <SiteHeader />
       <div className="band-night">
         <div className="mx-auto w-full max-w-[1280px] px-4 py-14 sm:px-8 lg:py-20">
-          {/* Hero: the question, two actions, and a recorded investigation replaying live. */}
+          {/* Hero: the promise, a type-any-car box, and a recorded investigation replaying live beside it. */}
           <section className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)]">
             <div>
-              <h1 className="font-display text-display tracking-[-0.02em] text-white">
-                Did the recall
+              <h1 className="font-display text-[clamp(2.6rem,1.7rem+3.4vw,4.25rem)] font-semibold leading-[1.02] tracking-[-0.02em] text-white">
+                Did the recall fix hold?
                 <br />
-                fix hold?
+                AI agents find out.
               </h1>
               <p className="prose-measure mt-6 text-h3 font-normal text-night-muted">
-                Pick any car. Three AI agents investigate its public <Term term="complaint">complaints</Term> and recalls, check each other&apos;s work, and tell you whether the problem is still there, with the evidence for every claim.
+                Type any car. Three AI agents read its public <Term term="complaint">complaints</Term> and recalls, check each other&apos;s work, and give you a verdict with the evidence for every claim.
               </p>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Link href="/check" className="btn btn-primary btn-lg">
-                  Check any car
-                </Link>
+              <div className="mt-8">
+                <QuickCarInput bundledKeys={bundledKeys} tone="dark" />
+              </div>
+              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
                 {sample ? (
-                  <Link href={`/case/${sample.id}?play=1`} className="btn btn-on-dark btn-lg">
-                    Watch the agents investigate
+                  <Link href={`/case/${sample.id}?play=1`} className="btn btn-on-dark">
+                    Watch the AI agents investigate a real case
                   </Link>
                 ) : null}
+                <Link href="/check" className="text-small text-night-link underline-offset-2 hover:underline">
+                  Or pick a car from lists
+                </Link>
               </div>
               <p className="prose-measure mt-6 text-small text-night-muted">
-                Data comes live from <Term term="NHTSA">NHTSA</Term>. No sign-in. Watching a recorded investigation is free{avgCost ? `; a live one uses about ${money(avgCost)} of AI` : ""}.
+                AI agents built on Claude. Data live from <Term term="NHTSA">NHTSA</Term>. No sign-in. Watching a recorded investigation is free{avgCost ? `; a live one uses about ${money(avgCost)} of AI` : ""}.
               </p>
             </div>
             {sample && demo && cf ? (
@@ -189,7 +195,7 @@ export default function Home() {
         {/* What the system does, step by step, in run order. */}
         <section id="how-it-works" aria-labelledby="what-heading" className="scroll-mt-6 pt-16">
           <h2 id="what-heading" className="font-display text-h2">
-            What Autellio does
+            What Autellio.ai does
           </h2>
           <p className="prose-measure mt-2 text-graphite">One investigation, from the car you pick to the answer you can act on.</p>
           <ol className="panel mt-6 grid overflow-hidden md:grid-cols-3 xl:grid-cols-6 md:divide-x md:divide-rule">
@@ -198,6 +204,7 @@ export default function Home() {
                 <p className="flex items-center gap-2">
                   <span className="tnum grid size-7 place-items-center rounded-full bg-ink text-small font-medium text-white">{i + 1}</span>
                   <span className={`border-l-[3px] pl-2 text-small text-graphite ${RULE[s.actor]}`}>{s.actor}</span>
+                  {s.actor === "Investigator" || s.actor === "Reader" || s.actor === "Skeptic" ? <AiBadge /> : null}
                 </p>
                 <h3 className="mt-3 font-display text-h3 font-semibold">{s.title}</h3>
                 <p className="mt-1 text-small text-graphite">{s.text}</p>
@@ -225,7 +232,7 @@ export default function Home() {
         {cf ? (
           <section aria-labelledby="why-heading" className="mt-24">
             <h2 id="why-heading" className="font-display text-h2">
-              Why it takes agents, not one prompt or a script
+              Why it takes AI agents, not one prompt or a script
             </h2>
             <p className="prose-measure mt-2 text-graphite">
               Each hard part of this problem, next to what the agents actually did in the recorded {vehicleLabel(cf.vehicle)} {COMPONENT_GROUP_NAMES[cf.focusComponent].toLowerCase()} investigation.

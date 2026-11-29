@@ -1,7 +1,7 @@
 import type { ActorLabel } from "@/lib/client/runView";
 
 /**
- * The orchestration map (DESIGN §6.24): the three agents around the code hub, drawn as a live diagram.
+ * The orchestration map (DESIGN §6.24): the three AI agents (marked "AI") around the code hub, drawn as a live diagram.
  * The actor at work is outlined and pulses; the handoff that brought the work there animates along its
  * edges. Every handoff runs through code, and the Skeptic's only line is to code, so it never sees the
  * investigator's reasoning. Driven entirely by props folded from real run events. Hand-built SVG, two
@@ -164,7 +164,15 @@ function MapSvg({ layout, p, className }: { layout: Layout; p: OrchestrationMapP
             <text x={b.x + 16} y={b.y + b.h - 14} fontSize={12} fontWeight={on ? 600 : 400} fill={on ? "var(--color-chassis)" : "var(--color-graphite)"}>
               {statusOf(a, p)}
             </text>
-            {on ? <circle cx={b.x + b.w - 16} cy={b.y + 22} r={5} fill="var(--color-chassis)" className="anim-typing" /> : null}
+            {a !== "Code" ? (
+              <g aria-hidden="true">
+                <rect x={b.x + b.w - 34} y={b.y + 13} width={24} height={17} rx={4} fill="var(--color-chassis-tint)" stroke="var(--color-chassis)" strokeWidth={1} />
+                <text x={b.x + b.w - 22} y={b.y + 25.5} textAnchor="middle" fontSize={11} fontWeight={700} fill="var(--color-chassis)">
+                  AI
+                </text>
+              </g>
+            ) : null}
+            {on ? <circle cx={b.x + b.w - 16} cy={b.y + b.h - 18} r={5} fill="var(--color-chassis)" className="anim-typing" /> : null}
           </g>
         );
       })}

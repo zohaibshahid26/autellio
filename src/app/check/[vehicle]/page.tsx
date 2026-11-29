@@ -16,9 +16,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ vehicle: string }> }) {
   const { vehicle } = await params;
   const entry = listSnapshotVehicles().find((c) => c.key === vehicle);
-  if (!entry) return { title: "Car not found — Autellio" };
+  if (!entry) return { title: "Car not found — Autellio.ai" };
   const base = loadVehicle(entry.vehicle);
-  return { title: base ? `${quickCheck(vehicle, base, []).vehicle}, quick check — Autellio` : "Quick check — Autellio" };
+  return { title: base ? `${quickCheck(vehicle, base, []).vehicle}, quick check — Autellio.ai` : "Quick check — Autellio.ai" };
 }
 
 export default async function QuickCheckPage({ params }: { params: Promise<{ vehicle: string }> }) {

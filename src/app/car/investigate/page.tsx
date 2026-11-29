@@ -3,7 +3,7 @@ import { LiveInvestigate } from "@/components/LiveInvestigate";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 
-export const metadata = { title: "Live investigation — Autellio" };
+export const metadata = { title: "Live investigation — Autellio.ai" };
 
 /** Live agent investigation of any searched car and part (?year=&make=&model=&part=). Prerendered shell. */
 export default function CarInvestigatePage() {

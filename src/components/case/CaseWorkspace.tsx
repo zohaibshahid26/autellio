@@ -338,7 +338,7 @@ export function CaseWorkspace({ presetId, vehicle, group, question, dataSnapshot
           : view.phase === "error"
             ? "Investigation stopped"
             : "Ready";
-  const playLabel = mode === "replay" ? "Play the investigation" : "Run the agents live";
+  const playLabel = mode === "replay" ? "Play the AI investigation" : "Run the AI agents live";
 
   return (
     <>

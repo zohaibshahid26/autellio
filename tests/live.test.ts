@@ -31,6 +31,7 @@ function fakeNhtsa() {
     }
     if (u.pathname.endsWith("/makes")) return { results: [{ make: "testmake" }, { make: "TESTMAKE" }, { make: "MAKE/WITH SLASH" }, { make: "ALPHA" }] };
     if (u.pathname.endsWith("/models")) return { results: [{ model: "SEDAN" }, { model: "SEDAN" }, { model: "COUPE" }] };
+    if (u.pathname.includes("/GetModelsForMakeYear/")) return { Results: [{ Model_Name: "Wagon" }, { Model_Name: "Sedan" }] };
     throw new Error("unexpected " + url);
   };
   return { calls, live: new LiveNhtsa(fetchJson, () => Date.parse("2026-11-29T12:00:00Z"), async () => {}) };
@@ -104,7 +105,8 @@ describe("GET /api/vehicles", () => {
     expect(years.years[0]).toBe(2027);
     expect(years.years.at(-1)).toBe(1995);
     expect(await (await handleVehicles(get("/api/vehicles?year=2020"), deps())).json()).toMatchObject({ makes: ["ALPHA", "TESTMAKE"] });
-    expect(await (await handleVehicles(get("/api/vehicles?year=2020&make=TESTMAKE"), deps())).json()).toMatchObject({ models: ["COUPE", "SEDAN"] });
+    // Merged with NHTSA's full vPIC catalogue: WAGON has no complaints-list entry but is still offered.
+    expect(await (await handleVehicles(get("/api/vehicles?year=2020&make=TESTMAKE"), deps())).json()).toMatchObject({ models: ["COUPE", "SEDAN", "WAGON"] });
   });
 
   it("rejects bad input and says so when search is switched off", async () => {

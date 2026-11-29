@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CarSearch } from "@/components/CarSearch";
+import { QuickCarInput } from "@/components/QuickCarInput";
 import { PageHeader } from "@/components/PageHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -11,7 +12,7 @@ import { COMPONENT_GROUP_NAMES } from "@/lib/ingest/components";
 import { vehicleKey } from "@/lib/nhtsa/types";
 import { hasValidReplay, loadReplay } from "@/lib/replay/store";
 
-export const metadata = { title: "Check any car — Autellio" };
+export const metadata = { title: "Check any car — Autellio.ai" };
 
 /**
  * Search any car (DESIGN §6.27): year, make and model from NHTSA's own lists. Bundled cars open their
@@ -34,11 +35,19 @@ export default function CheckIndex() {
       <PageHeader
         back={{ href: "/", label: "Home" }}
         title="Check any car"
-        description="Pick a model year, make and model. You get a free check of every part in seconds, then you can run the agents on the part you care about."
+        description="Type a car, or pick it from the lists. You get a free check of every part in seconds, then you can run the AI agents on the part you care about."
       />
       <main className="mx-auto w-full max-w-[1280px] px-4 py-8 sm:px-8">
-        <section aria-label="Search any car">
-          <CarSearch bundledKeys={bundled.map((c) => c.key)} />
+        <section aria-label="Search any car" className="grid gap-6">
+          <div className="panel p-5">
+            <QuickCarInput bundledKeys={bundled.map((c) => c.key)} autoFocus />
+          </div>
+          <div>
+            <h2 className="text-small font-medium text-graphite">Or pick from NHTSA&apos;s lists</h2>
+            <div className="mt-2">
+              <CarSearch bundledKeys={bundled.map((c) => c.key)} />
+            </div>
+          </div>
         </section>
 
         <section aria-labelledby="start-heading" className="mt-12">

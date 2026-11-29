@@ -16,7 +16,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ presetId: string }> }) {
   const { presetId } = await params;
   const p = findPreset(presetId);
-  return { title: p ? `${vehicleLabel(p.vehicle)}, ${COMPONENT_GROUP_NAMES[p.focusComponent].toLowerCase()} — Autellio` : "Case not found — Autellio" };
+  return { title: p ? `${vehicleLabel(p.vehicle)}, ${COMPONENT_GROUP_NAMES[p.focusComponent].toLowerCase()} — Autellio.ai` : "Case not found — Autellio.ai" };
 }
 
 export default async function CasePage({ params }: { params: Promise<{ presetId: string }> }) {
