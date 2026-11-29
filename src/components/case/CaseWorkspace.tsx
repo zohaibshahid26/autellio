@@ -6,6 +6,7 @@ import { COPY } from "@/lib/config";
 import { ApiError, streamEvents } from "@/lib/client/stream";
 import { conversation, handoffOf, initialRunView, keyMoments, progressOf, reduceRun, stopRun, type ChatMessage, type Moment, type RunView } from "@/lib/client/runView";
 import { ConversationFeed } from "./ConversationFeed";
+import { ACTOR_NAME } from "@/lib/client/plainWords";
 import { OrchestrationMap } from "../OrchestrationMap";
 import type { AutellioEvent, CaseFile, LedgerSource } from "@/lib/events/types";
 import { VerdictChip } from "../VerdictChip";
@@ -95,7 +96,7 @@ function KeyMoments({ moments, live }: { moments: Moment[]; live: boolean }) {
         {moments.map((m, i) => (
           <li key={m.key} className="anim-value grid grid-cols-[1.25rem_minmax(0,1fr)] items-baseline gap-x-3 sm:grid-cols-[1.25rem_7.5rem_minmax(0,1fr)]">
             <span className="tnum text-small text-graphite">{i + 1}</span>
-            <span className={`border-l-[3px] pl-2 text-small text-graphite ${ACTOR_RULE[m.actor]}`}>{m.actor}</span>
+            <span className={`border-l-[3px] pl-2 text-small text-graphite ${ACTOR_RULE[m.actor]}`}>{ACTOR_NAME[m.actor]}</span>
             <span className="col-start-2 sm:col-start-auto">{m.text}</span>
           </li>
         ))}

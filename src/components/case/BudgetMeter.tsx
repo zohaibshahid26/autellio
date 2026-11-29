@@ -30,7 +30,7 @@ export function BudgetMeter({ view, recordedCostUsd }: { view: RunView; recorded
         </div>
         <div className="grid gap-1">
           <div className="flex justify-between">
-            <dt className="text-graphite">Tokens</dt>
+            <dt className="text-graphite">AI tokens</dt>
             <dd className="code">{hit.has("RUN_TOKENS") ? `${fmtInt(view.budget.tokens)}/${fmtInt(tokensLimit)}, limit reached` : `${fmtInt(view.budget.tokens)}/${fmtInt(tokensLimit)}`}</dd>
           </div>
           <Bar used={view.budget.tokens} limit={tokensLimit} />

@@ -61,14 +61,14 @@ The three recorded cases:
 
 ### 1. Who does what: the orchestration hub
 
-Every handoff passes through code. The Skeptic's only line is to code, so it never sees the Investigator's reasoning. This is the same picture the app animates live.
+Every handoff passes through the orchestrator: plain code, no AI. The Skeptic's only line is to code, so it never sees the Investigator's reasoning. This is the same picture the app animates live.
 
 ```mermaid
 flowchart LR
     INV["Investigator<br/>claude-sonnet-5-5<br/>plans, picks cars, writes findings"]
     RD["Reader<br/>claude-haiku<br/>quotes owner complaints"]
     SK["Skeptic<br/>claude-sonnet-5-5<br/>doubts the findings"]
-    CODE{{"Code<br/>counts, checks every claim,<br/>sets the verdict"}}
+    CODE{{"Orchestrator (code, no AI)<br/>routes work, counts, checks every claim,<br/>sets the verdict"}}
     DATA[("Redacted NHTSA<br/>snapshots")]
     LEDGER[("Evidence ledger<br/>E-001 ...")]
 
@@ -81,7 +81,7 @@ flowchart LR
 
 | Actor | Model | Does | Can't |
 |---|---|---|---|
-| Code | none | Loads snapshots, redacts, counts, answers the three questions, builds the menu of cars to compare, runs the evidence gates, sets the verdict, writes the buyer summary | Use a model for any number |
+| Orchestrator (code) | none | Routes work between the agents, loads snapshots, redacts, counts, answers the three questions, builds the menu of cars to compare, runs the evidence gates, sets the verdict, writes the buyer summary | Use a model for any number |
 | Investigator | `claude-sonnet-5-5` | Plans the case, picks which neighboring years or sister cars to check from a code-built menu, writes cited findings, revises them once | Invent cars, numbers or complaint ids; set the verdict |
 | Reader | `claude-haiku` | Tags complaints with the failure, whether a repair happened, and whether the problem came back, each with an exact quote | Keep a tag whose quote isn't word for word in the complaint |
 | Skeptic | `claude-sonnet-5-5` | Challenges the findings against the evidence, with read-only tools to recheck results and read cited complaints | See the Investigator's plan or reasoning, or raise the verdict |
@@ -91,7 +91,7 @@ flowchart LR
 ```mermaid
 sequenceDiagram
     autonumber
-    participant C as Code
+    participant C as Orchestrator
     participant I as Investigator
     participant R as Reader
     participant S as Skeptic

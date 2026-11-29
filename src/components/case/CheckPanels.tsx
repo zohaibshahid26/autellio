@@ -5,6 +5,7 @@ import type { CaseFile, CheckResult, LedgerEntry } from "@/lib/events/types";
 import { CaseSection } from "./CaseSection";
 import { EvidenceChip } from "./EvidenceChip";
 import { fmtInt, sameVehicle, vehicleText } from "./format";
+import { plainLabel } from "@/lib/client/plainWords";
 
 const PANEL: Record<"A" | "B" | "C", { name: string; keys: [string, string][] }> = {
   A: {
@@ -104,7 +105,7 @@ export function CheckPanels({
               <div>
                 <h3 className="text-h3 font-medium">{PANEL[id].name}</h3>
                 <Status check={c} />
-                {c ? <p className="mt-1 text-small">{c.label}</p> : null}
+                {c ? <p className="mt-1 text-small">{plainLabel(c.label)}</p> : null}
               </div>
               {c ? (
                 <dl className="divide-y divide-rule border-y border-rule">

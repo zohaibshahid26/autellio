@@ -2,12 +2,13 @@
 
 import { useEffect, useRef } from "react";
 import type { ActorLabel, ChatMessage } from "@/lib/client/runView";
+import { ACTOR_NAME } from "@/lib/client/plainWords";
 
 const RULE: Record<ActorLabel, string> = { Investigator: "border-ink", Reader: "border-graphite", Code: "border-rule", Skeptic: "border-redpencil" };
 const ROLE: Record<ActorLabel, string> = {
   Investigator: "plans and decides what to check",
   Reader: "reads owner complaints",
-  Code: "counts and checks",
+  Code: "routes work, counts and checks",
   Skeptic: "gives the second opinion",
 };
 
@@ -39,7 +40,7 @@ export function ConversationFeed({ messages, live, working }: { messages: ChatMe
         {messages.map((m) => (
           <li key={m.key} className="anim-value grid gap-1 sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:gap-3">
             <p className={`border-l-[3px] pl-2 text-small ${RULE[m.actor]}`}>
-              <span className="font-medium text-ink">{m.actor}</span>
+              <span className="font-medium text-ink">{ACTOR_NAME[m.actor]}</span>
               <span className="block text-graphite sm:hidden lg:block">{ROLE[m.actor]}</span>
             </p>
             <div className={`rounded-[10px] border border-rule px-3 py-2 ${m.actor === "Code" ? "bg-vellum/50" : "bg-sheet"}`}>

@@ -6,6 +6,7 @@ import type { CaseFile, LedgerEntry, LedgerSource } from "@/lib/events/types";
 import { COMPONENT_GROUP_NAMES } from "@/lib/ingest/components";
 import { CaseSection } from "./CaseSection";
 import { EvidenceChip } from "./EvidenceChip";
+import { plainLabel, producedByLabel } from "@/lib/client/plainWords";
 
 /** Ledger sections, in reading order, keyed by the module that produced the entry. */
 const SECTIONS: { name: string; match: (p: string) => boolean }[] = [
@@ -85,8 +86,8 @@ export function EvidenceLedger({
               {shown.length} of {entries.length} entries
             </span>
             <div role="radiogroup" aria-label="Ledger entries to show" className="inline-flex overflow-hidden rounded-[8px] border border-rule">
-              {seg("focus", "Focus component")}
-              {seg("all", "All entries")}
+              {seg("focus", "This part")}
+              {seg("all", "Everything")}
             </div>
           </div>
         ) : null}
@@ -130,11 +131,10 @@ export function EvidenceLedger({
                       >
                         <td className="code whitespace-nowrap px-6 py-2 align-top text-[13px]">{e.id}</td>
                         <td className="px-3 py-2 align-top">
-                          <p>{e.label}</p>
+                          <p>{plainLabel(e.label)}</p>
                           {e.kind === "quote" ? <p className="mt-0.5 italic">&ldquo;{String(e.value)}&rdquo;</p> : null}
-                          <p className="code mt-0.5 truncate text-[13px] text-graphite" title={`Computed by ${e.producedBy}`}>
-                            <span className="sr-only">Computed by </span>
-                            {e.producedBy}
+                          <p className="mt-0.5 truncate text-small text-graphite" title={`Module: ${e.producedBy}`}>
+                            {producedByLabel(e.producedBy)}
                           </p>
                         </td>
                         <td className="tnum px-3 py-2 text-right align-top font-medium">

@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { DemoTimeline } from "@/lib/client/demo";
 import type { PlainAnswer } from "@/lib/client/plainAnswers";
 import type { ActorLabel, ChatMessage } from "@/lib/client/runView";
+import { ACTOR_NAME } from "@/lib/client/plainWords";
 import { OrchestrationMap } from "./OrchestrationMap";
 import { VerdictTag } from "./VerdictTag";
 import { TONE } from "./case/CaseSummary";
@@ -143,17 +144,17 @@ export function HeroDemo({
             {earlier.map((m) => (
               <li key={m.key} className={`border-l-[3px] pl-3 opacity-60 ${RULE[m.actor]}`}>
                 <p className="line-clamp-1 text-small">
-                  <span className="font-medium">{m.actor}:</span> {m.text}
+                  <span className="font-medium">{ACTOR_NAME[m.actor]}:</span> {m.text}
                 </p>
               </li>
             ))}
             {newest ? (
               <li key={newest.key} className={`anim-value rounded-[8px] border-l-[3px] bg-vellum px-3 py-2 ${RULE[newest.actor]}`}>
-                <p className="text-small font-medium">{newest.actor}</p>
+                <p className="text-small font-medium">{ACTOR_NAME[newest.actor]}</p>
                 <p className="line-clamp-3">{newest.text}</p>
               </li>
             ) : (
-              <li className="text-small text-graphite">{current ? "Code is gathering and counting the public record. The AI agents start next." : "The AI agents start in a moment."}</li>
+              <li className="text-small text-graphite">{current ? "The orchestrator is gathering and counting the public record. The AI agents start next." : "The AI agents start in a moment."}</li>
             )}
           </ol>
         )}

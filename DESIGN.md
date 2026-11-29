@@ -711,6 +711,21 @@ Supersedes the hero layout in §6.29. An end-to-end Playwright review found the 
   - **Check this car** is never disabled. A missing choice gets a note naming it ("Choose a model year first.").
 - **Light search bar:** a hairline shadow, and a soft focus ring in place of the heavy 2px ring, so autofocus doesn't shout.
 
+### 6.33 Plain words for internal names (2026-11-30)
+A wording audit read every page's rendered text for engine terms. `lib/client/plainWords.ts` translates them at display time only. The engine, the recordings and the JSON export keep the technical strings, which are part of the audit trail.
+
+| Shown before | Shown now |
+|---|---|
+| Code (actor) | **Orchestrator**, with the role "Routes, counts, checks" in the map |
+| defectMath.postRemedy, reader+gate.G3 (Sources, "computed by") | "After-the-fix check, by the orchestrator", "Reader's quote, checked word for word" |
+| ODI 11768273 | NHTSA complaint 11768273 |
+| remedy (check and source labels) | fix |
+| Skipped: token limit reached | Skipped: this run's AI budget was used up |
+| Tokens (meter) | AI tokens |
+| Focus component / All entries | This part / Everything |
+
+Evidence ids (E-001…) stay: they are the citation numbers of the detailed view. The disclaimer copy (DATA_AND_SAFETY §4) is unchanged. "Code" stays in sentences where it means "not AI" ("Code computed every count").
+
 ## 7. Motion
 
 **One orchestrated moment:** the investigation itself, driven by real events. There are no decorative entrances, no scroll reveals, and no hover lifts.

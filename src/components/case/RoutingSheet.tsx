@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { GATE_NAMES, TOOL_NAMES, progressOf, type RunView, type StepView, type TraceLine } from "@/lib/client/runView";
 import { DOUBT } from "@/lib/client/plainAnswers";
+import { ACTOR_NAME, plainReason } from "@/lib/client/plainWords";
 import { BudgetMeter } from "./BudgetMeter";
 
 const GLYPH: Record<StepView["status"], string> = { pending: "·", running: "●", done: "✓", skipped: "–", failed: "✕" };
@@ -124,8 +125,8 @@ function TraceStep({ step, index, open, onToggle }: { step: StepView; index: num
         <span className="tnum text-small text-graphite">{index + 1}</span>
         <span>
           <span className="text-body">{step.name}</span>
-          <span className="ml-2 text-micro text-graphite">{step.actor}</span>
-          {step.reason && step.status !== "running" ? <span className="block text-small text-graphite">{step.reason}</span> : null}
+          <span className="ml-2 text-micro text-graphite">{ACTOR_NAME[step.actor]}</span>
+          {step.reason && step.status !== "running" ? <span className="block text-small text-graphite">{plainReason(step.reason)}</span> : null}
         </span>
         <span aria-label={step.status === "running" ? "Running" : step.status} className={step.status === "running" ? "anim-running" : ""}>
           {step.status === "failed" ? <span className="text-redpencil">{GLYPH[step.status]}</span> : step.status === "done" ? <span className="text-pass">{GLYPH.done}</span> : GLYPH[step.status]}

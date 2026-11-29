@@ -1,4 +1,5 @@
 import type { ActorLabel } from "@/lib/client/runView";
+import { ACTOR_NAME } from "@/lib/client/plainWords";
 
 /**
  * The orchestration map (DESIGN §6.24): the three AI agents (marked "AI") around the code hub, drawn as a live diagram.
@@ -47,7 +48,7 @@ const TALL: Layout = {
 const ROLE: Record<ActorLabel, string> = {
   Investigator: "Plans, picks, writes",
   Reader: "Quotes complaints",
-  Code: "Counts, checks, decides",
+  Code: "Routes, counts, checks",
   Skeptic: "Doubts the findings",
 };
 /** What travels along each agent's line to the code hub. */
@@ -156,7 +157,7 @@ function MapSvg({ layout, p, className }: { layout: Layout; p: OrchestrationMapP
             />
             <rect x={b.x} y={b.y + 10} width={4} height={b.h - 20} rx={2} fill={ACCENT[a]} />
             <text x={b.x + 16} y={b.y + 28} fontSize={15} fontWeight={600} fill="var(--color-ink)">
-              {a}
+              {ACTOR_NAME[a]}
             </text>
             <text x={b.x + 16} y={b.y + 48} fontSize={12} fill="var(--color-graphite)">
               {ROLE[a]}
@@ -181,11 +182,11 @@ function MapSvg({ layout, p, className }: { layout: Layout; p: OrchestrationMapP
 }
 
 export function OrchestrationMap(props: OrchestrationMapProps) {
-  const summary = ORDER.map((a) => `${a}: ${statusOf(a, props)}`).join("; ");
+  const summary = ORDER.map((a) => `${ACTOR_NAME[a]}: ${statusOf(a, props)}`).join("; ");
   return (
     <div>
       <p className="sr-only">
-        The agents and the code. {summary}.{props.from && props.working && props.from !== props.working ? ` Handoff from ${props.from} to ${props.working}.` : ""}
+        The AI agents and the orchestrator. {summary}.{props.from && props.working && props.from !== props.working ? ` Handoff from ${ACTOR_NAME[props.from]} to ${ACTOR_NAME[props.working]}.` : ""}
       </p>
       <MapSvg layout={props.compact ? COMPACT : WIDE} p={props} className="hidden h-auto w-full sm:block" />
       <MapSvg layout={TALL} p={props} className="mx-auto block h-auto w-full max-w-[340px] sm:hidden" />

@@ -27,15 +27,15 @@ const AUDIENCE = [
 ];
 
 /** The workflow, in run order. Actor rule colors match the case page. */
-const WORKFLOW: { actor: ActorLabel | "You"; title: string; text: string }[] = [
+const WORKFLOW: { actor: Exclude<ActorLabel, "Code"> | "Orchestrator" | "You"; title: string; text: string }[] = [
   { actor: "You", title: "Pick any car", text: "Any make, model and year that owners have filed complaints about with NHTSA." },
-  { actor: "Code", title: "Gather the public record", text: "Complaints and recalls for that car and its neighbouring years, cleaned, counted and stripped of personal details." },
+  { actor: "Orchestrator", title: "Gather the public record", text: "Complaints and recalls for that car and its neighbouring years, cleaned, counted and stripped of personal details." },
   { actor: "Investigator", title: "Plan and dig", text: "Decides what to test, then picks which other years and sister cars to compare, based on what it just found." },
   { actor: "Reader", title: "Read what owners wrote", text: "Tags each complaint and quotes the owner word for word, so findings rest on real text." },
   { actor: "Skeptic", title: "Get a second opinion", text: "A separate agent challenges every finding against the sources. It can only lower the verdict." },
-  { actor: "Code", title: "Give the answer", text: "A verdict, three plain answers, and the source behind every number." },
+  { actor: "Orchestrator", title: "Give the answer", text: "A verdict, three plain answers, and the source behind every number." },
 ];
-const RULE: Record<ActorLabel | "You", string> = { You: "border-chassis", Investigator: "border-ink", Reader: "border-graphite", Code: "border-field", Skeptic: "border-redpencil" };
+const RULE: Record<Exclude<ActorLabel, "Code"> | "Orchestrator" | "You", string> = { You: "border-chassis", Investigator: "border-ink", Reader: "border-graphite", Orchestrator: "border-field", Skeptic: "border-redpencil" };
 const SEVERITY_RANK = { high: 0, medium: 1, low: 2 } as const;
 const money = (usd: number) => `$${usd.toFixed(2)}`;
 const list = (xs: string[]) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`);
@@ -103,7 +103,7 @@ export default function Home() {
             <>
               <p>
                 After the first pass found {firstFinding ? `“${firstFinding.question.replace(/\?$/, "")}: ${firstFinding.answer.toLowerCase()}”` : "its first results"}, the
-                Investigator picked {list(chosen.map((c) => labelOf(c.optionId)))} from the {menu.length} options code offered, and passed on {declined.length}.
+                Investigator picked {list(chosen.map((c) => labelOf(c.optionId)))} from the {menu.length} options the orchestrator offered, and passed on {declined.length}.
               </p>
               {disproveReason ? <p className="mt-2 border-l-[3px] border-ink pl-3 text-small text-graphite">Its reason, in its words: &ldquo;{clip(disproveReason, 180)}&rdquo;</p> : null}
             </>
