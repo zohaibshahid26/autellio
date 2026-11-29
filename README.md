@@ -26,9 +26,9 @@
 
 | Step | Do this | What you'll see | Rubric criterion it shows |
 |---|---|---|---|
-| 1 | Open https://autellio.vercel.app | The hero question, and a live demo replaying a real run. The orchestration map lights up whoever is working and animates each handoff. It ends on the verdict and three plain answers | Presentation and live product |
-| 2 | Scroll to **Inside one real investigation** | What each agent really produced in the recorded Escape run: the plan, a verified owner quote, the cars it chose to compare, the strongest doubt, and the final answer | Completeness: multi-agent orchestration and handoffs |
-| 3 | Under **Pick a case to watch**, press **Watch it** on the 2022 Ford Escape | The case page starts playing at once. The top panel shows the current step, a progress bar, the live map, and the agents' conversation. The left column lists all 15 steps, with tool calls, pivot choices and evidence gates | Completeness, technical execution |
+| 1 | Open https://autellio.vercel.app and read **What Autellio does** and **Why it takes agents** (filled from a real recorded run) | The hero question, and a live demo replaying a real run. The orchestration map lights up whoever is working and animates each handoff. It ends on the verdict and three plain answers | Presentation and live product |
+| 2 | Scroll to **Why it takes agents** | Each hard part of the problem next to what the agents did in the recorded Escape run: the cars it picked from code's options (and its own reason), quotes verified word for word, the Skeptic's doubts and the revision, and the evidence checks | Completeness and creativity: why a single prompt or a script couldn't do this |
+| 3 | Under **Recorded investigations**, press **Watch it** on the 2022 Ford Escape | The case page starts playing at once. The top panel shows the current step, a progress bar, the live map, and the agents' conversation. The left column lists all 15 steps, with tool calls, pivot choices and evidence gates | Completeness, technical execution |
 | 4 | When it finishes, read the **Summary** | The verdict tag, what it means for a buyer, three questions answered in plain words, charts, the second opinion's doubts, and how the verdict was reached | Business value, presentation |
 | 5 | Switch to **Full investigation**, then select any finding | Its evidence highlights in the sources table. Open a complaint number to read the redacted NHTSA record | Technical execution: every number traced |
 | 6 | Back on the home page, press **Run a live investigation** (or choose **Live run** on any case), then **Run the agents live** | The real agents run now through the LiteLLM gateway, in about a minute, within hard caps. The meter shows calls, tokens and the gateway's own cost | Works end to end, live |
@@ -168,9 +168,9 @@ The recorded runs are real live runs saved as event streams. They are never hand
 
 | Page | What it's for |
 |---|---|
-| `/` | The pitch and a live demo of a recorded run; the three ways to use the app, each with real measured facts; what each agent produced in one real investigation; the cases; who it's for |
+| `/` | The pitch and a live demo of a recorded run; what Autellio does, step by step; why it takes agents, proven with a recorded run; the recorded investigations; who it's for |
 | `/case/{case}` | Watch a recorded investigation or run the agents live. A **Summary** of plain answers first, and the **Full investigation** one click away: second opinion, the three checks per car, complaint timeline, cited findings, every source, and a JSON export |
-| `/check` | Search any car NHTSA lists, or open one of the 13 bundled cars |
+| `/check` | Search any car NHTSA lists, or start from a recorded investigation |
 | `/car` | The quick check of a searched car, with its NHTSA data fetched live |
 | `/car/investigate` | A live agent investigation of a searched car and part |
 | `/check/{car}` | A free, code-only quick check of every part of one car, with a button to run the agents on the part you pick |

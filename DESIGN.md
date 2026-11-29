@@ -654,6 +654,26 @@ Supersedes §6.14, §6.20's stepper and §6.24's stepper use. The map appears on
 - **`/car/investigate`:** the live-only case workspace for a searched car and part, the same as §6.26.
 - **When search is switched off:** the lists say so in one line, and the bundled list still works.
 
+### 6.28 Landing: what it does, and why it takes agents (2026-11-30)
+Supersedes §6.25's middle sections and §6.27's bundled list on `/check`.
+
+- **Hero:**
+  - The sentence says the whole product: "Pick any car. Three AI agents investigate its public complaints and recalls, check each other's work, and tell you whether the problem is still there, with the evidence for every claim."
+  - The primary action is **Check any car**.
+  - The proof line no longer counts bundled cars.
+- **What Autellio does:** six numbered steps in run order, each with its actor and its rule color: pick any car (You); gather the public record (Code); plan and dig (Investigator); read what owners wrote (Reader); get a second opinion (Skeptic); give the answer (Code). Three actions follow: **Check any car**, **Watch a recorded investigation**, **Run one live**.
+- **Why it takes agents, not one prompt or a script:** a two-column table, "The hard part" against "What the agents did".
+  - Every number and quote comes from the first case's recording:
+    - the options code offered;
+    - the cars picked and passed on;
+    - the Investigator's own reason;
+    - complaints read and quotes verified;
+    - the Skeptic's doubts and the revision;
+    - the evidence checks and the verdict.
+  - The four rows are deciding what to check next, reading what owners wrote, not marking its own homework, and never guessing a number.
+- **`/check`:** search first ("Check any car"). The fixed list of bundled cars is gone: bundled cars still open instantly when searched, and the recorded investigations are offered as starting points.
+- **Navigation:** reads "Check any car".
+
 ## 7. Motion
 
 **One orchestrated moment:** the investigation itself, driven by real events. There are no decorative entrances, no scroll reveals, and no hover lifts.

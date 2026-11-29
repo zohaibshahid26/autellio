@@ -1,64 +1,74 @@
-import { CarIndex, type CarRow } from "@/components/CarIndex";
+import Link from "next/link";
 import { CarSearch } from "@/components/CarSearch";
 import { PageHeader } from "@/components/PageHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { listSnapshotVehicles, loadPresets, loadVehicle, snapshotDate } from "@/lib/data/snapshots";
-import { groupOverview } from "@/lib/defectMath/incidents";
+import { VerdictChip } from "@/components/VerdictChip";
+import { listSnapshotVehicles, loadPresets, snapshotDate } from "@/lib/data/snapshots";
+import { storyFor } from "@/lib/data/stories";
 import { vehicleLabel } from "@/lib/defectMath/types";
 import { COMPONENT_GROUP_NAMES } from "@/lib/ingest/components";
+import { vehicleKey } from "@/lib/nhtsa/types";
+import { hasValidReplay, loadReplay } from "@/lib/replay/store";
 
-export const metadata = { title: "Check a car — Autellio" };
+export const metadata = { title: "Check any car — Autellio" };
 
-/** Pattern 1, List / Index: search any car from NHTSA, then every bundled car, each opening its free quick check. */
+/**
+ * Search any car (DESIGN §6.27): year, make and model from NHTSA's own lists. Bundled cars open their
+ * prerendered quick check instantly; any other car is fetched live. The recorded investigations are
+ * offered as starting points, never as the list of supported cars.
+ */
 export default function CheckIndex() {
-  const list = listSnapshotVehicles();
-  const presets = loadPresets();
-  const rows: CarRow[] = list.flatMap(({ key, vehicle }) => {
-    const data = loadVehicle(vehicle);
-    if (!data) return [];
-    const top = groupOverview(data).find((g) => g.group !== "OTHER" && g.complaints > 0);
-    const preset = presets.find((p) => p.vehicle.make === vehicle.make && p.vehicle.model === vehicle.model && p.vehicle.modelYear === vehicle.modelYear);
-    return [
-      {
-        key,
-        label: vehicleLabel(vehicle),
-        complaints: data.complaints.length,
-        recalls: data.recalls.length,
-        topPart: top ? COMPONENT_GROUP_NAMES[top.group] : null,
-        topPartComplaints: top?.complaints ?? 0,
-        recordedCase: preset?.id ?? null,
-      },
-    ];
-  });
-  const date = list[0] ? snapshotDate(list[0].vehicle) : "unknown";
+  const bundled = listSnapshotVehicles();
+  const cases = loadPresets()
+    .filter((p) => hasValidReplay(p.id))
+    .map((p) => {
+      const r = loadReplay(p.id);
+      return { ...p, verdict: r.ok ? r.replay.caseFile.verdict.level : null };
+    });
+  const date = bundled[0] ? snapshotDate(bundled[0].vehicle) : "unknown";
 
   return (
     <>
       <SiteHeader />
       <PageHeader
         back={{ href: "/", label: "Home" }}
-        title="Check a car"
-        description="Free and instant. Pick any car to see what owners report and whether recalls cover it, then run the agents on the part you care about."
+        title="Check any car"
+        description="Pick a model year, make and model. You get a free check of every part in seconds, then you can run the agents on the part you care about."
       />
       <main className="mx-auto w-full max-w-[1280px] px-4 py-8 sm:px-8">
-        <section aria-labelledby="search-heading">
-          <h2 id="search-heading" className="font-display text-h2">
-            Search any car
-          </h2>
-          <div className="mt-3">
-            <CarSearch bundledKeys={list.map((c) => c.key)} />
-          </div>
+        <section aria-label="Search any car">
+          <CarSearch bundledKeys={bundled.map((c) => c.key)} />
         </section>
-        <h2 className="mt-12 font-display text-h2">Cars ready to open</h2>
-        <p className="mt-1 text-graphite">Their data is bundled with the app, so they open instantly.</p>
-        <div className="mt-4">
-          <CarIndex rows={rows} />
-        </div>
-        <p className="mt-3 text-small text-graphite">
-          Counts are all public complaints and recalls for that model year, from NHTSA. A quick check runs code only; the agents&apos; full investigations
-          are recorded for {rows.filter((r) => r.recordedCase).length} of these cars.
-        </p>
+
+        <section aria-labelledby="start-heading" className="mt-12">
+          <h2 id="start-heading" className="font-display text-h2">
+            Or start from a recorded investigation
+          </h2>
+          <p className="prose-measure mt-1 text-graphite">These ran the full agent investigation and were recorded, so they play instantly and cost nothing.</p>
+          <ul className="mt-4 grid gap-4 md:grid-cols-3">
+            {cases.map((c) => (
+              <li key={c.id} className="panel flex flex-col gap-3 p-5">
+                <div>
+                  <p className="font-display text-h3 font-semibold">{vehicleLabel(c.vehicle)}</p>
+                  <p className="text-small text-graphite">{COMPONENT_GROUP_NAMES[c.focusComponent]}</p>
+                </div>
+                <p className="text-graphite">{storyFor(c.story)}</p>
+                <div className="self-start">
+                  <VerdictChip level={c.verdict} />
+                </div>
+                <div className="mt-auto flex flex-wrap gap-2">
+                  <Link href={`/case/${c.id}?play=1`} className="btn btn-secondary btn-sm">
+                    Watch the investigation
+                  </Link>
+                  <Link href={`/check/${vehicleKey(c.vehicle)}`} className="btn btn-quiet btn-sm">
+                    Quick check
+                  </Link>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
       </main>
       <SiteFooter dataSnapshotDate={date} />
     </>

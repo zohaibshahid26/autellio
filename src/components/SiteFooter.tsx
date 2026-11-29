@@ -21,7 +21,7 @@ export function SiteFooter({ dataSnapshotDate }: { dataSnapshotDate: string }) {
         </div>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 text-small">
           <Link href="/check" className="text-white/90 hover:text-white">
-            Check a car
+            Check any car
           </Link>
           <Link href="/#cases" className="text-white/90 hover:text-white">
             Cases

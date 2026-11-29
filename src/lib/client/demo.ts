@@ -60,12 +60,3 @@ export function demoTimeline(events: AutellioEvent[]): DemoTimeline {
   for (const m of finalLines.values()) counts[m.actor]++;
   return { frames, totalSteps: STEPS.length, verdict: view.verdict?.level ?? null, downgradedBy: view.verdict?.downgradedBy ?? [], counts };
 }
-
-/** Totals across every bundled car, for the landing page's proof line. Computed, never typed in. */
-export function dataTotals(cars: { complaints: number; recalls: number }[]): { cars: number; complaints: number; recalls: number } {
-  return {
-    cars: cars.length,
-    complaints: cars.reduce((a, c) => a + c.complaints, 0),
-    recalls: cars.reduce((a, c) => a + c.recalls, 0),
-  };
-}

@@ -34,7 +34,7 @@ const err = (status: number, code: ErrorCode, message: string) => json({ code, m
 const CATALOG_CACHE = "public, s-maxage=86400, stale-while-revalidate=604800";
 
 function gate(request: Request, deps: CarSearchDeps): Response | null {
-  if (!deps.isEnabled()) return err(503, "DATA_UNAVAILABLE", "Searching any car is switched off right now. Pick a car from the list.");
+  if (!deps.isEnabled()) return err(503, "DATA_UNAVAILABLE", "Searching any car is switched off right now. Start from a recorded investigation below.");
   const rate = deps.limiter.check(clientKey(request.headers));
   if (!rate.ok) return err(429, "RATE_LIMITED", "Too many searches. Try again in a moment.");
   return null;

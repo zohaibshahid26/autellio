@@ -21,7 +21,7 @@ export default function NotFound() {
               </Link>
             ) : null}
             <Link href="/check" className="btn btn-secondary">
-              Check a car
+              Check any car
             </Link>
           </div>
         </div>

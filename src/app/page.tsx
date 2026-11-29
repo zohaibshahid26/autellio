@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { PresetTable, type PresetRow } from "@/components/PresetTable";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -7,10 +8,10 @@ import { Term } from "@/components/Term";
 import { VerdictChip } from "@/components/VerdictChip";
 import { complaintsInGroup, recallsInGroup } from "@/lib/defectMath/incidents";
 import { vehicleLabel } from "@/lib/defectMath/types";
-import { listSnapshotVehicles, loadPresets, loadVehicle, snapshotDate } from "@/lib/data/snapshots";
+import { loadPresets, loadVehicle, snapshotDate } from "@/lib/data/snapshots";
 import { storyFor } from "@/lib/data/stories";
-import { dataTotals, demoTimeline } from "@/lib/client/demo";
-import { initialRunView, keyMoments, reduceRun, type ActorLabel } from "@/lib/client/runView";
+import { demoTimeline } from "@/lib/client/demo";
+import { stripRefs, type ActorLabel } from "@/lib/client/runView";
 import { DOUBT, DOUBT_KIND, plainAnswers } from "@/lib/client/plainAnswers";
 import { relabelForReplay } from "@/lib/replay/player";
 import { COMPONENT_GROUP_NAMES } from "@/lib/ingest/components";
@@ -23,9 +24,20 @@ const AUDIENCE = [
   { who: "People buying a used car", asks: "Is this car's known problem actually fixed?" },
 ];
 
-const RULE: Record<ActorLabel, string> = { Investigator: "border-ink", Reader: "border-graphite", Code: "border-field", Skeptic: "border-redpencil" };
+/** The workflow, in run order. Actor rule colors match the case page. */
+const WORKFLOW: { actor: ActorLabel | "You"; title: string; text: string }[] = [
+  { actor: "You", title: "Pick any car", text: "Any make, model and year that owners have filed complaints about with NHTSA." },
+  { actor: "Code", title: "Gather the public record", text: "Complaints and recalls for that car and its neighbouring years, cleaned, counted and stripped of personal details." },
+  { actor: "Investigator", title: "Plan and dig", text: "Decides what to test, then picks which other years and sister cars to compare, based on what it just found." },
+  { actor: "Reader", title: "Read what owners wrote", text: "Tags each complaint and quotes the owner word for word, so findings rest on real text." },
+  { actor: "Skeptic", title: "Get a second opinion", text: "A separate agent challenges every finding against the sources. It can only lower the verdict." },
+  { actor: "Code", title: "Give the answer", text: "A verdict, three plain answers, and the source behind every number." },
+];
+const RULE: Record<ActorLabel | "You", string> = { You: "border-chassis", Investigator: "border-ink", Reader: "border-graphite", Code: "border-field", Skeptic: "border-redpencil" };
 const SEVERITY_RANK = { high: 0, medium: 1, low: 2 } as const;
 const money = (usd: number) => `$${usd.toFixed(2)}`;
+const list = (xs: string[]) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`);
+const clip = (s: string, n: number) => (s.length > n ? `${s.slice(0, n).replace(/\s+\S*$/, "")}…` : s);
 
 export default function Home() {
   // Only cases with a valid recorded run are shown (DESIGN §6.1: never shown broken).
@@ -51,106 +63,86 @@ export default function Home() {
   const sampleReplay = replays[0] ?? null;
   const cf = sampleReplay?.caseFile ?? null;
   const dataDate = sample ? snapshotDate(sample.vehicle) : "unknown";
-
-  // Every fact on this page is computed: from the bundled snapshots, or from the recorded runs.
-  const totals = dataTotals(
-    listSnapshotVehicles()
-      .map((c) => loadVehicle(c.vehicle))
-      .filter((d) => d !== null)
-      .map((d) => ({ complaints: d.complaints.length, recalls: d.recalls.length })),
-  );
   const costs = replays.map((r) => r.recordedCostUsd).filter((c): c is number => typeof c === "number" && c > 0);
   const avgCost = costs.length ? costs.reduce((a, c) => a + c, 0) / costs.length : null;
-  const secs = replays.map((r) => (r.events.at(-1)?.t ?? 0) / 1000).filter((s) => s > 0);
-  const avgSecs = secs.length ? Math.round(secs.reduce((a, s) => a + s, 0) / secs.length) : null;
 
-  // The hero demo and the evidence trail both come from the first case's recorded run.
+  // Everything in "Why it takes agents" is read from the first case's recorded run, never typed in.
   const events = sampleReplay ? sampleReplay.events.map(relabelForReplay) : [];
   const demo = events.length ? demoTimeline(events) : null;
-  const moments = keyMoments(events.reduce(reduceRun, initialRunView()));
-  const momentText = (key: string) => moments.find((m) => m.key === key)?.text ?? null;
-  const messages = demo ? Object.values(demo.counts).reduce((a, n) => a + n, 0) : 0;
+  const pivot = events.find((e) => e.type === "pivot.decision");
+  const menu = pivot && pivot.type === "pivot.decision" ? pivot.payload.menu : [];
+  const chosen = pivot && pivot.type === "pivot.decision" ? pivot.payload.chosen : [];
+  const declined = pivot && pivot.type === "pivot.decision" ? pivot.payload.declined : [];
+  const labelOf = (id: string) => {
+    const m = menu.find((x) => x.optionId === id);
+    return m ? vehicleLabel(m.vehicle) : id;
+  };
+  const disproveReason = chosen.map((c) => stripRefs(c.rationale)).find((r) => /disprov|negative control|rule out/i.test(r)) ?? (chosen[0] ? stripRefs(chosen[0].rationale) : null);
+  const gates = events.filter((e) => e.type === "gate.result");
+  const quotesKept = gates.filter((e) => e.type === "gate.result" && e.payload.gate === "G3_QUOTE" && e.payload.pass).length;
+  const claimChecks = gates.filter((e) => e.type === "gate.result" && ["G1_REFS", "G2_NUMBERS", "G4_WORDING", "G5_PII"].includes(e.payload.gate)).length;
+  const read = cf?.caps.NARRATIVES.used ?? 0;
   const quote = cf?.ledger.find((e) => e.kind === "quote" && typeof e.value === "string") ?? null;
-  const quoteOdi = quote?.sources[0]?.id ?? null;
-  const quoteCar = quote?.vehicle ? vehicleLabel(quote.vehicle) : null;
-  const compared = cf ? cf.vehiclesExamined.slice(1).map(vehicleLabel) : [];
   const lowered = new Set(cf?.verdict.downgradedBy ?? []);
   const doubts = [...(cf?.skeptic.objections ?? [])].sort(
     (a, b) => Number(lowered.has(b.id)) - Number(lowered.has(a.id)) || SEVERITY_RANK[a.severity] - SEVERITY_RANK[b.severity],
   );
   const topDoubt = doubts[0] ?? null;
+  const baseChecks = cf ? plainAnswers(cf) : [];
+  const firstFinding = baseChecks.find((a) => a.tone === "concern") ?? baseChecks[0] ?? null;
 
-  const trail: { actor: ActorLabel; title: string; body: React.ReactNode }[] = cf
+  const reasons: { need: string; why: string; did: ReactNode }[] = cf
     ? [
-        { actor: "Investigator", title: "Made a plan", body: <p>{momentText("plan") ?? "Chose the part to focus on and the ideas to test."}</p> },
         {
-          actor: "Reader",
-          title: "Read what owners wrote",
-          body: (
-            <>
-              <p>{momentText("read") ?? "Read owner complaints and kept only exact quotes."}</p>
-              {quote ? (
-                <blockquote className="mt-3 border-l-[3px] border-graphite bg-vellum/70 py-2 pl-4 pr-3">
-                  <p className="font-display text-h3 font-normal italic leading-snug">&ldquo;{String(quote.value)}&rdquo;</p>
-                  <footer className="mt-1 text-small text-graphite">
-                    {quoteCar ? `A ${quoteCar} owner` : "An owner"}
-                    {quoteOdi ? `, NHTSA complaint ${quoteOdi}` : ""}. Checked word for word against the complaint.
-                  </footer>
-                </blockquote>
-              ) : null}
-            </>
-          ),
-        },
-        {
-          actor: "Investigator",
-          title: "Picked other cars to compare",
-          body: compared.length ? (
-            <>
-              <p>Chose these from a list code built, to test whether the problem is wider than one car:</p>
-              <ul className="mt-2 flex flex-wrap gap-2">
-                {compared.map((c) => (
-                  <li key={c} className="rounded-[4px] border border-rule bg-sheet px-2.5 py-1 text-small">
-                    {c}
-                  </li>
-                ))}
-              </ul>
-            </>
-          ) : (
-            <p>{momentText("pivot") ?? "Compared the car with related cars."}</p>
-          ),
-        },
-        {
-          actor: "Skeptic",
-          title: "Gave a second opinion",
-          body: (
+          need: "Deciding what to check next",
+          why: "Which other years and sister cars matter depends on what the first pass finds. A fixed script would check the same things every time.",
+          did: (
             <>
               <p>
-                Never saw how the findings were made, only the findings and their sources. Raised {cf.skeptic.objections.length}{" "}
-                {cf.skeptic.objections.length === 1 ? "doubt" : "doubts"}
-                {lowered.size ? `, and ${lowered.size} lowered the answer` : ""}.
+                After the first pass found {firstFinding ? `“${firstFinding.question.replace(/\?$/, "")}: ${firstFinding.answer.toLowerCase()}”` : "its first results"}, the
+                Investigator picked {list(chosen.map((c) => labelOf(c.optionId)))} from the {menu.length} options code offered, and passed on {declined.length}.
+              </p>
+              {disproveReason ? <p className="mt-2 border-l-[3px] border-ink pl-3 text-small text-graphite">Its reason, in its words: &ldquo;{clip(disproveReason, 180)}&rdquo;</p> : null}
+            </>
+          ),
+        },
+        {
+          need: "Reading what owners actually wrote",
+          why: "Counts can't tell that a problem came back after the recall repair. Only the owners' own words can, and there are hundreds of them.",
+          did: (
+            <>
+              <p>
+                The Reader read {read} complaints. {quotesKept} quotes passed a word-for-word check against the original text; any that didn&apos;t would have been dropped.
+              </p>
+              {quote ? <p className="mt-2 border-l-[3px] border-graphite pl-3 italic">&ldquo;{clip(String(quote.value), 160)}&rdquo;</p> : null}
+            </>
+          ),
+        },
+        {
+          need: "Not marking its own homework",
+          why: "A model that writes a conclusion and then checks it tends to agree with itself.",
+          did: (
+            <>
+              <p>
+                The Skeptic never saw the Investigator&apos;s reasoning, only the findings and their sources. It raised {cf.skeptic.objections.length}{" "}
+                {cf.skeptic.objections.length === 1 ? "doubt" : "doubts"}, and the findings were {cf.brief.revised ? `revised to answer ${cf.skeptic.objections.length === 1 ? "it" : "them"}` : "kept as they were"}
+                {lowered.size ? `; ${lowered.size} lowered the verdict` : ""}.
               </p>
               {topDoubt ? (
-                <p className="mt-2 border-l-[3px] border-redpencil pl-3">
-                  <span className="font-medium text-redpencil">
-                    {DOUBT[topDoubt.severity].glyph} {DOUBT[topDoubt.severity].word}:
-                  </span>{" "}
-                  {DOUBT_KIND[(topDoubt as { kind?: string }).kind ?? ""] ?? topDoubt.text}
+                <p className="mt-2 border-l-[3px] border-redpencil pl-3 text-small">
+                  <span className="font-medium text-redpencil">{DOUBT[topDoubt.severity].word}:</span> {DOUBT_KIND[(topDoubt as { kind?: string }).kind ?? ""] ?? clip(topDoubt.text, 160)}
                 </p>
               ) : null}
             </>
           ),
         },
         {
-          actor: "Code",
-          title: "Gave the answer",
-          body: (
-            <>
-              <p className="flex flex-wrap items-center gap-2">
-                <VerdictChip level={cf.verdict.level} />
-                {cf.verdict.downgradedBy.length ? <span className="text-small text-graphite">after the second opinion lowered it</span> : null}
-              </p>
-              <p className="mt-2">{cf.buyerSummary}</p>
-            </>
+          need: "Never guessing a number",
+          why: "Language models are good at judgment and unreliable at arithmetic, so they never count anything here.",
+          did: (
+            <p>
+              Code computed every count and date, ran {claimChecks} evidence checks on the findings, and set the verdict: <VerdictChip level={cf.verdict.level} />
+            </p>
           ),
         },
       ]
@@ -170,21 +162,20 @@ export default function Home() {
                 fix hold?
               </h1>
               <p className="prose-measure mt-6 text-h3 font-normal text-night-muted">
-                Three AI agents read public <Term term="complaint">complaints</Term> and recalls for a car, check each other&apos;s work, and tell you in plain words whether the problem is still there.
+                Pick any car. Three AI agents investigate its public <Term term="complaint">complaints</Term> and recalls, check each other&apos;s work, and tell you whether the problem is still there, with the evidence for every claim.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
+                <Link href="/check" className="btn btn-primary btn-lg">
+                  Check any car
+                </Link>
                 {sample ? (
-                  <Link href={`/case/${sample.id}?play=1`} className="btn btn-primary btn-lg">
+                  <Link href={`/case/${sample.id}?play=1`} className="btn btn-on-dark btn-lg">
                     Watch the agents investigate
                   </Link>
                 ) : null}
-                <Link href="/check" className="btn btn-on-dark btn-lg">
-                  Check a car for free
-                </Link>
               </div>
               <p className="prose-measure mt-6 text-small text-night-muted">
-                Built on {totals.complaints.toLocaleString("en-US")} owner complaints and {totals.recalls.toLocaleString("en-US")} recalls for {totals.cars} cars, from{" "}
-                <Term term="NHTSA">NHTSA</Term>. No sign-in.
+                Data comes live from <Term term="NHTSA">NHTSA</Term>. No sign-in. Watching a recorded investigation is free{avgCost ? `; a live one uses about ${money(avgCost)} of AI` : ""}.
               </p>
             </div>
             {sample && demo && cf ? (
@@ -195,83 +186,76 @@ export default function Home() {
       </div>
 
       <main className="mx-auto w-full max-w-[1280px] px-4 pb-24 sm:px-8">
-        {/* What you can do here: the three functions, each with a real fact and one action. */}
-        <section aria-labelledby="ways-heading" className="pt-16">
-          <h2 id="ways-heading" className="font-display text-h2">
-            Three ways to use it
+        {/* What the system does, step by step, in run order. */}
+        <section id="how-it-works" aria-labelledby="what-heading" className="scroll-mt-6 pt-16">
+          <h2 id="what-heading" className="font-display text-h2">
+            What Autellio does
           </h2>
-          <div className="panel mt-6 grid md:grid-cols-3 md:divide-x md:divide-rule">
-            <div className="flex flex-col gap-3 border-b border-rule p-6 md:border-b-0">
-              <h3 className="font-display text-h3 font-semibold">Watch a recorded investigation</h3>
-              <p className="text-graphite">See the agents work step by step on a real case, and read the answer with all its evidence.</p>
-              <p className="tnum mt-auto text-small">
-                {presets.length} cases{messages ? `, ${messages} messages between the agents in the first` : ""}. Free.
-              </p>
-              {sample ? (
-                <Link href={`/case/${sample.id}?play=1`} className="btn btn-secondary self-start">
-                  Watch one now
-                </Link>
-              ) : null}
-            </div>
-            <div className="flex flex-col gap-3 border-b border-rule p-6 md:border-b-0">
-              <h3 className="font-display text-h3 font-semibold">Run the agents yourself</h3>
-              <p className="text-graphite">Start a fresh investigation with the real AI agents, right now. Every step shows as it happens.</p>
-              <p className="tnum mt-auto text-small">
-                {avgSecs ? `About ${avgSecs} seconds` : "About a minute"}
-                {avgCost ? `, about ${money(avgCost)} of AI per run` : ""}, measured on the recorded runs.
-              </p>
-              {sample ? (
-                <Link href={`/case/${sample.id}?mode=live`} className="btn btn-secondary self-start">
-                  Run a live investigation
-                </Link>
-              ) : null}
-            </div>
-            <div className="flex flex-col gap-3 p-6">
-              <h3 className="font-display text-h3 font-semibold">Check any car for free</h3>
-              <p className="text-graphite">Pick a car and see, for every part, whether a recall covers it, whether the fix worked, and whether complaints keep coming.</p>
-              <p className="tnum mt-auto text-small">{totals.cars} cars, instant. Code only, no AI.</p>
-              <Link href="/check" className="btn btn-secondary self-start">
-                Check a car
+          <p className="prose-measure mt-2 text-graphite">One investigation, from the car you pick to the answer you can act on.</p>
+          <ol className="panel mt-6 grid overflow-hidden md:grid-cols-3 xl:grid-cols-6 md:divide-x md:divide-rule">
+            {WORKFLOW.map((s, i) => (
+              <li key={s.title} className="relative border-b border-rule p-5 last:border-b-0 md:[&:nth-child(-n+3)]:border-b xl:border-b-0">
+                <p className="flex items-center gap-2">
+                  <span className="tnum grid size-7 place-items-center rounded-full bg-ink text-small font-medium text-white">{i + 1}</span>
+                  <span className={`border-l-[3px] pl-2 text-small text-graphite ${RULE[s.actor]}`}>{s.actor}</span>
+                </p>
+                <h3 className="mt-3 font-display text-h3 font-semibold">{s.title}</h3>
+                <p className="mt-1 text-small text-graphite">{s.text}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            <Link href="/check" className="btn btn-primary">
+              Check any car
+            </Link>
+            {sample ? (
+              <Link href={`/case/${sample.id}?play=1`} className="btn btn-secondary">
+                Watch a recorded investigation
               </Link>
-            </div>
+            ) : null}
+            {sample ? (
+              <Link href={`/case/${sample.id}?mode=live`} className="btn btn-quiet">
+                Run one live
+              </Link>
+            ) : null}
           </div>
         </section>
 
-        {/* How it works, told by what each agent really produced in one recorded case. */}
+        {/* Why the problem needs agents, proven with what they did in one recorded case. */}
         {cf ? (
-          <section id="how-it-works" aria-labelledby="how-heading" className="mt-24 grid scroll-mt-6 gap-10 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
-            <div className="lg:sticky lg:top-6 lg:self-start">
-              <h2 id="how-heading" className="font-display text-h2">
-                Inside one real investigation
-              </h2>
-              <p className="prose-measure mt-3 text-graphite">
-                This is what each agent did on the {vehicleLabel(cf.vehicle)} {COMPONENT_GROUP_NAMES[cf.focusComponent].toLowerCase()}, taken straight from the recorded run. Code sits between every step: it counts, checks each claim against its source, and sets the answer.
-              </p>
-              {sample ? (
-                <Link href={`/case/${sample.id}?play=1`} className="btn btn-primary mt-6">
-                  Watch this investigation
-                </Link>
-              ) : null}
-            </div>
-            <ol className="relative grid gap-0">
-              {trail.map((t, i) => (
-                <li key={t.title} className="relative grid grid-cols-[2.25rem_minmax(0,1fr)] gap-x-4 pb-8 last:pb-0">
-                  {i < trail.length - 1 ? <span aria-hidden="true" className="absolute bottom-0 left-[1.0625rem] top-9 w-px bg-rule" /> : null}
-                  <span className="tnum relative grid size-9 place-items-center rounded-full border border-rule bg-sheet text-small font-medium">{i + 1}</span>
-                  <div className="panel p-5">
-                    <p className={`border-l-[3px] pl-2 text-small text-graphite ${RULE[t.actor]}`}>{t.actor}</p>
-                    <h3 className="mt-1 font-display text-h3 font-semibold">{t.title}</h3>
-                    <div className="prose-measure mt-2">{t.body}</div>
+          <section aria-labelledby="why-heading" className="mt-24">
+            <h2 id="why-heading" className="font-display text-h2">
+              Why it takes agents, not one prompt or a script
+            </h2>
+            <p className="prose-measure mt-2 text-graphite">
+              Each hard part of this problem, next to what the agents actually did in the recorded {vehicleLabel(cf.vehicle)} {COMPONENT_GROUP_NAMES[cf.focusComponent].toLowerCase()} investigation.
+            </p>
+            <div className="panel mt-6 overflow-hidden">
+              <div className="hidden grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] border-b border-rule bg-vellum/60 text-small text-graphite md:grid">
+                <p className="px-6 py-2.5">The hard part</p>
+                <p className="border-l border-rule px-6 py-2.5">What the agents did</p>
+              </div>
+              {reasons.map((r) => (
+                <div key={r.need} className="grid border-b border-rule last:border-b-0 md:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]">
+                  <div className="px-6 py-5">
+                    <h3 className="font-display text-h3 font-semibold">{r.need}</h3>
+                    <p className="mt-1 text-graphite">{r.why}</p>
                   </div>
-                </li>
+                  <div className="prose-measure border-t border-rule px-6 py-5 md:border-l md:border-t-0">{r.did}</div>
+                </div>
               ))}
-            </ol>
+            </div>
+            {sample ? (
+              <Link href={`/case/${sample.id}?play=1`} className="btn btn-secondary mt-5">
+                Watch this investigation
+              </Link>
+            ) : null}
           </section>
         ) : null}
 
         <section id="cases" className="mt-24 scroll-mt-6" aria-labelledby="cases-heading">
           <h2 id="cases-heading" className="font-display text-h2">
-            Pick a case to watch
+            Recorded investigations
           </h2>
           <p className="prose-measure mt-2 text-graphite">Each one starts playing straight away. You can run the agents live from the same page.</p>
           <div className="mt-6">

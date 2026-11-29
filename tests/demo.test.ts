@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { conversation, handoffOf, initialRunView, reduceRun } from "@/lib/client/runView";
-import { dataTotals, demoTimeline } from "@/lib/client/demo";
+import { demoTimeline } from "@/lib/client/demo";
 import type { AutellioEvent } from "@/lib/events/types";
 
 const events = (id: string) => (JSON.parse(readFileSync(join(process.cwd(), "data", "replays", `${id}.json`), "utf8")) as { events: AutellioEvent[] }).events;
@@ -51,7 +51,4 @@ describe("demo timeline", () => {
     expect(handoffOf(initialRunView())).toEqual({ working: null, from: null });
   });
 
-  it("totals add up from the inputs", () => {
-    expect(dataTotals([{ complaints: 3, recalls: 1 }, { complaints: 4, recalls: 0 }])).toEqual({ cars: 2, complaints: 7, recalls: 1 });
-  });
 });

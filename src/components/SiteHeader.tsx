@@ -26,7 +26,7 @@ export function SiteHeader() {
             href="/check"
             className="btn btn-primary btn-sm"
           >
-            Check a car
+            Check any car
           </Link>
         </nav>
       </div>

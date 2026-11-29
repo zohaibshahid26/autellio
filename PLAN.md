@@ -344,16 +344,17 @@ The Skeptic completed in all three. Both scans are clean.
 ## P6: Record, deploy, harden, submit (Mon, freeze at 11:00 PKT)
 
 **Deliverables**
-- [ ] Record final replays for the 3 presets (`npm run record -- --preset <id>`). They pass the scans and the schema check.
+- [x] Record final replays for the 3 presets (`npm run record -- --preset <id>`). They pass the scans and the schema check. *Re-recorded with prompts v2 on 2026-11-29, for $0.46.*
 - [x] README: pitch, live URL, how it works (agents vs. code), caps, data attribution, the privacy approach, how to run locally with `.env.example`, and "no keys in repo". *Written 2026-11-29, with a Mermaid architecture diagram of the agent handoffs and gates. The live URL must be re-checked once deployed.*
-- [ ] Portal submission summary (600 characters maximum). Draft, 506 characters (live runs need no passcode):
-  > Autellio investigates public NHTSA complaints and recalls to answer: did the recall fix hold? Built for used-car marketplaces, lenders, insurers and OEM quality teams. An Investigator agent plans and chooses which years or sister vehicles to check next, a Reader agent quotes owner complaints verbatim, and an independent Skeptic challenges the brief and can only lower the verdict. Code does every count; evidence gates drop uncited claims; every step streams live. Replays are free; live runs are capped.
-- [ ] Public GitHub repo; the default branch matches the deployed commit.
-- [ ] Vercel project `autellio`:
-  - Production env vars marked Sensitive.
-  - `AUTELLIO_LIVE_ENABLED=true` only if the P3 cost check passed and spend so far is ≤ $8.
-  - Deployment Protection off for production.
-- [ ] `docs` sanity: SPEC, ARCHITECTURE, AGENTS, DATA_AND_SAFETY, and DESIGN match what shipped. Update them where the build diverged.
+- [x] Portal submission summary (600 characters maximum). Final, 535 characters:
+  > Autellio investigates public NHTSA complaints and recalls to answer: did the recall fix hold? Search any car for a free code-only check, then run three AI agents live. An Investigator plans and picks related years and sister cars to compare, a Reader quotes owners word for word, and an independent Skeptic challenges the findings and can only lower the verdict. Code does every count; evidence gates drop uncited claims. Each step and handoff streams live. For car marketplaces, lenders, insurers and carmaker quality teams. No login.
+- [x] Public GitHub repo; the default branch matches the deployed commit. *github.com/zohaibshahid26/autellio is public; `main`, local `main` and `/api/health` are all `5150671` (2026-11-30).*
+- [x] Vercel project `autellio`:
+  - Production env vars marked Sensitive. *The gateway address and key are Sensitive, Production only.*
+  - `AUTELLIO_LIVE_ENABLED=true` only if the P3 cost check passed and spend so far is ≤ $8. *True in Production, false in Preview. Spend is about $2.2.*
+  - `AUTELLIO_CUSTOM_VEHICLES=true` in Production, false in Preview, for searching any car.
+  - Deployment Protection off for production. *Pages return 200 with no login.*
+- [x] `docs` sanity: SPEC, ARCHITECTURE, AGENTS, DATA_AND_SAFETY, and DESIGN match what shipped. Update them where the build diverged. *Kept in step with every change (decisions log).*
 
 **Checks (the submission gate; each maps to a hackathon gatekeeper)**
 | # | Gatekeeper | Check | Pass condition |
@@ -368,6 +369,20 @@ The Skeptic completed in all three. Both scans are clean.
 | 6.8 | No crashes | Production: bad URL `/case/nope`, kill switch off, network throttled | Friendly states only, no stack traces |
 | 6.9 | Repo matches live | `/api/health` `version` = deployed commit SHA = GitHub default branch HEAD | Equal |
 | 6.10 | Final quality | `npm run lint && npm run build && npm test` on a clean clone | exit 0 |
+
+**Results (2026-11-30, production commit `5150671`)**
+| # | Result | Evidence |
+|---|---|---|
+| 6.1 | PASS | Commits authored by the owner |
+| 6.2 | PASS | `scan:pii` 0 findings across 19 data files; NHTSA snapshots and synthetic test fixtures only |
+| 6.3 | PASS | `scan:secrets` 0 findings across 177 files and the full history |
+| 6.4 | PASS | `/`, `/check`, `/case/ford-escape-2022-fuel` return 200 with no login |
+| 6.5 | PASS | Cap and token tests pass on this commit; the kill switch is covered by test 4.3 and `/api/health` reports it |
+| 6.6 | PASS | Replays show the plan, pivot decisions with chosen and declined options, gate results, Skeptic objections, and a revision in all three |
+| 6.7 | PASS | All 3 replays stream in full (167, 160, 144 events). Live runs ran on production: 10 calls, about $0.16. A searched car (2019 Honda Civic, no bundled data) was fetched and quick-checked live in about 5 s |
+| 6.8 | PASS | `/case/nope` shows the 404 page; bad input returns `BAD_INPUT` with a plain message; with live runs off, pages say so and offer the recorded run |
+| 6.9 | PASS | `/api/health` version, local `main` and GitHub `main` are all `5150671` |
+| 6.10 | PASS | Clean clone: lint exit 0, 26 files / 536 tests offline, build 247 pages |
 
 **After submission:** leave `AUTELLIO_LIVE_ENABLED` per the budget. Check spend once a day until judging ends. Flip it to `false` if spend exceeds $20.
 
@@ -420,3 +435,4 @@ Append here when a phase changes a documented decision. Record the date, the dec
 | 2026-11-29 | Landing page rebuilt around one diagram: the map stays in the hero demo only; new "Three ways to use it" (computed facts from the recorded runs and snapshots, a `?mode=live` entry that falls back to Recorded when live is off); "Inside one real investigation" trail of real agent output (plan, verified quote, cars picked, strongest doubt, answer); simpler "Who it's for"; the how-it-works stepper removed | DESIGN §6.24, §6.25, README | Owner: the same diagram twice was redundant; the landing page should show what the app does in plain words, with real data. Checks: lint, build, 25 files / 525 tests offline, scans clean, no horizontal overflow at 390 px |
 | 2026-11-29 | Prompts v2 from a prompt audit (`PROMPT_AUDIT.md`): reasons beside every rule, prose instead of a bullet wall, tool names and limits moved into the briefs (fixes the Skeptic recheck turn being told to call `submit_review` and use tools it doesn't have), the 280-character objection limit corrected to 400, contract detail and errors in every tool description, unused Sonnet temperatures removed. All three cases re-recorded ($0.46): Escape and CR-V now end at Warrants engineering review (fewer, resolved doubts; revision in every case), CX-30 Insufficient evidence. Live agent runs on any bundled car and part (`/investigate/{car}/{part}`, 218 prerendered pages, button on every quick check); the evidence API accepts a car key | AGENTS §1, §3, §4; SPEC §10; ARCHITECTURE §2, §6; DESIGN §6.26; README | Owner: refine the prompts with current best practices, and make every workflow dynamic. Checks: lint, build (243 pages), 25 files / 525 tests offline, scans clean, live-only page and evidence-by-car verified in the browser |
 | 2026-11-29 | Search any car: NHTSA's year, make and model lists on `/check`; `/api/vehicles`, `/api/quick-check`; live NHTSA client (`nhtsa/live-core.ts`, `live.ts`: 8 s timeout, at most 2 retries, same ingest and redaction, per-instance 6 h cache, shared in-flight requests); `/car` quick check and `/car/investigate` live agents for any car; the investigate API fetches a searched car only after the live gate; evidence by `live?year=&make=&model=` | SPEC §10, ARCHITECTURE §2, §6, DESIGN §6.27, README | Owner: the app should handle any car a user searches for. Behind `AUTELLIO_CUSTOM_VEHICLES`. Checks: lint, build (247 pages), 26 files / 536 tests offline (11 new), scans clean; 2020 Toyota Camry searched, checked (278 complaints, 4 neighbouring years) and its evidence read in the browser |
+| 2026-11-30 | Landing rebuilt around the judges' questions: "What Autellio does" (six steps, actor per step) and "Why it takes agents, not one prompt or a script" (four hard parts against what the agents did, every figure read from the Escape recording); `/check` is search-first with the recorded investigations as starting points, and the fixed 13-car list removed; nav reads "Check any car" | DESIGN §6.28, README | Owner: nothing should look hardcoded, the page should say instantly what the system does, and it should show why the problem genuinely needs agents. Checks: lint, build (247 pages), 26 files / 535 tests offline, scans clean, no overflow at 390 px |
