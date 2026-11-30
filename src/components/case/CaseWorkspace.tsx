@@ -373,9 +373,14 @@ export function CaseWorkspace({ presetId, vehicle, group, question, dataSnapshot
                   Stop
                 </button>
               ) : (
-                <button type="button" onClick={() => start(mode)} disabled={mode === "live" && liveEnabled === false} className="btn btn-primary btn-lg">
-                  {view.phase === "done" ? `${playLabel} again` : playLabel}
-                </button>
+                <span className="flex flex-col items-end gap-1">
+                  <button type="button" onClick={() => start(mode)} disabled={mode === "live" && liveEnabled === false} className="btn btn-primary btn-lg">
+                    {view.phase === "done" ? `${playLabel} again` : playLabel}
+                  </button>
+                  {mode === "live" && liveEnabled !== false ? (
+                    <span className="text-small text-graphite">Takes about a minute; you can watch each step.</span>
+                  ) : null}
+                </span>
               )}
             </div>
           </div>
