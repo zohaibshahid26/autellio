@@ -27,12 +27,12 @@
 | Step | Do this | What you'll see | Rubric criterion it shows |
 |---|---|---|---|
 | 1 | Open https://autellio.vercel.app | "Did the recall fix hold? AI agents find out.", a box to type any car, and a live demo replaying a real run: the orchestration map lights up whichever AI agent is working and animates each handoff, then ends on the verdict and three plain answers. Below: **What Autellio.ai does** (six steps) and **Why it takes AI agents** (filled from a real recorded run) | Presentation and live product |
-| 2 | Scroll to **Why it takes agents** | Each hard part of the problem next to what the agents did in the recorded 2019 Honda Civic run: the cars it picked from code's options (and its own reason), quotes verified word for word, the Skeptic's doubts and the revision, and the evidence checks | Completeness and creativity: why a single prompt or a script couldn't do this |
+| 2 | Scroll to **Why it takes AI agents** | Each hard part of the problem next to what the agents did in the recorded 2019 Honda Civic run: the cars it picked from code's options (and its own reason), quotes verified word for word, the Skeptic's doubts and the revision, and the evidence checks | Completeness and creativity: why a single prompt or a script couldn't do this |
 | 3 | Under **Recorded investigations**, press **Watch it** on the 2019 Honda Civic | The case page starts playing at once. The top panel shows the current step, a progress bar, the live map, and the agents' conversation. The left column lists all 15 steps, with tool calls, pivot choices and evidence gates | Completeness, technical execution |
 | 4 | When it finishes, read the **Summary** | The verdict tag, what it means for a buyer, three questions answered in plain words, charts, the second opinion's doubts, and how the verdict was reached | Business value, presentation |
 | 5 | Switch to **Full investigation**, then select any finding | Its evidence highlights in the sources table. Open a complaint number to read the redacted NHTSA record | Technical execution: every number traced |
 | 6 | On any case page choose **Live run**, then **Run the AI agents live** | The real agents run now through the LiteLLM gateway, in about a minute, within hard caps. The meter shows calls, tokens and the gateway's own cost | Works end to end, live |
-| 7 | Type any car in the box on the home page, for example **2019 Honda Civic**, then press **Run the AI agents on the fuel system** | NHTSA data fetched live for that car and its neighbouring years, a free code-only check of every part, then a live investigation of the part you pick. In our production test on this car, the Skeptic raised a serious doubt and lowered the verdict from "Warrants engineering review" to "Watch" | Completeness and business value: the agents work on any car, and the second opinion really changes outcomes |
+| 7 | Type any car in the box on the home page, for example **2020 Toyota Camry**, pick a part, then press **Run the AI agents on the {part}** | NHTSA data fetched live for that car and its neighbouring years, a free code-only check of every part, then a live investigation of the part you pick. The 2019 Civic case shows what the second opinion can do: in a real run it lowered the verdict from "Warrants engineering review" to "Watch" | Completeness and business value: the agents work on any car, not only the recorded ones |
 | 8 | Try the CR-V and the Mazda CX-30 | One case flags a recall-coverage gap; the control case says plainly that the evidence is thin | Creativity: honest about uncertainty |
 
 ## The problem and who it's for
@@ -49,7 +49,7 @@ Complaint sites show counts. Autellio investigates them. It answers three questi
 | Field quality engineers at carmakers and suppliers | Did a recall miss vehicles, and did the remedy hold? | The evidence sources, the complaint timeline, and recall coverage across related cars |
 | Car buyers, through those businesses | Is this car's known problem actually fixed? | One sentence they can act on |
 
-The three recorded cases:
+The four recorded cases:
 
 | Case | Why it was picked | Recorded verdict |
 |---|---|---|
@@ -240,7 +240,7 @@ The recorded runs are real live runs saved as event streams. They are never hand
 |---|---|
 | `npm run build` | Production build |
 | `npm run lint` | ESLint |
-| `npm test` | Unit tests: 25 files, zero model calls, zero network |
+| `npm test` | Unit tests: 28 files, 577 tests, zero model calls, zero network |
 | `npm run scan:pii` | Personal-data scan over `data/**` |
 | `npm run scan:secrets` | Secret scan over tracked files and git history |
 | `npm run screen` | Case screening table from the snapshots (no model, no network) |
